@@ -1,0 +1,126 @@
+---
+// ChristmasHeader.astro
+---
+
+<header class="w-full max-w-4xl mx-auto px-4 pt-10 pb-6 text-center flex flex-col items-center">
+  <!-- Insignia festiva sutil -->
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rosepastel-100/80 border border-rosepastel-200/60 text-vino-800 text-xs font-medium mb-4 shadow-sm backdrop-blur-sm animate-fade-in">
+    <span class="animate-pulse">✨</span>
+    <span>Diciembre Mágico</span>
+    <span>•</span>
+    <span>24 Días de Sorpresas</span>
+  </div>
+
+  <!-- Título principal -->
+  <h1 class="text-3xl md:text-5xl font-serif font-bold text-vino-800 tracking-tight leading-tight mb-3">
+    24 pequeños detalles para ti
+  </h1>
+
+  <!-- Subtítulo cálido -->
+  <p class="text-base md:text-lg text-[#5A3840] font-normal max-w-xl mx-auto mb-6 leading-relaxed">
+    Un pequeño regalo para acompañar tus días de diciembre. Descubre una ventanita cada día, llena de calma, sonrisas y momentos especiales.
+  </p>
+
+  <!-- Contador hacia Navidad y árbol decorativo -->
+  <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/70 backdrop-blur-md px-6 py-3.5 rounded-2xl border border-rosepastel-200/80 shadow-romantic mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-rosepastel-100 flex items-center justify-center text-xl shadow-inner">
+        🎄
+      </div>
+      <div class="text-left">
+        <span class="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold block">Cuenta regresiva</span>
+        <span id="navidadCountdown" class="text-sm font-semibold text-vino-900">Calculando días...</span>
+      </div>
+    </div>
+
+    <div class="h-8 w-px bg-rosepastel-200/70 hidden sm:block"></div>
+
+    <!-- Switch de modo demostración -->
+    <div class="flex items-center gap-2 pl-0 sm:pl-2">
+      <label for="demoToggle" class="text-xs text-neutral-600 cursor-pointer select-none">
+        Modo Demostración (ver todas)
+      </label>
+      <input 
+        type="checkbox" 
+        id="demoToggle" 
+        class="w-4 h-4 text-vino-700 rounded border-rosepastel-300 focus:ring-vino-500 cursor-pointer accent-vino-800"
+      />
+    </div>
+  </div>
+
+  <!-- Reproductor ambiental sutil -->
+  <div class="flex items-center gap-2">
+    <button 
+      id="musicToggleBtn" 
+      class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-rosepastel-200 text-xs text-vino-800 hover:bg-rosepastel-50 transition shadow-sm"
+      title="Música ambiental"
+    >
+      <span id="musicIcon">🎵</span>
+      <span id="musicLabel">Melodía navideña suave</span>
+    </button>
+    <audio id="ambientAudio" loop preload="none">
+      <source src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c0cf60b769.mp3?filename=christmas-piano-126884.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+</header>
+
+<script>
+  // Cuenta regresiva a Navidad
+  function updateCountdown() {
+    const el = document.getElementById('navidadCountdown');
+    if (!el) return;
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    let christmas = new Date(currentYear, 11, 25); // 25 de Dic
+    if (now > christmas) {
+      christmas = new Date(currentYear + 1, 11, 25);
+    }
+    const diff = christmas.getTime() - now.getTime();
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    
+    if (days === 0) {
+      el.textContent = "¡Hoy es Navidad! 🎅🎁✨";
+    } else if (days === 1) {
+      el.textContent = "¡Falta solo 1 día para Navidad! 🎁";
+    } else {
+      el.textContent = `Faltan ${days} días para Navidad 🎄`;
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // Control de audio
+  const musicBtn = document.getElementById('musicToggleBtn');
+  const audio = document.getElementById('ambientAudio') as HTMLAudioElement;
+  const musicIcon = document.getElementById('musicIcon');
+  let isPlaying = false;
+
+  if (musicBtn && audio) {
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        if (musicIcon) musicIcon.textContent = "🔇";
+      } else {
+        audio.volume = 0.25;
+        audio.play().then(() => {
+          isPlaying = true;
+          if (musicIcon) musicIcon.textContent = "🎶";
+        }).catch(() => {
+          console.log("Audio play blocked by browser interaction policy");
+        });
+      }
+    });
+  }
+
+  // Modo demo toggle
+  const demoToggle = document.getElementById('demoToggle') as HTMLInputElement;
+  if (demoToggle) {
+    const saved = localStorage.getItem('advent_demo_mode') === 'true';
+    demoToggle.checked = saved;
+    demoToggle.addEventListener('change', () => {
+      localStorage.setItem('advent_demo_mode', demoToggle.checked ? 'true' : 'false');
+      window.dispatchEvent(new CustomEvent('demo_mode_changed', { detail: demoToggle.checked }));
+    });
+  }
+</script>

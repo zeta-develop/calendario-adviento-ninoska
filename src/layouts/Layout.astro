@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "24 pequeños detalles para ti | Calendario de Adviento",
+  description = "Un pequeño regalo para acompañar tus días de diciembre."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    
+    <!-- OpenGraph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-romantic-pattern min-h-screen text-[#3D2329] relative overflow-x-hidden flex flex-col">
+    <!-- Nieve y ambiente -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+    
+    <main class="flex-grow flex flex-col relative z-10">
+      <slot />
+    </main>
+
+    <footer class="py-8 text-center text-xs text-vino-800/60 relative z-10 border-t border-rosepastel-200/50">
+      <p class="font-serif italic text-sm">Creado con cariño y dedicación para iluminar tu diciembre ✨</p>
+      <div class="mt-2 flex items-center justify-center gap-4 text-[11px] text-neutral-400">
+        <span>🎄 Edición 2026</span>
+        <span>•</span>
+        <a href="/admin" class="hover:text-vino-800 transition-colors">Modo Admin</a>
+      </div>
+    </footer>
+
+    <script>
+      // Efecto suave de nieve optimizado a 60fps sin saturar CPU de móvil
+      const canvas = document.getElementById('snowCanvas') as HTMLCanvasElement;
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        // 35 copos suaves para mantener fluidez en móviles
+        const flakeCount = window.innerWidth < 768 ? 24 : 45;
+        const flakes: Array<{x: number, y: number, r: number, d: number, a: number, s: number}> = [];
+
+        for (let i = 0; i < flakeCount; i++) {
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.5 + 0.8,
+            d: Math.random() * flakeCount,
+            a: Math.random() * 0.5 + 0.3,
+            s: Math.random() * 0.7 + 0.3
+          });
+        }
+
+        let angle = 0;
+        function renderSnow() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          
+          angle += 0.008;
+          for (let i = 0; i < flakes.length; i++) {
+            const p = flakes[i];
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+            ctx.fill();
+
+            p.y += p.s;
+            p.x += Math.sin(angle + p.d) * 0.5;
+
+            if (p.y > height) {
+              p.y = -5;
+              p.x = Math.random() * width;
+            }
+          }
+          requestAnimationFrame(renderSnow);
+        }
+        renderSnow();
+      }
+    </script>
+  </body>
+</html>

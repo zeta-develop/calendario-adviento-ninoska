@@ -1,0 +1,207 @@
+---
+// CalendarGrid.astro
+import { sql } from '../lib/db.js';
+import { defaultAdventDays } from '../data/defaultAdventDays.js';
+
+let days = defaultAdventDays;
+
+if (sql) {
+  try {
+    const dbDays = await sql`
+      SELECT day_number, title, subtitle, type, content, extra_data, image_url, question_prompt
+      FROM advent_days
+      ORDER BY day_number ASC;
+    `;
+    if (dbDays && dbDays.length > 0) {
+      days = dbDays;
+    }
+  } catch (e) {
+    console.error('Error fetching days from Neon:', e);
+  }
+}
+---
+
+<div class="w-full max-w-5xl mx-auto px-4 py-8">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5" id="adventGrid">
+    {days.map((day) => (
+      <div 
+        class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 cursor-pointer flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
+        data-day={day.day_number}
+        data-title={day.title}
+        data-subtitle={day.subtitle}
+        data-content={day.content}
+        data-type={day.type}
+        data-image={day.image_url || ''}
+        data-caption={day.extra_data?.caption || ''}
+        data-question={day.question_prompt}
+      >
+        <!-- Adorno superior sutil -->
+        <div class="w-full flex justify-between items-center text-xs">
+          <span class="text-dorado-500 text-sm">✨</span>
+          <span class="card-status-badge text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+            Dic
+          </span>
+        </div>
+
+        <!-- Número del día -->
+        <div class="flex flex-col items-center justify-center my-auto">
+          <span class="font-serif text-3xl sm:text-4xl font-bold text-vino-800 transition-transform group-hover:scale-110">
+            {day.day_number}
+          </span>
+          <span class="text-[11px] font-serif italic text-vino-800/70 text-center line-clamp-1 max-w-[90%] mt-1">
+            {day.title}
+          </span>
+        </div>
+
+        <!-- Indicador inferior (Candado / Sello / Estrella) -->
+        <div class="w-full flex justify-center items-center h-5">
+          <span class="card-icon text-xs text-neutral-400">🔒</span>
+        </div>
+
+        <!-- Overlay de desbloqueado / Abierto -->
+        <div class="card-opened-tag absolute top-2 right-2 hidden text-xs">
+          ❤️
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  function initCalendar() {
+    const cards = document.querySelectorAll('.advent-card');
+    const modal = document.getElementById('dayModal');
+    const modalContent = document.getElementById('dayModalContent');
+    const modalDayNumber = document.getElementById('modalDayNumber');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalImageContainer = document.getElementById('modalImageContainer');
+    const modalImage = document.getElementById('modalImage') as HTMLImageElement;
+    const modalImageCaption = document.getElementById('modalImageCaption');
+    const modalQuestionPrompt = document.getElementById('modalQuestionPrompt');
+    const answerDayNumber = document.getElementById('answerDayNumber') as HTMLInputElement;
+    const userAnswerInput = document.getElementById('userAnswerInput') as HTMLTextAreaElement;
+    const answerStatus = document.getElementById('answerStatus');
+
+    let demoMode = localStorage.getItem('advent_demo_mode') === 'true';
+    let openedDays: number[] = JSON.parse(localStorage.getItem('advent_opened_days') || '[]');
+    let localAnswers: Record<string, string> = JSON.parse(localStorage.getItem('advent_local_answers') || '{}');
+
+    function updateCardStates() {
+      const today = new Date();
+      const currentMonth = today.getMonth(); // 11 es Diciembre (0-indexed)
+      const currentDay = today.getDate();
+
+      cards.forEach((card) => {
+        const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+        const iconEl = card.querySelector('.card-icon');
+        const badgeEl = card.querySelector('.card-status-badge');
+        const openedTag = card.querySelector('.card-opened-tag');
+
+        // Lógica de desbloqueo:
+        // En Diciembre: días <= día actual están desbloqueados.
+        // Si demoMode es true: TODOS los días están desbloqueados para pruebas.
+        const isDecember = currentMonth === 11;
+        const isUnlocked = demoMode || (isDecember && dayNum <= currentDay) || (!isDecember && demoMode);
+        const isToday = isDecember && dayNum === currentDay;
+        const isOpened = openedDays.includes(dayNum);
+
+        card.classList.remove('pulse-available', 'opacity-60', 'cursor-not-allowed', 'bg-white/75', 'bg-rosepastel-50/90');
+
+        if (isOpened) {
+          card.classList.add('bg-rosepastel-50/90', 'border-rosepastel-300');
+          if (iconEl) iconEl.textContent = '🌟 Abierta';
+          if (openedTag) openedTag.classList.remove('hidden');
+        } else if (isUnlocked) {
+          card.classList.add('bg-white/90');
+          if (iconEl) iconEl.textContent = '🎁 Abrir';
+          if (isToday) {
+            card.classList.add('pulse-available');
+            if (badgeEl) badgeEl.textContent = '¡Hoy!';
+          }
+        } else {
+          card.classList.add('opacity-60', 'cursor-not-allowed');
+          if (iconEl) iconEl.textContent = '🔒 Bloqueada';
+        }
+
+        // Listener de clic en la tarjeta
+        card.replaceWith(card.cloneNode(true)); // reset listener
+      });
+
+      // Volver a enlazar clics
+      document.querySelectorAll('.advent-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+          const today = new Date();
+          const isDecember = today.getMonth() === 11;
+          const currentDay = today.getDate();
+          const isUnlocked = demoMode || (isDecember && dayNum <= currentDay);
+
+          if (!isUnlocked) {
+            alert(`Esta ventanita se desbloqueará el ${dayNum} de diciembre 🎄❤️`);
+            return;
+          }
+
+          // Marcar como abierta
+          if (!openedDays.includes(dayNum)) {
+            openedDays.push(dayNum);
+            localStorage.setItem('advent_opened_days', JSON.stringify(openedDays));
+            confetti({
+              particleCount: 50,
+              spread: 60,
+              origin: { y: 0.6 },
+              colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725']
+            });
+          }
+
+          // Llenar modal con datos
+          if (modalDayNumber) modalDayNumber.textContent = `Día ${dayNum}`;
+          if (modalTitle) modalTitle.textContent = card.getAttribute('data-title') || '';
+          if (modalSubtitle) modalSubtitle.textContent = card.getAttribute('data-subtitle') || '';
+          if (modalBody) modalBody.textContent = card.getAttribute('data-content') || '';
+          if (modalQuestionPrompt) modalQuestionPrompt.textContent = card.getAttribute('data-question') || '';
+          if (answerDayNumber) answerDayNumber.value = String(dayNum);
+
+          const existingAnswer = localAnswers[String(dayNum)] || '';
+          if (userAnswerInput) userAnswerInput.value = existingAnswer;
+          if (answerStatus) answerStatus.textContent = existingAnswer ? 'Ya has respondido esta pregunta ✨' : '';
+
+          const imgUrl = card.getAttribute('data-image');
+          const caption = card.getAttribute('data-caption');
+          if (imgUrl && modalImageContainer && modalImage) {
+            modalImage.src = imgUrl;
+            if (modalImageCaption) modalImageCaption.textContent = caption || '';
+            modalImageContainer.classList.remove('hidden');
+          } else if (modalImageContainer) {
+            modalImageContainer.classList.add('hidden');
+          }
+
+          // Mostrar modal con animación
+          if (modal && modalContent) {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+              modal.classList.remove('opacity-0');
+              modalContent.classList.remove('scale-95');
+            }, 10);
+          }
+
+          updateCardStates();
+        });
+      });
+    }
+
+    updateCardStates();
+
+    window.addEventListener('demo_mode_changed', (e: any) => {
+      demoMode = e.detail;
+      updateCardStates();
+    });
+  }
+
+  // Inicializar al cargar
+  document.addEventListener('DOMContentLoaded', initCalendar);
+  initCalendar();
+</script>
