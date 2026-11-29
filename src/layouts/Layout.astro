@@ -26,6 +26,15 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+
+    <!-- Verificación síncrona previa al pintado para evitar destellos antes de validar contraseña -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('advent_authenticated') === 'true') {
+          document.documentElement.classList.add('advent-authed');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-romantic-pattern min-h-screen text-[#3D2329] relative overflow-x-hidden flex flex-col">
     <!-- Nieve y ambiente -->

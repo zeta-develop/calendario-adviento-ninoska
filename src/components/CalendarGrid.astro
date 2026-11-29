@@ -1,39 +1,39 @@
 ---
 // CalendarGrid.astro
-import { sql } from '../lib/db.js';
-import { defaultAdventDays } from '../data/defaultAdventDays.js';
+import { TOTAL_DAYS } from '../lib/advent.js';
+import { getAllAdventDays, getAnsweredDayNumbers } from '../lib/adventServer.js';
 
-let days = defaultAdventDays;
-
-if (sql) {
-  try {
-    const dbDays = await sql`
-      SELECT day_number, title, subtitle, type, content, extra_data, image_url, question_prompt
-      FROM advent_days
-      ORDER BY day_number ASC;
-    `;
-    if (dbDays && dbDays.length > 0) {
-      days = dbDays;
-    }
-  } catch (e) {
-    console.error('Error fetching days from Neon:', e);
-  }
-}
+const days = await getAllAdventDays();
+const answeredDays = await getAnsweredDayNumbers();
 ---
 
-<div class="w-full max-w-5xl mx-auto px-4 py-8">
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5" id="adventGrid">
+<div class="w-full max-w-5xl mx-auto px-4 py-6 sm:py-8">
+  <!-- Barra de progreso del calendario -->
+  <div class="max-w-md mx-auto mb-7 bg-white/75 backdrop-blur-sm border border-rosepastel-200/80 rounded-2xl px-5 py-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-medium text-vino-800 mb-2">
+      <span>Progreso de diciembre</span>
+      <span id="progressCounter">{answeredDays.length} / {TOTAL_DAYS} respondidos</span>
+    </div>
+    <div class="w-full h-2 rounded-full bg-rosepastel-100 overflow-hidden">
+      <div
+        id="progressBarFill"
+        class="h-full rounded-full bg-gradient-to-r from-rosepastel-400 to-vino-800 transition-all duration-500"
+        style={`width: ${Math.round((answeredDays.length / TOTAL_DAYS) * 100)}%`}
+      ></div>
+    </div>
+  </div>
+
+  <!-- Cuadrícula de 24 páginas por día -->
+  <div
+    class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5"
+    id="adventGrid"
+    data-answered-days={JSON.stringify(answeredDays)}
+  >
     {days.map((day) => (
-      <div 
-        class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 cursor-pointer flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
+      <a
+        href={`/dia/${day.day_number}`}
+        class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
         data-day={day.day_number}
-        data-title={day.title}
-        data-subtitle={day.subtitle}
-        data-content={day.content}
-        data-type={day.type}
-        data-image={day.image_url || ''}
-        data-caption={day.extra_data?.caption || ''}
-        data-question={day.question_prompt}
       >
         <!-- Adorno superior sutil -->
         <div class="w-full flex justify-between items-center text-xs">
@@ -48,156 +48,177 @@ if (sql) {
           <span class="font-serif text-3xl sm:text-4xl font-bold text-vino-800 transition-transform group-hover:scale-110">
             {day.day_number}
           </span>
-          <span class="text-[11px] font-serif italic text-vino-800/70 text-center line-clamp-1 max-w-[90%] mt-1">
+          <span class="text-[11px] font-serif italic text-vino-800/75 text-center line-clamp-1 max-w-[95%] mt-1">
             {day.title}
           </span>
         </div>
 
-        <!-- Indicador inferior (Candado / Sello / Estrella) -->
+        <!-- Indicador inferior (Candado / Abrir / Respondida) -->
         <div class="w-full flex justify-center items-center h-5">
-          <span class="card-icon text-xs text-neutral-400">🔒</span>
+          <span class="card-icon text-[11px] text-neutral-500 font-medium text-center truncate">
+            🔒
+          </span>
         </div>
 
-        <!-- Overlay de desbloqueado / Abierto -->
-        <div class="card-opened-tag absolute top-2 right-2 hidden text-xs">
+        <!-- Sello cuando fue respondido -->
+        <div class="card-opened-tag absolute top-2 right-2 hidden text-xs" title="Pregunta respondida">
           ❤️
         </div>
-      </div>
+      </a>
     ))}
+  </div>
+
+  <!-- Notificación flotante elegante para días bloqueados -->
+  <div
+    id="lockToast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-sm w-[92%] bg-vino-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-dorado-400/40 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs sm:text-sm opacity-0 pointer-events-none transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="lockToastText" class="text-center sm:text-left leading-snug"></span>
+    <a
+      id="lockToastLink"
+      href="/"
+      class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-rosepastel-200 text-vino-900 font-semibold text-xs hover:bg-rosepastel-100 transition"
+    >
+      Ir ahora →
+    </a>
   </div>
 </div>
 
 <script>
-  import confetti from 'canvas-confetti';
+  import { getDayUnlockState, TOTAL_DAYS } from '../lib/advent.js';
 
-  function initCalendar() {
-    const cards = document.querySelectorAll('.advent-card');
-    const modal = document.getElementById('dayModal');
-    const modalContent = document.getElementById('dayModalContent');
-    const modalDayNumber = document.getElementById('modalDayNumber');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalBody = document.getElementById('modalBody');
-    const modalImageContainer = document.getElementById('modalImageContainer');
-    const modalImage = document.getElementById('modalImage') as HTMLImageElement;
-    const modalImageCaption = document.getElementById('modalImageCaption');
-    const modalQuestionPrompt = document.getElementById('modalQuestionPrompt');
-    const answerDayNumber = document.getElementById('answerDayNumber') as HTMLInputElement;
-    const userAnswerInput = document.getElementById('userAnswerInput') as HTMLTextAreaElement;
-    const answerStatus = document.getElementById('answerStatus');
+  const grid = document.getElementById('adventGrid');
+  let answeredDays: number[] = JSON.parse(grid?.getAttribute('data-answered-days') || '[]');
+  let toastTimer: any = null;
 
-    let openedDays: number[] = JSON.parse(localStorage.getItem('advent_opened_days') || '[]');
-    let localAnswers: Record<string, string> = JSON.parse(localStorage.getItem('advent_local_answers') || '{}');
+  function showLockToast(message: string, targetDay: number | null = null) {
+    const toast = document.getElementById('lockToast');
+    const toastText = document.getElementById('lockToastText');
+    const toastLink = document.getElementById('lockToastLink') as HTMLAnchorElement | null;
+    if (!toast || !toastText) return;
 
-    function updateCardStates() {
-      const today = new Date();
-      const currentMonth = today.getMonth(); // 11 es Diciembre (0-indexed)
-      const currentDay = today.getDate();
-
-      cards.forEach((card) => {
-        const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
-        const iconEl = card.querySelector('.card-icon');
-        const badgeEl = card.querySelector('.card-status-badge');
-        const openedTag = card.querySelector('.card-opened-tag');
-
-        // Lógica de desbloqueo:
-        // En Diciembre: días <= día actual están disponibles.
-        const isDecember = currentMonth === 11;
-        const isUnlocked = isDecember && dayNum <= currentDay;
-        const isToday = isDecember && dayNum === currentDay;
-        const isOpened = openedDays.includes(dayNum);
-
-        card.classList.remove('pulse-available', 'opacity-60', 'cursor-not-allowed', 'bg-white/75', 'bg-rosepastel-50/90');
-
-        if (isOpened) {
-          card.classList.add('bg-rosepastel-50/90', 'border-rosepastel-300');
-          if (iconEl) iconEl.textContent = '🌟 Abierta';
-          if (openedTag) openedTag.classList.remove('hidden');
-        } else if (isUnlocked) {
-          card.classList.add('bg-white/90');
-          if (iconEl) iconEl.textContent = '🎁 Abrir';
-          if (isToday) {
-            card.classList.add('pulse-available');
-            if (badgeEl) badgeEl.textContent = '¡Hoy!';
-          }
-        } else {
-          card.classList.add('opacity-60', 'cursor-not-allowed');
-          if (iconEl) iconEl.textContent = '🔒 Bloqueada';
-        }
-
-        // En lugar de clonar elementos (lo que causaba tirones/lag al abrir), solo actualizamos clases y atributos
-      });
+    toastText.textContent = message;
+    if (toastLink) {
+      if (targetDay !== null) {
+        toastLink.href = `/dia/${targetDay}`;
+        toastLink.textContent = `Ir al Día ${targetDay} →`;
+        toastLink.classList.remove('hidden');
+      } else {
+        toastLink.classList.add('hidden');
+      }
     }
 
-    // Enlazar clics una sola vez (Event Delegation) para máxima fluidez y cero lag
-    const grid = document.getElementById('adventGrid');
-    if (grid) {
-      grid.addEventListener('click', (e) => {
-        const card = (e.target as HTMLElement).closest('.advent-card');
-        if (!card) return;
-
-        const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
-        const today = new Date();
-        const isDecember = today.getMonth() === 11;
-        const currentDay = today.getDate();
-        const isUnlocked = isDecember && dayNum <= currentDay;
-
-        if (!isUnlocked) {
-          alert(`Esta ventanita se desbloqueará el ${dayNum} de diciembre 🎄❤️`);
-          return;
-        }
-
-        // Marcar como abierta sin bloquear la UI
-        if (!openedDays.includes(dayNum)) {
-          openedDays.push(dayNum);
-          localStorage.setItem('advent_opened_days', JSON.stringify(openedDays));
-          confetti({
-            particleCount: 30,
-            spread: 50,
-            origin: { y: 0.6 },
-            colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725']
-          });
-        }
-
-        // Llenar modal con datos
-        if (modalDayNumber) modalDayNumber.textContent = `Día ${dayNum}`;
-        if (modalTitle) modalTitle.textContent = card.getAttribute('data-title') || '';
-        if (modalSubtitle) modalSubtitle.textContent = card.getAttribute('data-subtitle') || '';
-        if (modalBody) modalBody.textContent = card.getAttribute('data-content') || '';
-        if (modalQuestionPrompt) modalQuestionPrompt.textContent = card.getAttribute('data-question') || '';
-        if (answerDayNumber) answerDayNumber.value = String(dayNum);
-
-        const existingAnswer = localAnswers[String(dayNum)] || '';
-        if (userAnswerInput) userAnswerInput.value = existingAnswer;
-        if (answerStatus) answerStatus.textContent = existingAnswer ? 'Ya has respondido esta pregunta ✨' : '';
-
-        const imgUrl = card.getAttribute('data-image');
-        const caption = card.getAttribute('data-caption');
-        if (imgUrl && modalImageContainer && modalImage) {
-          modalImage.src = imgUrl;
-          if (modalImageCaption) modalImageCaption.textContent = caption || '';
-          modalImageContainer.classList.remove('hidden');
-        } else if (modalImageContainer) {
-          modalImageContainer.classList.add('hidden');
-        }
-
-        // Mostrar modal con animación fluida
-        if (modal && modalContent) {
-          modal.classList.remove('hidden');
-          requestAnimationFrame(() => {
-            modal.classList.remove('opacity-0');
-            modalContent.classList.remove('scale-95');
-          });
-        }
-
-        updateCardStates();
-      });
-    }
-
-    updateCardStates();
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 4500);
   }
 
-  // Inicializar al cargar
-  document.addEventListener('DOMContentLoaded', initCalendar);
-  initCalendar();
+  function updateCardStates() {
+    const cards = document.querySelectorAll('.advent-card');
+    const openedDays: number[] = JSON.parse(localStorage.getItem('advent_opened_days') || '[]');
+    const now = new Date();
+    const isDecember = now.getMonth() === 11;
+    const currentDay = now.getDate();
+
+    const progressCounter = document.getElementById('progressCounter');
+    const progressBarFill = document.getElementById('progressBarFill');
+    if (progressCounter) {
+      progressCounter.textContent = `${answeredDays.length} / ${TOTAL_DAYS} respondidos`;
+    }
+    if (progressBarFill) {
+      const pct = Math.round((answeredDays.length / TOTAL_DAYS) * 100);
+      progressBarFill.style.width = `${pct}%`;
+    }
+
+    cards.forEach((card) => {
+      const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+      const iconEl = card.querySelector('.card-icon');
+      const badgeEl = card.querySelector('.card-status-badge');
+      const openedTag = card.querySelector('.card-opened-tag');
+
+      const state = getDayUnlockState(dayNum, answeredDays, openedDays, now);
+      const isToday = isDecember && dayNum === currentDay;
+
+      card.classList.remove(
+        'pulse-available',
+        'opacity-65',
+        'cursor-not-allowed',
+        'bg-white/75',
+        'bg-white/95',
+        'bg-rosepastel-50/90',
+        'border-rosepastel-300'
+      );
+      if (openedTag) openedTag.classList.add('hidden');
+
+      if (state.isAnswered) {
+        card.classList.add('bg-rosepastel-50/90', 'border-rosepastel-300');
+        card.setAttribute('aria-disabled', 'false');
+        if (iconEl) iconEl.textContent = '✓ Respondida';
+        if (badgeEl) badgeEl.textContent = 'Listo';
+        if (openedTag) openedTag.classList.remove('hidden');
+      } else if (state.isUnlocked) {
+        card.classList.add('bg-white/95', 'pulse-available');
+        card.setAttribute('aria-disabled', 'false');
+        if (iconEl) iconEl.textContent = '🎁 Abrir';
+        if (badgeEl) badgeEl.textContent = isToday ? '¡Hoy!' : 'Disponible';
+      } else if (state.lockReason === 'previous_question') {
+        card.classList.add('opacity-65', 'cursor-not-allowed', 'bg-white/75');
+        card.setAttribute('aria-disabled', 'true');
+        if (iconEl) iconEl.textContent = `🔒 Día ${state.firstMissingDay}`;
+        if (badgeEl) badgeEl.textContent = 'Pendiente';
+      } else {
+        card.classList.add('opacity-65', 'cursor-not-allowed', 'bg-white/75');
+        card.setAttribute('aria-disabled', 'true');
+        if (iconEl) iconEl.textContent = `🔒 ${dayNum} Dic`;
+        if (badgeEl) badgeEl.textContent = 'Dic';
+      }
+    });
+  }
+
+  if (grid) {
+    grid.addEventListener('click', (e) => {
+      const card = (e.target as HTMLElement).closest('.advent-card') as HTMLElement | null;
+      if (!card) return;
+
+      const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+      const state = getDayUnlockState(dayNum, answeredDays, [], new Date());
+
+      if (!state.isUnlocked) {
+        e.preventDefault();
+        card.classList.add('animate-shake');
+        setTimeout(() => card.classList.remove('animate-shake'), 450);
+
+        if (state.lockReason === 'date') {
+          showLockToast(`🎄 Esta ventanita se activará el ${dayNum} de diciembre.`);
+        } else {
+          showLockToast(
+            `💌 Primero debes responder la pregunta del Día ${state.firstMissingDay} para activar este día.`,
+            state.firstMissingDay
+          );
+        }
+      }
+    });
+  }
+
+  // Sincronizar si el navegador restaura desde bfcache al volver atrás
+  window.addEventListener('pageshow', async (event) => {
+    if (event.persisted) {
+      try {
+        const res = await fetch('/api/progress', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.answeredDays)) {
+            answeredDays = data.answeredDays;
+          }
+        }
+      } catch (err) {}
+    }
+    updateCardStates();
+  });
+
+  updateCardStates();
 </script>
