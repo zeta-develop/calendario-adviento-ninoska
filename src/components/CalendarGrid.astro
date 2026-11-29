@@ -127,69 +127,72 @@ if (sql) {
           if (iconEl) iconEl.textContent = '🔒 Bloqueada';
         }
 
-        // Listener de clic en la tarjeta
-        card.replaceWith(card.cloneNode(true)); // reset listener
+        // En lugar de clonar elementos (lo que causaba tirones/lag al abrir), solo actualizamos clases y atributos
       });
+    }
 
-      // Volver a enlazar clics
-      document.querySelectorAll('.advent-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
-          const today = new Date();
-          const isDecember = today.getMonth() === 11;
-          const currentDay = today.getDate();
-          const isUnlocked = demoMode || (isDecember && dayNum <= currentDay);
+    // Enlazar clics una sola vez (Event Delegation) para máxima fluidez y cero lag
+    const grid = document.getElementById('adventGrid');
+    if (grid) {
+      grid.addEventListener('click', (e) => {
+        const card = (e.target as HTMLElement).closest('.advent-card');
+        if (!card) return;
 
-          if (!isUnlocked) {
-            alert(`Esta ventanita se desbloqueará el ${dayNum} de diciembre 🎄❤️`);
-            return;
-          }
+        const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+        const today = new Date();
+        const isDecember = today.getMonth() === 11;
+        const currentDay = today.getDate();
+        const isUnlocked = demoMode || (isDecember && dayNum <= currentDay);
 
-          // Marcar como abierta
-          if (!openedDays.includes(dayNum)) {
-            openedDays.push(dayNum);
-            localStorage.setItem('advent_opened_days', JSON.stringify(openedDays));
-            confetti({
-              particleCount: 50,
-              spread: 60,
-              origin: { y: 0.6 },
-              colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725']
-            });
-          }
+        if (!isUnlocked) {
+          alert(`Esta ventanita se desbloqueará el ${dayNum} de diciembre 🎄❤️`);
+          return;
+        }
 
-          // Llenar modal con datos
-          if (modalDayNumber) modalDayNumber.textContent = `Día ${dayNum}`;
-          if (modalTitle) modalTitle.textContent = card.getAttribute('data-title') || '';
-          if (modalSubtitle) modalSubtitle.textContent = card.getAttribute('data-subtitle') || '';
-          if (modalBody) modalBody.textContent = card.getAttribute('data-content') || '';
-          if (modalQuestionPrompt) modalQuestionPrompt.textContent = card.getAttribute('data-question') || '';
-          if (answerDayNumber) answerDayNumber.value = String(dayNum);
+        // Marcar como abierta sin bloquear la UI
+        if (!openedDays.includes(dayNum)) {
+          openedDays.push(dayNum);
+          localStorage.setItem('advent_opened_days', JSON.stringify(openedDays));
+          confetti({
+            particleCount: 30,
+            spread: 50,
+            origin: { y: 0.6 },
+            colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725']
+          });
+        }
 
-          const existingAnswer = localAnswers[String(dayNum)] || '';
-          if (userAnswerInput) userAnswerInput.value = existingAnswer;
-          if (answerStatus) answerStatus.textContent = existingAnswer ? 'Ya has respondido esta pregunta ✨' : '';
+        // Llenar modal con datos
+        if (modalDayNumber) modalDayNumber.textContent = `Día ${dayNum}`;
+        if (modalTitle) modalTitle.textContent = card.getAttribute('data-title') || '';
+        if (modalSubtitle) modalSubtitle.textContent = card.getAttribute('data-subtitle') || '';
+        if (modalBody) modalBody.textContent = card.getAttribute('data-content') || '';
+        if (modalQuestionPrompt) modalQuestionPrompt.textContent = card.getAttribute('data-question') || '';
+        if (answerDayNumber) answerDayNumber.value = String(dayNum);
 
-          const imgUrl = card.getAttribute('data-image');
-          const caption = card.getAttribute('data-caption');
-          if (imgUrl && modalImageContainer && modalImage) {
-            modalImage.src = imgUrl;
-            if (modalImageCaption) modalImageCaption.textContent = caption || '';
-            modalImageContainer.classList.remove('hidden');
-          } else if (modalImageContainer) {
-            modalImageContainer.classList.add('hidden');
-          }
+        const existingAnswer = localAnswers[String(dayNum)] || '';
+        if (userAnswerInput) userAnswerInput.value = existingAnswer;
+        if (answerStatus) answerStatus.textContent = existingAnswer ? 'Ya has respondido esta pregunta ✨' : '';
 
-          // Mostrar modal con animación
-          if (modal && modalContent) {
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-              modal.classList.remove('opacity-0');
-              modalContent.classList.remove('scale-95');
-            }, 10);
-          }
+        const imgUrl = card.getAttribute('data-image');
+        const caption = card.getAttribute('data-caption');
+        if (imgUrl && modalImageContainer && modalImage) {
+          modalImage.src = imgUrl;
+          if (modalImageCaption) modalImageCaption.textContent = caption || '';
+          modalImageContainer.classList.remove('hidden');
+        } else if (modalImageContainer) {
+          modalImageContainer.classList.add('hidden');
+        }
 
-          updateCardStates();
-        });
+        // Mostrar modal con animación fluida
+        if (modal && modalContent) {
+          modal.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+          });
+        }
+
+        updateCardStates();
       });
     }
 

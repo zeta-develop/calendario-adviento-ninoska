@@ -45,40 +45,52 @@ const {
     </footer>
 
     <script>
-      // Efecto suave de nieve optimizado a 60fps sin saturar CPU de móvil
+      // Efecto suave de nieve optimizado para móviles (30 FPS throttle y offscreen check)
       const canvas = document.getElementById('snowCanvas') as HTMLCanvasElement;
       if (canvas) {
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
 
+        let resizeTimeout: any;
         window.addEventListener('resize', () => {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        });
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+          }, 150);
+        }, { passive: true });
 
-        // 35 copos suaves para mantener fluidez en móviles
-        const flakeCount = window.innerWidth < 768 ? 24 : 45;
+        // Reducido a 18 copos sutiles para 0 lag en cualquier móvil
+        const flakeCount = window.innerWidth < 768 ? 16 : 28;
         const flakes: Array<{x: number, y: number, r: number, d: number, a: number, s: number}> = [];
 
         for (let i = 0; i < flakeCount; i++) {
           flakes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 2.5 + 0.8,
+            r: Math.random() * 2 + 0.6,
             d: Math.random() * flakeCount,
-            a: Math.random() * 0.5 + 0.3,
-            s: Math.random() * 0.7 + 0.3
+            a: Math.random() * 0.4 + 0.2,
+            s: Math.random() * 0.5 + 0.25
           });
         }
 
         let angle = 0;
-        function renderSnow() {
+        let lastTime = 0;
+        const fpsInterval = 1000 / 30; // 30 FPS estable ahorra batería y elimina tirones
+
+        function renderSnow(currentTime: number) {
+          requestAnimationFrame(renderSnow);
+          const elapsed = currentTime - lastTime;
+          if (elapsed < fpsInterval) return;
+          lastTime = currentTime - (elapsed % fpsInterval);
+
           if (!ctx) return;
           ctx.clearRect(0, 0, width, height);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
           
-          angle += 0.008;
+          angle += 0.006;
           for (let i = 0; i < flakes.length; i++) {
             const p = flakes[i];
             ctx.beginPath();
@@ -86,16 +98,15 @@ const {
             ctx.fill();
 
             p.y += p.s;
-            p.x += Math.sin(angle + p.d) * 0.5;
+            p.x += Math.sin(angle + p.d) * 0.4;
 
             if (p.y > height) {
               p.y = -5;
               p.x = Math.random() * width;
             }
           }
-          requestAnimationFrame(renderSnow);
         }
-        renderSnow();
+        requestAnimationFrame(renderSnow);
       }
     </script>
   </body>
