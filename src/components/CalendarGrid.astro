@@ -86,7 +86,6 @@ if (sql) {
     const userAnswerInput = document.getElementById('userAnswerInput') as HTMLTextAreaElement;
     const answerStatus = document.getElementById('answerStatus');
 
-    let demoMode = localStorage.getItem('advent_demo_mode') === 'true';
     let openedDays: number[] = JSON.parse(localStorage.getItem('advent_opened_days') || '[]');
     let localAnswers: Record<string, string> = JSON.parse(localStorage.getItem('advent_local_answers') || '{}');
 
@@ -102,10 +101,9 @@ if (sql) {
         const openedTag = card.querySelector('.card-opened-tag');
 
         // Lógica de desbloqueo:
-        // En Diciembre: días <= día actual están desbloqueados.
-        // Si demoMode es true: TODOS los días están desbloqueados para pruebas.
+        // En Diciembre: días <= día actual están disponibles.
         const isDecember = currentMonth === 11;
-        const isUnlocked = demoMode || (isDecember && dayNum <= currentDay) || (!isDecember && demoMode);
+        const isUnlocked = isDecember && dayNum <= currentDay;
         const isToday = isDecember && dayNum === currentDay;
         const isOpened = openedDays.includes(dayNum);
 
@@ -142,7 +140,7 @@ if (sql) {
         const today = new Date();
         const isDecember = today.getMonth() === 11;
         const currentDay = today.getDate();
-        const isUnlocked = demoMode || (isDecember && dayNum <= currentDay);
+        const isUnlocked = isDecember && dayNum <= currentDay;
 
         if (!isUnlocked) {
           alert(`Esta ventanita se desbloqueará el ${dayNum} de diciembre 🎄❤️`);
@@ -197,11 +195,6 @@ if (sql) {
     }
 
     updateCardStates();
-
-    window.addEventListener('demo_mode_changed', (e: any) => {
-      demoMode = e.detail;
-      updateCardStates();
-    });
   }
 
   // Inicializar al cargar

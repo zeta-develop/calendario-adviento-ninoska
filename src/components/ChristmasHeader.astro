@@ -21,7 +21,7 @@
     Un pequeño regalo para acompañar tus días de diciembre. Descubre una ventanita cada día, llena de calma, sonrisas y momentos especiales.
   </p>
 
-  <!-- Contador hacia Navidad y árbol decorativo -->
+  <!-- Contador hacia Navidad y reproductor ambiental -->
   <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/70 backdrop-blur-md px-6 py-3.5 rounded-2xl border border-rosepastel-200/80 shadow-romantic mb-6">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-full bg-rosepastel-100 flex items-center justify-center text-xl shadow-inner">
@@ -35,32 +35,20 @@
 
     <div class="h-8 w-px bg-rosepastel-200/70 hidden sm:block"></div>
 
-    <!-- Switch de modo demostración -->
-    <div class="flex items-center gap-2 pl-0 sm:pl-2">
-      <label for="demoToggle" class="text-xs text-neutral-600 cursor-pointer select-none">
-        Modo Demostración (ver todas)
-      </label>
-      <input 
-        type="checkbox" 
-        id="demoToggle" 
-        class="w-4 h-4 text-vino-700 rounded border-rosepastel-300 focus:ring-vino-500 cursor-pointer accent-vino-800"
-      />
+    <!-- Reproductor ambiental sutil -->
+    <div class="flex items-center gap-2">
+      <button 
+        id="musicToggleBtn" 
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-rosepastel-200 text-xs text-vino-800 hover:bg-rosepastel-50 transition shadow-sm"
+        title="Música ambiental"
+      >
+        <span id="musicIcon">🎵</span>
+        <span id="musicLabel">Melodía navideña</span>
+      </button>
+      <audio id="ambientAudio" loop preload="none">
+        <source src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c0cf60b769.mp3?filename=christmas-piano-126884.mp3" type="audio/mpeg" />
+      </audio>
     </div>
-  </div>
-
-  <!-- Reproductor ambiental sutil -->
-  <div class="flex items-center gap-2">
-    <button 
-      id="musicToggleBtn" 
-      class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-rosepastel-200 text-xs text-vino-800 hover:bg-rosepastel-50 transition shadow-sm"
-      title="Música ambiental"
-    >
-      <span id="musicIcon">🎵</span>
-      <span id="musicLabel">Melodía navideña suave</span>
-    </button>
-    <audio id="ambientAudio" loop preload="none">
-      <source src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c0cf60b769.mp3?filename=christmas-piano-126884.mp3" type="audio/mpeg" />
-    </audio>
   </div>
 </header>
 
@@ -110,17 +98,6 @@
           console.log("Audio play blocked by browser interaction policy");
         });
       }
-    });
-  }
-
-  // Modo demo toggle
-  const demoToggle = document.getElementById('demoToggle') as HTMLInputElement;
-  if (demoToggle) {
-    const saved = localStorage.getItem('advent_demo_mode') === 'true';
-    demoToggle.checked = saved;
-    demoToggle.addEventListener('change', () => {
-      localStorage.setItem('advent_demo_mode', demoToggle.checked ? 'true' : 'false');
-      window.dispatchEvent(new CustomEvent('demo_mode_changed', { detail: demoToggle.checked }));
     });
   }
 </script>
