@@ -49,8 +49,8 @@ export const defaultAdventDays = [
     subtitle: "Prohibido terminar el día sin reír",
     type: "meme",
     content: "Recordatorio amistoso: Si en diciembre te sientes con sueño a las 3 de la tarde, no te preocupes... los osos lo llaman hibernación y todos los respetan por eso 🐻💤.",
-    image_url: "/images/honey/IMG-20261005-WA0070.jpg",
-    extra_data: { caption: "Sonreír hace que todo pese menos" },
+    image_url: null,
+    extra_data: { meme_text: "Modo osito en diciembre activado" },
     question_prompt: "¿Qué cosa graciosa o disparate te ha pasado esta semana que te haya sacado una carcajada?"
   },
   {
@@ -167,20 +167,20 @@ export const defaultAdventDays = [
     day_number: 17,
     title: "Frase motivadora",
     subtitle: "Para recargar energías",
-    type: "photo",
+    type: "quote",
     content: "«No tienes que tener todo resuelto hoy. Confía en el ritmo de tu vida y en la persona maravillosa en la que te estás convirtiendo paso a paso.»",
-    image_url: "/images/honey/IMG_20261010_172144.jpg",
-    extra_data: { caption: "Un paso a la vez, con fe y corazón" },
+    image_url: null,
+    extra_data: { mood: "Paz y confianza" },
     question_prompt: "¿Qué meta o deseo personal tienes en mente para el próximo año que te ilusione mucho?"
   },
   {
     day_number: 18,
     title: "Un mensaje para alegrarte el día",
     subtitle: "Sonrisa garantizada",
-    type: "photo",
+    type: "letter",
     content: "Solo pasaba por tu calendario para recordarte que eres increíble, que vales muchísimo y que tu sonrisa tiene el poder de iluminar el día más gris. Que tengas una jornada ligera y hermosa.",
-    image_url: "/images/honey/IMG_20261010_172147.jpg",
-    extra_data: { caption: "Que nada borre esa sonrisa tan tuya" },
+    image_url: null,
+    extra_data: { mood: "Cariño sincero" },
     question_prompt: "¿Qué detalle pequeño (un mensaje, un dulce, un gesto) es capaz de cambiarte un mal día al instante?"
   },
   {
