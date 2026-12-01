@@ -263,7 +263,7 @@ const extra = day.extra_data || {};
               </span>
             </div>
 
-            <p class="text-sm sm:text-base text-[#4E2B33] mb-4 italic font-medium">
+            <p id="dayQuestionPrompt" class="text-sm sm:text-base text-[#4E2B33] mb-4 italic font-medium">
               {day.question_prompt}
             </p>
 
@@ -300,7 +300,17 @@ const extra = day.extra_data || {};
                 >{existingResponse?.user_response || ''}</textarea>
 
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span id="answerStatus" class="text-xs text-vino-700"></span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      id="aniHintBtn"
+                      class="text-xs font-medium text-vino-700 hover:text-vino-900 bg-white/80 hover:bg-white border border-rosepastel-200 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+                    >
+                      <span>🔔</span>
+                      <span>¿No sabes qué responder?</span>
+                    </button>
+                    <span id="answerStatus" class="text-xs text-vino-700"></span>
+                  </div>
                   <div class="flex items-center gap-2 ml-auto">
                     <button
                       type="button"
@@ -415,6 +425,68 @@ const extra = day.extra_data || {};
     }
   })();
 </script>
+
+<!-- Modal de respuesta amorosa generada por LLM -->
+<div id="loveReplyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-vino-950/60 backdrop-blur-sm">
+  <div class="relative w-full max-w-md rounded-2xl bg-gradient-to-b from-crema-50 to-white border border-vino-200 shadow-2xl p-6 text-center">
+    <button
+      id="closeLoveModalBtn"
+      type="button"
+      aria-label="Cerrar mensaje"
+      class="absolute top-3 right-3 w-8 h-8 rounded-full text-vino-500 hover:bg-vino-100 flex items-center justify-center transition"
+    >
+      ✕
+    </button>
+    <div class="text-3xl mb-2">💌</div>
+    <h3 class="font-serif text-xl font-bold text-vino-900 mb-3">Un mensajito para ti</h3>
+    <div id="loveReplyContent" class="text-sm leading-relaxed text-vino-800 min-h-[3.5rem] flex items-center justify-center">
+      <span class="animate-pulse text-vino-600">Escribiendo algo especial para ti...</span>
+    </div>
+    <button
+      id="loveModalOkBtn"
+      type="button"
+      class="mt-5 w-full rounded-xl bg-vino-700 hover:bg-vino-800 text-white font-medium py-2.5 px-4 text-sm transition shadow-sm"
+    >
+      Guardar en mi corazón ❤️
+    </button>
+  </div>
+</div>
+
+<!-- Popup estilo notificación: Ani Notificación -->
+<div
+  id="aniNotificationPopup"
+  role="status"
+  aria-live="polite"
+  class="fixed top-4 right-4 z-50 hidden w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white/95 backdrop-blur-md border border-rosepastel-200 shadow-2xl p-4 transition-all duration-300 translate-y-0"
+>
+  <div class="flex items-start gap-3">
+    <div class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-vino-700 to-rosepastel-500 text-white flex items-center justify-center text-lg shadow-sm">
+      💌
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="font-serif text-sm font-bold text-vino-900">Ani Notificación</span>
+          <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-rosepastel-100 text-vino-700">ahora</span>
+        </div>
+        <button
+          id="closeAniNotifBtn"
+          type="button"
+          aria-label="Cerrar notificación"
+          class="w-6 h-6 rounded-full text-vino-400 hover:text-vino-700 hover:bg-rosepastel-50 flex items-center justify-center text-xs transition"
+        >
+          ✕
+        </button>
+      </div>
+      <p id="aniNotificationContent" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#3D2329]">
+        <span class="animate-pulse text-vino-600">Pensando en nuestro futuro...</span>
+      </p>
+      <p class="mt-2 text-[11px] text-vino-500 font-medium">
+        ✨ Para inspirar tu respuesta
+      </p>
+    </div>
+  </div>
+</div>
 
 <script>
   import confetti from 'canvas-confetti';
@@ -576,6 +648,8 @@ const extra = day.extra_data || {};
           origin: { y: 0.65 },
           colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725'],
         });
+
+        showLoveReplyModal(responseText);
       } catch (err: any) {
         if (statusEl) {
           statusEl.textContent = err?.message || 'Error al guardar, inténtalo de nuevo';
@@ -588,5 +662,119 @@ const extra = day.extra_data || {};
         }
       }
     });
+  }
+
+  const loveModal = document.getElementById('loveReplyModal');
+  const loveContent = document.getElementById('loveReplyContent');
+  const closeLoveModalBtn = document.getElementById('closeLoveModalBtn');
+  const loveModalOkBtn = document.getElementById('loveModalOkBtn');
+
+  function closeLoveModal() {
+    if (!loveModal) return;
+    loveModal.classList.add('hidden');
+    loveModal.classList.remove('flex');
+  }
+
+  closeLoveModalBtn?.addEventListener('click', closeLoveModal);
+  loveModalOkBtn?.addEventListener('click', closeLoveModal);
+  loveModal?.addEventListener('click', (e) => {
+    if (e.target === loveModal) closeLoveModal();
+  });
+
+  function getQuestionText() {
+    return (
+      document.getElementById('dayQuestionPrompt')?.textContent?.trim() ||
+      document.querySelector('#dayUnlockedView h2')?.textContent?.trim() ||
+      ''
+    );
+  }
+
+  async function showLoveReplyModal(userResponse: string) {
+    if (!loveModal || !loveContent) return;
+    closeAniNotification();
+    loveContent.innerHTML = '<span class="animate-pulse text-vino-600">Escribiendo algo especial para ti...</span>';
+    loveModal.classList.remove('hidden');
+    loveModal.classList.add('flex');
+
+    try {
+      const res = await fetch('/api/love-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'reply',
+          day_number: dayNum,
+          user_response: userResponse,
+          question: getQuestionText(),
+        }),
+      });
+      const data = await res.json();
+      loveContent.textContent = data?.reply || 'Cada palabra tuya hace que este diciembre brille todavía más. ❤️';
+    } catch {
+      loveContent.textContent = 'Cada palabra tuya hace que este diciembre brille todavía más. ❤️';
+    }
+  }
+
+  // Ani Notificación: ayuda romántica ofreciéndole un futuro cuando no sabe qué responder
+  const aniPopup = document.getElementById('aniNotificationPopup');
+  const aniContent = document.getElementById('aniNotificationContent');
+  const closeAniNotifBtn = document.getElementById('closeAniNotifBtn');
+  const aniHintBtn = document.getElementById('aniHintBtn');
+  let aniHintShown = false;
+  let aniHintLoading = false;
+
+  function closeAniNotification() {
+    if (!aniPopup) return;
+    aniPopup.classList.add('hidden');
+  }
+
+  closeAniNotifBtn?.addEventListener('click', closeAniNotification);
+
+  async function showAniNotification() {
+    if (!aniPopup || !aniContent || aniHintLoading) return;
+    aniHintShown = true;
+    aniHintLoading = true;
+    aniContent.innerHTML = '<span class="animate-pulse text-vino-600">Pensando en nuestro futuro...</span>';
+    aniPopup.classList.remove('hidden');
+
+    try {
+      const res = await fetch('/api/love-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'hint',
+          day_number: dayNum,
+          question: getQuestionText(),
+        }),
+      });
+      const data = await res.json();
+      aniContent.textContent =
+        data?.reply ||
+        'Yo me imagino mil navidades más contigo, construyendo nuestra propia historia paso a paso. ¿Tú qué sueñas para nosotros? ✨';
+    } catch {
+      aniContent.textContent =
+        'Yo me imagino mil navidades más contigo, construyendo nuestra propia historia paso a paso. ¿Tú qué sueñas para nosotros? ✨';
+    } finally {
+      aniHintLoading = false;
+    }
+  }
+
+  aniHintBtn?.addEventListener('click', () => {
+    showAniNotification();
+  });
+
+  // Si la ventana está desbloqueada, sin responder y lleva 12s sin escribir, mostrar Ani Notificación una vez
+  const unlockedViewEl = document.getElementById('dayUnlockedView');
+  if (!isAnswered && unlockedViewEl && !unlockedViewEl.classList.contains('hidden')) {
+    const idleTimer = window.setTimeout(() => {
+      if (!aniHintShown && !isAnswered && !input?.value.trim()) {
+        showAniNotification();
+      }
+    }, 12000);
+
+    input?.addEventListener('input', () => {
+      if (input.value.trim().length > 0) {
+        window.clearTimeout(idleTimer);
+      }
+    }, { once: true });
   }
 </script>
