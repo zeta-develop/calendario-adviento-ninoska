@@ -427,20 +427,20 @@ const extra = day.extra_data || {};
 </script>
 
 <!-- Modal de respuesta amorosa generada por LLM -->
-<div id="loveReplyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-vino-950/60 backdrop-blur-sm">
-  <div class="relative w-full max-w-md rounded-2xl bg-gradient-to-b from-crema-50 to-white border border-vino-200 shadow-2xl p-6 text-center">
+<div id="loveReplyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-vino-900/60 backdrop-blur-sm">
+  <div class="relative w-full max-w-md rounded-2xl bg-gradient-to-b from-cream-50 to-white border border-rosepastel-200 shadow-2xl p-6 text-center">
     <button
       id="closeLoveModalBtn"
       type="button"
       aria-label="Cerrar mensaje"
-      class="absolute top-3 right-3 w-8 h-8 rounded-full text-vino-500 hover:bg-vino-100 flex items-center justify-center transition"
+      class="absolute top-3 right-3 w-8 h-8 rounded-full text-vino-700 hover:bg-rosepastel-100 flex items-center justify-center transition"
     >
       ✕
     </button>
     <div class="text-3xl mb-2">💌</div>
     <h3 class="font-serif text-xl font-bold text-vino-900 mb-3">Un mensajito para ti</h3>
     <div id="loveReplyContent" class="text-sm leading-relaxed text-vino-800 min-h-[3.5rem] flex items-center justify-center">
-      <span class="animate-pulse text-vino-600">Escribiendo algo especial para ti...</span>
+      <span class="animate-pulse text-vino-700">Escribiendo algo especial para ti...</span>
     </div>
     <button
       id="loveModalOkBtn"
@@ -473,15 +473,15 @@ const extra = day.extra_data || {};
           id="closeAniNotifBtn"
           type="button"
           aria-label="Cerrar notificación"
-          class="w-6 h-6 rounded-full text-vino-400 hover:text-vino-700 hover:bg-rosepastel-50 flex items-center justify-center text-xs transition"
+          class="w-6 h-6 rounded-full text-rosepastel-500 hover:text-vino-700 hover:bg-rosepastel-50 flex items-center justify-center text-xs transition"
         >
           ✕
         </button>
       </div>
       <p id="aniNotificationContent" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#3D2329]">
-        <span class="animate-pulse text-vino-600">Pensando en nuestro futuro...</span>
+        <span class="animate-pulse text-vino-700">Pensando en nuestro futuro...</span>
       </p>
-      <p class="mt-2 text-[11px] text-vino-500 font-medium">
+      <p class="mt-2 text-[11px] text-vino-700 font-medium">
         ✨ Para inspirar tu respuesta
       </p>
     </div>
@@ -692,7 +692,7 @@ const extra = day.extra_data || {};
   async function showLoveReplyModal(userResponse: string) {
     if (!loveModal || !loveContent) return;
     closeAniNotification();
-    loveContent.innerHTML = '<span class="animate-pulse text-vino-600">Escribiendo algo especial para ti...</span>';
+    loveContent.innerHTML = '<span class="animate-pulse text-vino-700">Escribiendo algo especial para ti...</span>';
     loveModal.classList.remove('hidden');
     loveModal.classList.add('flex');
 
@@ -733,7 +733,7 @@ const extra = day.extra_data || {};
     if (!aniPopup || !aniContent || aniHintLoading) return;
     aniHintShown = true;
     aniHintLoading = true;
-    aniContent.innerHTML = '<span class="animate-pulse text-vino-600">Pensando en nuestro futuro...</span>';
+    aniContent.innerHTML = '<span class="animate-pulse text-vino-700">Pensando en nuestro futuro...</span>';
     aniPopup.classList.remove('hidden');
 
     try {
@@ -762,9 +762,10 @@ const extra = day.extra_data || {};
     showAniNotification();
   });
 
-  // Si la ventana está desbloqueada, sin responder y lleva 12s sin escribir, mostrar Ani Notificación una vez
+  // Si la ventana está autenticada, desbloqueada, sin responder y lleva 12s sin escribir, mostrar Ani Notificación una vez
   const unlockedViewEl = document.getElementById('dayUnlockedView');
-  if (!isAnswered && unlockedViewEl && !unlockedViewEl.classList.contains('hidden')) {
+  function scheduleAniIdleHint() {
+    if (isAnswered || !unlockedViewEl || unlockedViewEl.classList.contains('hidden')) return;
     const idleTimer = window.setTimeout(() => {
       if (!aniHintShown && !isAnswered && !input?.value.trim()) {
         showAniNotification();
@@ -776,5 +777,11 @@ const extra = day.extra_data || {};
         window.clearTimeout(idleTimer);
       }
     }, { once: true });
+  }
+
+  if (document.documentElement.classList.contains('advent-authed')) {
+    scheduleAniIdleHint();
+  } else {
+    window.addEventListener('advent_authed', scheduleAniIdleHint, { once: true });
   }
 </script>

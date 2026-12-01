@@ -1,12 +1,9 @@
 import { sql } from '../../lib/db.js';
+import { isAdminAuthorizedRequest } from '../../lib/adminAuth.js';
 
-export async function POST({ request }) {
+export async function POST({ request, cookies }) {
   try {
-    const authHeader = request.headers.get('Authorization') || '';
-    const token = authHeader.replace('Bearer ', '').trim();
-    const adminPass = process.env.ADMIN_PASSWORD || 'ninoska_navidad';
-
-    if (token !== adminPass) {
+    if (!isAdminAuthorizedRequest({ request, cookies })) {
       return new Response(JSON.stringify({ error: 'No autorizado' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' }
