@@ -2,9 +2,11 @@
 // CalendarGrid.astro
 import { TOTAL_DAYS } from '../lib/advent.js';
 import { getAllAdventDays, getAnsweredDayNumbers } from '../lib/adventServer.js';
+import { isDemoAuthenticated } from '../lib/demoAuth.js';
 
 const days = await getAllAdventDays();
 const answeredDays = await getAnsweredDayNumbers();
+const isDemoMode = isDemoAuthenticated(Astro.cookies);
 ---
 
 <div class="w-full max-w-5xl mx-auto px-4 py-6 sm:py-8">
@@ -28,6 +30,7 @@ const answeredDays = await getAnsweredDayNumbers();
     class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5"
     id="adventGrid"
     data-answered-days={JSON.stringify(answeredDays)}
+    data-demo-mode={String(isDemoMode)}
   >
     {days.map((day) => (
       <a
@@ -91,6 +94,7 @@ const answeredDays = await getAnsweredDayNumbers();
 
   const grid = document.getElementById('adventGrid');
   let answeredDays: number[] = JSON.parse(grid?.getAttribute('data-answered-days') || '[]');
+  let isDemoMode = grid?.getAttribute('data-demo-mode') === 'true';
   let toastTimer: any = null;
 
   function showLockToast(message: string, targetDay: number | null = null) {
@@ -140,7 +144,7 @@ const answeredDays = await getAnsweredDayNumbers();
       const badgeEl = card.querySelector('.card-status-badge');
       const openedTag = card.querySelector('.card-opened-tag');
 
-      const state = getDayUnlockState(dayNum, answeredDays, openedDays, now);
+      const state = getDayUnlockState(dayNum, answeredDays, openedDays, now, isDemoMode);
       const isToday = isDecember && dayNum === currentDay;
 
       card.classList.remove(
@@ -161,10 +165,11 @@ const answeredDays = await getAnsweredDayNumbers();
         if (badgeEl) badgeEl.textContent = 'Listo';
         if (openedTag) openedTag.classList.remove('hidden');
       } else if (state.isUnlocked) {
-        card.classList.add('bg-white/95', 'pulse-available');
+        card.classList.add('bg-white/95');
+        if (!isDemoMode || isToday) card.classList.add('pulse-available');
         card.setAttribute('aria-disabled', 'false');
         if (iconEl) iconEl.textContent = '🎁 Abrir';
-        if (badgeEl) badgeEl.textContent = isToday ? '¡Hoy!' : 'Disponible';
+        if (badgeEl) badgeEl.textContent = isDemoMode ? 'Demo' : (isToday ? '¡Hoy!' : 'Disponible');
       } else if (state.lockReason === 'previous_question') {
         card.classList.add('opacity-65', 'cursor-not-allowed', 'bg-white/75');
         card.setAttribute('aria-disabled', 'true');
@@ -185,7 +190,7 @@ const answeredDays = await getAnsweredDayNumbers();
       if (!card) return;
 
       const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
-      const state = getDayUnlockState(dayNum, answeredDays, [], new Date());
+      const state = getDayUnlockState(dayNum, answeredDays, [], new Date(), isDemoMode);
 
       if (!state.isUnlocked) {
         e.preventDefault();
@@ -208,12 +213,19 @@ const answeredDays = await getAnsweredDayNumbers();
   window.addEventListener('pageshow', async (event) => {
     if (event.persisted) {
       try {
-        const res = await fetch('/api/progress', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
+        const [progRes, demoRes] = await Promise.all([
+          fetch('/api/progress', { cache: 'no-store' }),
+          fetch('/api/demo-mode', { cache: 'no-store' }),
+        ]);
+        if (progRes.ok) {
+          const data = await progRes.json();
           if (Array.isArray(data.answeredDays)) {
             answeredDays = data.answeredDays;
           }
+        }
+        if (demoRes.ok) {
+          const demoData = await demoRes.json();
+          isDemoMode = Boolean(demoData.active);
         }
       } catch (err) {}
     }

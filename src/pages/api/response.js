@@ -1,6 +1,7 @@
 import { sql } from '../../lib/db.js';
 import { TOTAL_DAYS, ADVENT_YEAR, getFirstMissingPreviousDay } from '../../lib/advent.js';
 import { getAnsweredDayNumbers } from '../../lib/adventServer.js';
+import { isDemoAuthenticated } from '../../lib/demoAuth.js';
 
 function isPlausiblyUnlockedOnEarth(dayNum) {
   // UTC+14 es la zona horaria más adelantada del mundo; evita falsos rechazos por desfase horario
@@ -15,7 +16,7 @@ function isPlausiblyUnlockedOnEarth(dayNum) {
   return month === 11 && date >= dayNum;
 }
 
-export async function POST({ request }) {
+export async function POST({ request, cookies }) {
   try {
     const body = await request.json();
     const dayNum = Number(body.day_number);
@@ -25,6 +26,17 @@ export async function POST({ request }) {
     if (!Number.isInteger(dayNum) || dayNum < 1 || dayNum > TOTAL_DAYS || !userResponse) {
       return new Response(JSON.stringify({ error: 'Datos inválidos o respuesta vacía' }), {
         status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    if (isDemoAuthenticated(cookies)) {
+      return new Response(JSON.stringify({
+        success: true,
+        demo: true,
+        message: 'Respuesta probada en Modo Demo (no guardada en la base de datos real)'
+      }), {
+        status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
     }

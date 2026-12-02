@@ -28,13 +28,13 @@ export function getFirstMissingPreviousDay(dayNum, answeredDays = []) {
   return null;
 }
 
-export function getDayUnlockState(dayNum, answeredDays = [], openedDays = [], now = new Date()) {
-  const dateUnlocked = isDateUnlockedForDay(dayNum, now);
-  const firstMissingDay = getFirstMissingPreviousDay(dayNum, answeredDays);
+export function getDayUnlockState(dayNum, answeredDays = [], openedDays = [], now = new Date(), demoMode = false) {
+  const dateUnlocked = demoMode || isDateUnlockedForDay(dayNum, now);
+  const firstMissingDay = demoMode ? null : getFirstMissingPreviousDay(dayNum, answeredDays);
   const prevAnswered = firstMissingDay === null;
   const isAnswered = answeredDays.includes(dayNum);
   const isOpened = isAnswered || openedDays.includes(dayNum);
-  const isUnlocked = dateUnlocked && prevAnswered;
+  const isUnlocked = demoMode || (dateUnlocked && prevAnswered);
 
   let lockReason = 'unlocked';
   if (!isUnlocked) {
