@@ -5,7 +5,6 @@ import { getFirstMissingPreviousDay, TOTAL_DAYS } from '../../lib/advent.js';
 import {
   getAdventDayByNumber,
   getAnsweredDayNumbers,
-  getLatestResponseForDay,
 } from '../../lib/adventServer.js';
 import { isDemoAuthenticated } from '../../lib/demoAuth.js';
 
@@ -25,8 +24,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
 const answeredDays = await getAnsweredDayNumbers();
 const firstMissingDay = getFirstMissingPreviousDay(dayNum, answeredDays);
 const prevAnswered = isDemoMode || firstMissingDay === null;
-const existingResponse = await getLatestResponseForDay(dayNum);
-const isAlreadyAnswered = Boolean(existingResponse);
+const isAlreadyAnswered = !isDemoMode && answeredDays.includes(dayNum);
 
 const typeLabels: Record<string, { icon: string; label: string }> = {
   photo: { icon: '📸', label: 'Recuerdo especial' },
@@ -298,24 +296,31 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
               {day.question_prompt}
             </p>
 
-            <!-- Vista cuando ya respondió -->
+            <!-- Vista cuando ya respondió (nunca expone respuestas desde servidor; solo copia local en el dispositivo que respondió) -->
             <div id="savedAnswerBox" class={isAlreadyAnswered ? 'space-y-3' : 'hidden space-y-3'}>
-              <div class="p-4 rounded-xl bg-white/95 border border-rosepastel-200 shadow-inner">
-                <p id="savedAnswerText" class="font-serif text-base text-[#3D2329] whitespace-pre-line leading-relaxed">
-                  {existingResponse?.user_response || ''}
-                </p>
-              </div>
-              <div class="flex items-center justify-between text-xs text-neutral-500">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
                 <span id="savedAnswerStatus" class="text-emerald-700 font-medium">
-                  ✨ ¡Respuesta guardada con éxito!
+                  ✨ La pregunta de este día ya fue respondida.
                 </span>
-                <button
-                  type="button"
-                  id="editAnswerBtn"
-                  class="text-vino-800 hover:underline font-semibold"
-                >
-                  ✏️ Editar respuesta
-                </button>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    id="toggleLocalAnswerBtn"
+                    class="hidden text-vino-700 hover:underline font-semibold"
+                  >
+                    👁️ Ver mi respuesta
+                  </button>
+                  <button
+                    type="button"
+                    id="editAnswerBtn"
+                    class="hidden text-vino-800 hover:underline font-semibold"
+                  >
+                    ✏️ Editar
+                  </button>
+                </div>
+              </div>
+              <div id="savedAnswerTextWrap" class="hidden p-4 rounded-xl bg-white/95 border border-rosepastel-200 shadow-inner">
+                <p id="savedAnswerText" class="font-serif text-base text-[#3D2329] whitespace-pre-line leading-relaxed"></p>
               </div>
             </div>
 
@@ -328,7 +333,7 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
                   placeholder="Escribe aquí tu respuesta para guardarla..."
                   class="w-full text-sm p-3.5 rounded-xl border border-rosepastel-200 focus:outline-none focus:ring-2 focus:ring-vino-500 bg-white/95 placeholder-neutral-400"
                   required
-                >{existingResponse?.user_response || ''}</textarea>
+                ></textarea>
 
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
@@ -605,17 +610,56 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
     renderNextDayControl();
   }
 
-  // Manejo de formulario y edición de respuesta
+  // Manejo de formulario, visualización privada local y edición
   const form = document.getElementById('dayAnswerForm') as HTMLFormElement | null;
   const input = document.getElementById('userAnswerInput') as HTMLTextAreaElement | null;
   const statusEl = document.getElementById('answerStatus');
   const submitBtn = document.getElementById('submitAnswerBtn') as HTMLButtonElement | null;
   const savedBox = document.getElementById('savedAnswerBox');
+  const savedTextWrap = document.getElementById('savedAnswerTextWrap');
   const savedText = document.getElementById('savedAnswerText');
+  const toggleLocalBtn = document.getElementById('toggleLocalAnswerBtn');
   const formContainer = document.getElementById('answerFormContainer');
   const editBtn = document.getElementById('editAnswerBtn');
   const cancelEditBtn = document.getElementById('cancelEditBtn');
   const questionBadge = document.getElementById('questionBadge');
+  const savedStatusEl = document.getElementById('savedAnswerStatus');
+
+  function getLocalAnswer(): string {
+    if (isDemoMode) return '';
+    try {
+      const localAnswers = JSON.parse(localStorage.getItem('advent_local_answers') || '{}');
+      return typeof localAnswers[String(dayNum)] === 'string' ? localAnswers[String(dayNum)] : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function enableLocalAnswerControls(localAnswerText: string) {
+    if (!localAnswerText) return;
+    if (savedText) savedText.textContent = localAnswerText;
+    if (input) input.value = localAnswerText;
+    toggleLocalBtn?.classList.remove('hidden');
+    editBtn?.classList.remove('hidden');
+    if (savedStatusEl && !isDemoMode) {
+      savedStatusEl.textContent = '✨ ¡Respuesta guardada en tu dispositivo!';
+    }
+  }
+
+  // Solo si THIS navegador tiene la copia en localStorage, habilitar ver/editar local
+  if (!isDemoMode) {
+    const existingLocal = getLocalAnswer();
+    if (existingLocal) {
+      enableLocalAnswerControls(existingLocal);
+    }
+  }
+
+  toggleLocalBtn?.addEventListener('click', () => {
+    if (!savedTextWrap || !toggleLocalBtn) return;
+    const isHidden = savedTextWrap.classList.contains('hidden');
+    savedTextWrap.classList.toggle('hidden', !isHidden);
+    toggleLocalBtn.textContent = isHidden ? '🙈 Ocultar mi respuesta' : '👁️ Ver mi respuesta';
+  });
 
   if (editBtn && savedBox && formContainer) {
     editBtn.addEventListener('click', () => {
@@ -663,7 +707,7 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
           throw new Error(data.error || 'No se pudo guardar la respuesta');
         }
 
-        // Sincronizar copia local (solo en modo real) y estado UI
+        // Guardar copia local únicamente en este dispositivo (si no es Modo Demo)
         if (!data.demo) {
           const localAnswers = JSON.parse(localStorage.getItem('advent_local_answers') || '{}');
           localAnswers[String(dayNum)] = responseText;
@@ -672,11 +716,16 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
 
         isAnswered = true;
         if (savedText) savedText.textContent = responseText;
-        const savedStatusEl = document.getElementById('savedAnswerStatus');
+        if (savedTextWrap) savedTextWrap.classList.add('hidden');
+        if (toggleLocalBtn) {
+          toggleLocalBtn.textContent = '👁️ Ver mi respuesta';
+          toggleLocalBtn.classList.remove('hidden');
+        }
+        editBtn?.classList.remove('hidden');
         if (savedStatusEl) {
           savedStatusEl.textContent = data.demo
-            ? '🧪 Respuesta probada en Modo Demo (sin alterar el progreso real)'
-            : '✨ ¡Respuesta guardada con éxito!';
+            ? '🧪 Respuesta probada en Modo Demo (no guardada en BD real)'
+            : '✨ ¡Respuesta guardada en tu dispositivo!';
         }
         if (formContainer) formContainer.classList.add('hidden');
         if (savedBox) savedBox.classList.remove('hidden');

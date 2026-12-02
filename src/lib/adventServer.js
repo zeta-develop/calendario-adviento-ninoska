@@ -47,20 +47,3 @@ export async function getAnsweredDayNumbers() {
     return [];
   }
 }
-
-export async function getLatestResponseForDay(dayNum) {
-  if (!sql) return null;
-  try {
-    const rows = await sql`
-      SELECT id, day_number, user_response, answered_at
-      FROM advent_responses
-      WHERE day_number = ${dayNum}
-      ORDER BY answered_at DESC
-      LIMIT 1;
-    `;
-    return rows && rows.length > 0 ? rows[0] : null;
-  } catch (err) {
-    console.error(`Error fetching response for day ${dayNum}:`, err);
-    return null;
-  }
-}

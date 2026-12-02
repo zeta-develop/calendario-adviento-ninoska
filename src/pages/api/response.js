@@ -86,13 +86,13 @@ export async function POST({ request, cookies }) {
             answered_at = CURRENT_TIMESTAMP,
             is_read = false
         WHERE id = ${existing[0].id}
-        RETURNING id, day_number, user_response, answered_at;
+        RETURNING id, day_number, answered_at;
       `;
     } else {
       result = await sql`
         INSERT INTO advent_responses (day_number, user_response, device_info, answered_at, is_read)
         VALUES (${dayNum}, ${userResponse}, ${deviceInfo}, CURRENT_TIMESTAMP, false)
-        RETURNING id, day_number, user_response, answered_at;
+        RETURNING id, day_number, answered_at;
       `;
     }
 
