@@ -41,6 +41,15 @@ const typeLabels: Record<string, { icon: string; label: string }> = {
 
 const badge = typeLabels[day.type] || { icon: '🎄', label: 'Detalle navideño' };
 const extra = day.extra_data || {};
+
+function extractYoutubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
+const youtubeId = extractYoutubeId(extra.youtube_url);
+const musicUrl = extra.youtube_url || extra.spotify_url || '';
 ---
 
 <Layout title={prevAnswered ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
@@ -196,38 +205,53 @@ const extra = day.extra_data || {};
             </figure>
           )}
 
-          <!-- Tarjeta de canción (si el día incluye spotify_url / song_title) -->
-          {(extra.song_title || extra.spotify_url) && (
-            <div class="mb-6 bg-gradient-to-r from-rosepastel-50 to-cream-100 border border-rosepastel-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-              <div class="flex items-center gap-3 text-center sm:text-left">
-                <div class="w-11 h-11 rounded-full bg-vino-800 text-cream-50 flex items-center justify-center text-lg shadow shrink-0">
-                  🎧
+          <!-- Tarjeta de canción (soporta YouTube embebido y enlace externo) -->
+          {(extra.song_title || musicUrl) && (
+            <div class="mb-6 bg-gradient-to-r from-rosepastel-50 to-cream-100 border border-rosepastel-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                  <div class="w-11 h-11 rounded-full bg-vino-800 text-cream-50 flex items-center justify-center text-lg shadow shrink-0">
+                    🎧
+                  </div>
+                  <div>
+                    <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block">
+                      Canción recomendada
+                    </span>
+                    <p class="font-serif font-bold text-vino-900 text-base">
+                      {extra.song_title || 'Melodía especial'}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block">
-                    Canción recomendada
-                  </span>
-                  <p class="font-serif font-bold text-vino-900 text-base">
-                    {extra.song_title || 'Melodía especial'}
-                  </p>
-                </div>
+                {musicUrl && (
+                  <a
+                    href={musicUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs font-semibold transition shadow shrink-0"
+                  >
+                    {extra.youtube_url ? 'Abrir en YouTube ↗' : 'Escuchar canción ↗'}
+                  </a>
+                )}
               </div>
-              {extra.spotify_url && (
-                <a
-                  href={extra.spotify_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs font-semibold transition shadow shrink-0"
-                >
-                  Escuchar canción ↗
-                </a>
+
+              {youtubeId && (
+                <div class="w-full aspect-video rounded-xl overflow-hidden border border-rosepastel-200/80 shadow-inner bg-black/5">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+                    title={extra.song_title || 'Canción del día'}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    class="w-full h-full border-0"
+                  ></iframe>
+                </div>
               )}
             </div>
           )}
 
           <!-- Carta / Mensaje / Pensamiento principal -->
           <div class="bg-white/85 rounded-2xl p-5 sm:p-7 border border-rosepastel-100 shadow-inner mb-7">
-            <div class="font-serif text-lg sm:text-xl leading-relaxed text-[#4A2830] whitespace-pre-line">
+            <div id="dayMainContent" class="font-serif text-lg sm:text-xl leading-relaxed text-[#4A2830] whitespace-pre-line">
               {day.content}
             </div>
             {extra.author && (
@@ -711,6 +735,48 @@ const extra = day.extra_data || {};
     );
   }
 
+  function getAiHistory(): string[] {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem('advent_ai_history') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function pushAiHistory(reply: string) {
+    if (!reply) return;
+    try {
+      const next = [...getAiHistory(), reply].slice(-8);
+      sessionStorage.setItem('advent_ai_history', JSON.stringify(next));
+    } catch {}
+  }
+
+  async function requestLoveReply(payload: { mode: 'reply' | 'hint'; user_response?: string }, fallback: string) {
+    const dayTitle = document.querySelector('#dayUnlockedView h1')?.textContent?.trim() || '';
+    const dayContent = document.getElementById('dayMainContent')?.textContent?.trim() || '';
+    try {
+      const res = await fetch('/api/love-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          day_number: dayNum,
+          day_title: dayTitle,
+          day_content: dayContent,
+          question: getQuestionText(),
+          previous_replies: getAiHistory().slice(-6),
+        }),
+      });
+      const data = await res.json();
+      const text = data?.reply || fallback;
+      pushAiHistory(text);
+      return text;
+    } catch {
+      return fallback;
+    }
+  }
+
   async function showLoveReplyModal(userResponse: string) {
     if (!loveModal || !loveContent) return;
     closeAniNotification();
@@ -718,22 +784,10 @@ const extra = day.extra_data || {};
     loveModal.classList.remove('hidden');
     loveModal.classList.add('flex');
 
-    try {
-      const res = await fetch('/api/love-reply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'reply',
-          day_number: dayNum,
-          user_response: userResponse,
-          question: getQuestionText(),
-        }),
-      });
-      const data = await res.json();
-      loveContent.textContent = data?.reply || 'Cada palabra tuya hace que este diciembre brille todavía más. ❤️';
-    } catch {
-      loveContent.textContent = 'Cada palabra tuya hace que este diciembre brille todavía más. ❤️';
-    }
+    loveContent.textContent = await requestLoveReply(
+      { mode: 'reply', user_response: userResponse },
+      'Cada palabra tuya hace que este diciembre brille todavía más. ❤️'
+    );
   }
 
   // Ani Notificación: ayuda romántica ofreciéndole un futuro cuando no sabe qué responder
@@ -759,22 +813,10 @@ const extra = day.extra_data || {};
     aniPopup.classList.remove('hidden');
 
     try {
-      const res = await fetch('/api/love-reply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'hint',
-          day_number: dayNum,
-          question: getQuestionText(),
-        }),
-      });
-      const data = await res.json();
-      aniContent.textContent =
-        data?.reply ||
-        'Yo me imagino mil navidades más contigo, construyendo nuestra propia historia paso a paso. ¿Tú qué sueñas para nosotros? ✨';
-    } catch {
-      aniContent.textContent =
-        'Yo me imagino mil navidades más contigo, construyendo nuestra propia historia paso a paso. ¿Tú qué sueñas para nosotros? ✨';
+      aniContent.textContent = await requestLoveReply(
+        { mode: 'hint' },
+        'Yo me imagino mil navidades más contigo, construyendo nuestra propia historia paso a paso. ¿Tú qué sueñas para nosotros? ✨'
+      );
     } finally {
       aniHintLoading = false;
     }

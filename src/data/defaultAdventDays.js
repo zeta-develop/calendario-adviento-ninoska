@@ -12,16 +12,16 @@ export const defaultAdventDays = [
   {
     day_number: 2,
     title: "Una canción especial",
-    subtitle: "Para acompañar tu tarde",
+    subtitle: "Solo Amigos — Piter-G",
     type: "music",
-    content: "Hay canciones que se sienten como un café tibio en una tarde fría. Esta melodía me transmite la tranquilidad y dulzura que transmites al hablar.",
+    content: "«Te conocí como lo haría cualquiera, pero como nadie, yo te fui sincero...»\n\nHay canciones que logran poner en música justo lo que a veces cuesta decir en voz alta. «Solo Amigos» de Piter-G habla de esa mezcla entre querer con sinceridad, los miedos que aparecen en el camino y lo difícil que es acostumbrarse a echar de menos a alguien tan especial.\n\nEscúchala tranquila hoy; cada verso guarda algo muy honesto de lo que sentí al conocerte.",
     image_url: "/images/honey/89e28ed953c94049b3bd7b8cc10e365a.webp",
     extra_data: { 
-      song_title: "Somewhere Only We Know (Acoustic)", 
-      spotify_url: "https://open.spotify.com/search/Somewhere%20Only%20We%20Know",
-      caption: "Música y calma para tu corazón"
+      song_title: "Solo Amigos — Piter-G", 
+      youtube_url: "https://youtu.be/uW1CLMc7pxc?si=FWHij9XNl_eKLm1K",
+      caption: "A veces una canción dice exactamente lo que el corazón siente 🎧"
     },
-    question_prompt: "Si tuvieras que elegir una sola canción para escuchar en bucle todo el mes, ¿cuál sería?"
+    question_prompt: "¿Qué parte de esta canción sientes más cercana o qué canción sientes que describe mejor lo que has sentido este año?"
   },
   {
     day_number: 3,
