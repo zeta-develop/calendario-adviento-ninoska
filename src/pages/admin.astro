@@ -7,6 +7,7 @@ import { isAdminAuthenticated } from '../lib/adminAuth.js';
 const isAuthed = isAdminAuthenticated(Astro.cookies);
 
 let responses: any[] = [];
+let noteChoices: any[] = [];
 let answeredCount = 0;
 let answeredDaysSet = new Set<number>();
 let dbError = null;
@@ -18,6 +19,12 @@ if (isAuthed && sql) {
       FROM advent_responses r
       JOIN advent_days d ON r.day_number = d.day_number
       ORDER BY r.day_number ASC, r.answered_at DESC;
+    `;
+    noteChoices = await sql`
+      SELECT c.day_number, c.note_key, c.choice, c.updated_at, d.extra_data
+      FROM advent_note_choices c
+      JOIN advent_days d ON c.day_number = d.day_number
+      ORDER BY c.day_number ASC;
     `;
     for (const r of responses) {
       answeredDaysSet.add(Number(r.day_number));
@@ -128,6 +135,51 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
             🔄 Actualizar respuestas
           </button>
         </div>
+      </div>
+
+      <!-- Respuesta a Nota Especial (Sí / No) -->
+      <div class="bg-gradient-to-r from-rosepastel-50 via-white to-cream-50 border border-dorado-300/70 rounded-3xl p-6 shadow-romantic mb-8">
+        <h2 class="text-lg font-serif font-bold text-vino-800 mb-3 flex items-center gap-2">
+          <span>🔔</span>
+          <span>Notas Especiales (Sí / No)</span>
+        </h2>
+        {noteChoices.length === 0 ? (
+          <p class="text-xs sm:text-sm text-neutral-500 italic">
+            ⏳ Día 3 (Chat grupal el día 12 con Ani, tú y ella): todavía pendiente de elección.
+          </p>
+        ) : (
+          <div class="space-y-3">
+            {noteChoices.map((nc) => (
+              <div class="p-4 rounded-2xl bg-white border border-rosepastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-vino-800 text-cream-50 text-[11px] font-semibold mr-2">
+                    Día {nc.day_number}
+                  </span>
+                  <span class="font-serif font-bold text-vino-900 text-sm">
+                    {nc.extra_data?.special_note?.title || nc.note_key}
+                  </span>
+                  <p class="text-xs text-neutral-600 mt-1">
+                    {nc.extra_data?.special_note?.message || ''}
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span
+                    class={`px-3.5 py-1.5 rounded-full text-xs font-bold ${
+                      nc.choice === 'si'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-rose-100 text-rose-800 border border-rose-200'
+                    }`}
+                  >
+                    {nc.choice === 'si' ? '✅ Eligió: SÍ' : '❌ Eligió: NO'}
+                  </span>
+                  <span class="text-[11px] text-neutral-400">
+                    {new Date(nc.updated_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <!-- Mapa de los 24 días (marcados automáticamente al responder) -->

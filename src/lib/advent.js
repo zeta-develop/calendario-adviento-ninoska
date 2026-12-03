@@ -52,3 +52,16 @@ export function getDayUnlockState(dayNum, answeredDays = [], openedDays = [], no
     lockReason,
   };
 }
+
+export function isPlausiblyUnlockedOnEarth(dayNum) {
+  // UTC+14 es la zona horaria más adelantada del mundo; evita falsos rechazos por desfase horario
+  // mientras impide registrar respuestas de días futuros antes de que comience ese día en cualquier lugar.
+  const maxEarthNow = new Date(Date.now() + 14 * 60 * 60 * 1000);
+  const year = maxEarthNow.getUTCFullYear();
+  const month = maxEarthNow.getUTCMonth();
+  const date = maxEarthNow.getUTCDate();
+
+  if (year > ADVENT_YEAR) return true;
+  if (year < ADVENT_YEAR) return false;
+  return month === 11 && date >= dayNum;
+}

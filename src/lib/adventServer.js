@@ -47,3 +47,18 @@ export async function getAnsweredDayNumbers() {
     return [];
   }
 }
+
+export async function hasNoteChoiceForDay(dayNum) {
+  if (!sql) return false;
+  try {
+    const rows = await sql`
+      SELECT 1 FROM advent_note_choices
+      WHERE day_number = ${dayNum}
+      LIMIT 1;
+    `;
+    return Boolean(rows && rows.length > 0);
+  } catch (err) {
+    console.error(`Error checking note choice for day ${dayNum}:`, err);
+    return false;
+  }
+}

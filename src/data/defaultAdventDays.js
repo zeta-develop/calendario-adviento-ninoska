@@ -33,7 +33,13 @@ export const defaultAdventDays = [
     extra_data: {
       author: "Para ti, Ninoska",
       caption: "Mi casualidad favorita ✨",
-      dedication: "Coincidir contigo fue de esas sorpresas bonitas que le dan otro brillo al año. Gracias por existir con esa luz tan tuya."
+      dedication: "Coincidir contigo fue de esas sorpresas bonitas que le dan otro brillo al año. Gracias por existir con esa luz tan tuya.",
+      special_note: {
+        key: "chat_dia_12",
+        title: "Una pequeña propuesta para el Día 12",
+        message: "¿Te gustaría que para el día 12 tengamos un chat entre tú, Ani y yo en el mismo grupo?",
+        privacy_note: "De esta nota solo podré leer tu respuesta de Sí o No 💌"
+      }
     },
     question_prompt: "¿Qué pequeño detalle o coincidencia de este año agradeces más?"
   },

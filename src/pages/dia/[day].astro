@@ -5,6 +5,7 @@ import { getFirstMissingPreviousDay, TOTAL_DAYS } from '../../lib/advent.js';
 import {
   getAdventDayByNumber,
   getAnsweredDayNumbers,
+  hasNoteChoiceForDay,
 } from '../../lib/adventServer.js';
 import { isDemoAuthenticated } from '../../lib/demoAuth.js';
 
@@ -25,6 +26,7 @@ const answeredDays = await getAnsweredDayNumbers();
 const firstMissingDay = getFirstMissingPreviousDay(dayNum, answeredDays);
 const prevAnswered = isDemoMode || firstMissingDay === null;
 const isAlreadyAnswered = !isDemoMode && answeredDays.includes(dayNum);
+const isNoteAlreadyAnswered = !isDemoMode && Boolean(day.extra_data?.special_note) && (await hasNoteChoiceForDay(dayNum));
 
 const typeLabels: Record<string, { icon: string; label: string }> = {
   photo: { icon: '📸', label: 'Recuerdo especial' },
@@ -318,6 +320,116 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
                 </div>
               )}
             </div>
+          )}
+
+          <!-- NOTA ESPECIAL CON SELECTOR SÍ / NO (ej. propuesta Día 12 con Ani) -->
+          {extra.special_note && (
+            <section
+              id="specialNoteSection"
+              data-note-key={extra.special_note.key || 'chat_dia_12'}
+              class="bg-gradient-to-br from-cream-50 via-white to-rosepastel-50 border border-dorado-300/70 rounded-2xl p-5 sm:p-6 mb-7 shadow-sm"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2 text-vino-800 font-semibold text-sm">
+                  <span>📝</span>
+                  <span>{extra.special_note.title}</span>
+                </div>
+                <span
+                  id="noteChoiceBadge"
+                  class={`text-[11px] font-medium px-2.5 py-0.5 rounded-full ${
+                    isNoteAlreadyAnswered
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-dorado-300/35 text-vino-800'
+                  }`}
+                >
+                  {isNoteAlreadyAnswered ? '✓ Respondida' : 'Nota especial'}
+                </span>
+              </div>
+
+              <p class="font-serif text-base sm:text-lg leading-relaxed text-[#3D2329] mb-3">
+                {extra.special_note.message}
+              </p>
+
+              {extra.special_note.privacy_note && (
+                <p class="inline-flex items-center gap-1.5 text-xs text-vino-700 bg-rosepastel-100/70 border border-rosepastel-200/80 rounded-xl px-3 py-2 mb-4">
+                  <span>🔒</span>
+                  <span>{extra.special_note.privacy_note}</span>
+                </p>
+              )}
+
+              <!-- Vista cuando ya respondió la nota -->
+              <div id="noteSavedBox" class={isNoteAlreadyAnswered ? 'space-y-3' : 'hidden space-y-3'}>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span id="noteSavedStatus" class="text-emerald-700 font-medium">
+                    ✨ Ya enviaste tu respuesta a esta nota.
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <button
+                      type="button"
+                      id="toggleLocalNoteBtn"
+                      class="hidden text-vino-700 hover:underline font-semibold"
+                    >
+                      👁️ Ver mi elección
+                    </button>
+                    <button
+                      type="button"
+                      id="editNoteChoiceBtn"
+                      class="hidden text-vino-800 hover:underline font-semibold"
+                    >
+                      ✏️ Cambiar
+                    </button>
+                  </div>
+                </div>
+                <div id="noteLocalValueWrap" class="hidden p-3.5 rounded-xl bg-white/95 border border-rosepastel-200 text-sm font-medium text-vino-900 shadow-inner">
+                  Tu elección guardada: <span id="noteLocalValueText" class="font-bold"></span>
+                </div>
+              </div>
+
+              <!-- Selector interactivo Sí / No -->
+              <div id="noteChoiceFormContainer" class={isNoteAlreadyAnswered ? 'hidden space-y-3' : 'space-y-3'}>
+                <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Elige Sí o No">
+                  <button
+                    type="button"
+                    data-note-option="si"
+                    class="note-option-btn py-3 px-4 rounded-xl border border-rosepastel-200 bg-white hover:bg-rosepastel-50 text-vino-800 text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <span>✨</span>
+                    <span>Sí, me gustaría</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-note-option="no"
+                    class="note-option-btn py-3 px-4 rounded-xl border border-rosepastel-200 bg-white hover:bg-rosepastel-50 text-vino-800 text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <span>🤍</span>
+                    <span>No, prefiero que no</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span id="noteChoiceError" class="text-xs text-rose-600 font-medium"></span>
+                  <div class="flex items-center gap-2 ml-auto">
+                    <button
+                      type="button"
+                      id="cancelEditNoteBtn"
+                      class={isNoteAlreadyAnswered
+                        ? 'px-3.5 py-2 rounded-xl border border-rosepastel-200 bg-white text-xs text-neutral-600 hover:text-vino-800 transition'
+                        : 'hidden px-3.5 py-2 rounded-xl border border-rosepastel-200 bg-white text-xs text-neutral-600 hover:text-vino-800 transition'}
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      id="submitNoteChoiceBtn"
+                      disabled
+                      class="px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 disabled:opacity-45 disabled:cursor-not-allowed text-cream-50 text-xs sm:text-sm font-semibold transition shadow"
+                    >
+                      Enviar mi elección 💌
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
           )}
 
           <!-- PREGUNTA DEL DÍA (OBLIGATORIA PARA DESBLOQUEAR EL SIGUIENTE DÍA) -->
@@ -806,6 +918,153 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
           submitBtn.disabled = false;
           submitBtn.innerHTML = '<span>Guardar respuesta</span><span>✉️</span>';
         }
+      }
+    });
+  }
+
+  // Manejo de Nota Especial (Selector Sí / No)
+  const noteSection = document.getElementById('specialNoteSection');
+  if (noteSection) {
+    const noteKey = noteSection.getAttribute('data-note-key') || 'chat_dia_12';
+    const optionBtns = noteSection.querySelectorAll('.note-option-btn');
+    const submitNoteBtn = document.getElementById('submitNoteChoiceBtn') as HTMLButtonElement | null;
+    const noteErrorEl = document.getElementById('noteChoiceError');
+    const noteSavedBox = document.getElementById('noteSavedBox');
+    const noteFormContainer = document.getElementById('noteChoiceFormContainer');
+    const noteSavedStatus = document.getElementById('noteSavedStatus');
+    const noteBadge = document.getElementById('noteChoiceBadge');
+    const toggleLocalNoteBtn = document.getElementById('toggleLocalNoteBtn');
+    const noteLocalWrap = document.getElementById('noteLocalValueWrap');
+    const noteLocalText = document.getElementById('noteLocalValueText');
+    const editNoteBtn = document.getElementById('editNoteChoiceBtn');
+    const cancelEditNoteBtn = document.getElementById('cancelEditNoteBtn');
+
+    let selectedChoice: 'si' | 'no' | null = null;
+
+    function formatChoiceLabel(choice: string) {
+      return choice === 'si' ? 'Sí, me gustaría ✨' : 'No, prefiero que no 🤍';
+    }
+
+    function applySelectedStyles(choice: 'si' | 'no' | null) {
+      selectedChoice = choice;
+      optionBtns.forEach((btn) => {
+        const val = btn.getAttribute('data-note-option');
+        const active = val === choice;
+        btn.classList.toggle('bg-vino-800', active);
+        btn.classList.toggle('text-cream-50', active);
+        btn.classList.toggle('border-vino-800', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-vino-800', !active);
+        btn.classList.toggle('border-rosepastel-200', !active);
+      });
+      if (submitNoteBtn) submitNoteBtn.disabled = !choice;
+    }
+
+    // Mostrar controles locales solo si este dispositivo guardó la elección
+    if (!isDemoMode) {
+      try {
+        const localNotes = JSON.parse(localStorage.getItem('advent_local_note_choices') || '{}');
+        const existingLocalChoice = localNotes[noteKey];
+        if (existingLocalChoice === 'si' || existingLocalChoice === 'no') {
+          if (noteLocalText) noteLocalText.textContent = formatChoiceLabel(existingLocalChoice);
+          applySelectedStyles(existingLocalChoice);
+          toggleLocalNoteBtn?.classList.remove('hidden');
+          editNoteBtn?.classList.remove('hidden');
+        }
+      } catch {}
+    }
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-note-option');
+        if (val === 'si' || val === 'no') {
+          if (noteErrorEl) noteErrorEl.textContent = '';
+          applySelectedStyles(val);
+        }
+      });
+    });
+
+    toggleLocalNoteBtn?.addEventListener('click', () => {
+      if (!noteLocalWrap || !toggleLocalNoteBtn) return;
+      const isHidden = noteLocalWrap.classList.contains('hidden');
+      noteLocalWrap.classList.toggle('hidden', !isHidden);
+      toggleLocalNoteBtn.textContent = isHidden ? '🙈 Ocultar mi elección' : '👁️ Ver mi elección';
+    });
+
+    editNoteBtn?.addEventListener('click', () => {
+      noteSavedBox?.classList.add('hidden');
+      noteFormContainer?.classList.remove('hidden');
+    });
+
+    cancelEditNoteBtn?.addEventListener('click', () => {
+      noteFormContainer?.classList.add('hidden');
+      noteSavedBox?.classList.remove('hidden');
+    });
+
+    submitNoteBtn?.addEventListener('click', async () => {
+      if (!selectedChoice) return;
+      submitNoteBtn.disabled = true;
+      submitNoteBtn.textContent = 'Enviando...';
+      if (noteErrorEl) noteErrorEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/note-choice', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            day_number: dayNum,
+            note_key: noteKey,
+            choice: selectedChoice,
+            device_info: navigator.userAgent,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'No se pudo guardar tu elección');
+        }
+
+        if (!data.demo) {
+          const localNotes = JSON.parse(localStorage.getItem('advent_local_note_choices') || '{}');
+          localNotes[noteKey] = selectedChoice;
+          localStorage.setItem('advent_local_note_choices', JSON.stringify(localNotes));
+        }
+
+        if (noteLocalText) noteLocalText.textContent = formatChoiceLabel(selectedChoice);
+        noteLocalWrap?.classList.add('hidden');
+        if (toggleLocalNoteBtn) {
+          toggleLocalNoteBtn.textContent = '👁️ Ver mi elección';
+          toggleLocalNoteBtn.classList.remove('hidden');
+        }
+        editNoteBtn?.classList.remove('hidden');
+        cancelEditNoteBtn?.classList.remove('hidden');
+
+        if (noteSavedStatus) {
+          noteSavedStatus.textContent = data.demo
+            ? '🧪 Elección probada en Modo Demo (no guardada en BD)'
+            : '✨ ¡Tu respuesta a esta nota fue enviada!';
+        }
+        if (noteBadge) {
+          noteBadge.textContent = '✓ Respondida';
+          noteBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        }
+        noteFormContainer?.classList.add('hidden');
+        noteSavedBox?.classList.remove('hidden');
+
+        if (selectedChoice === 'si') {
+          confetti({
+            particleCount: 45,
+            spread: 60,
+            origin: { y: 0.65 },
+            colors: ['#D4AF37', '#CD566A', '#F7D7DD', '#5C1725'],
+          });
+        }
+      } catch (err: any) {
+        if (noteErrorEl) {
+          noteErrorEl.textContent = err?.message || 'Error al guardar, inténtalo de nuevo';
+        }
+      } finally {
+        submitNoteBtn.disabled = !selectedChoice;
+        submitNoteBtn.textContent = 'Enviar mi elección 💌';
       }
     });
   }
