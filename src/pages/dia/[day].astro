@@ -247,27 +247,61 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
             </div>
           )}
 
-          <!-- Carta / Mensaje / Pensamiento principal -->
-          <div class="bg-white/85 rounded-2xl p-5 sm:p-7 border border-rosepastel-100 shadow-inner mb-7">
-            <div id="dayMainContent" class="font-serif text-lg sm:text-xl leading-relaxed text-[#4A2830] whitespace-pre-line">
-              {day.content}
-            </div>
-            {extra.author && (
-              <p class="mt-4 text-right font-serif italic text-sm text-vino-800/75">
-                — {extra.author}
-              </p>
-            )}
-            {extra.seal && (
-              <div class="mt-5 flex justify-end">
-                <span
-                  class="w-10 h-10 rounded-full bg-vino-800 text-dorado-300 font-serif font-bold text-lg flex items-center justify-center shadow-md border-2 border-dorado-400/50"
-                  title="Sello especial"
-                >
-                  {extra.seal}
-                </span>
+          <!-- Carta / Mensaje / Cita poética principal -->
+          {day.type === 'quote' ? (
+            <div class="bg-gradient-to-b from-white via-cream-50/90 to-rosepastel-50/60 rounded-2xl p-6 sm:p-8 border border-dorado-300/60 shadow-romantic mb-7 text-center relative overflow-hidden">
+              <span class="block font-serif text-5xl leading-none text-dorado-400/80 select-none mb-2" aria-hidden="true">“</span>
+              <div id="dayMainContent" class="space-y-4">
+                <p class="font-serif italic text-xl sm:text-2xl leading-relaxed text-vino-900 whitespace-pre-line">
+                  {day.content}
+                </p>
+                {extra.dedication && (
+                  <>
+                    <div class="w-16 h-px bg-gradient-to-r from-transparent via-dorado-400 to-transparent mx-auto"></div>
+                    <p class="font-serif text-base sm:text-lg leading-relaxed text-[#5A3840] max-w-lg mx-auto whitespace-pre-line">
+                      {extra.dedication}
+                    </p>
+                  </>
+                )}
               </div>
-            )}
-          </div>
+              {extra.author && (
+                <p class="mt-5 font-serif italic text-sm font-medium text-vino-800/80">
+                  — {extra.author}
+                </p>
+              )}
+              {extra.seal && (
+                <div class="mt-5 flex justify-center">
+                  <span
+                    class="w-10 h-10 rounded-full bg-vino-800 text-dorado-300 font-serif font-bold text-lg flex items-center justify-center shadow-md border-2 border-dorado-400/50"
+                    title="Sello especial"
+                  >
+                    {extra.seal}
+                  </span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div class="bg-white/85 rounded-2xl p-5 sm:p-7 border border-rosepastel-100 shadow-inner mb-7">
+              <div id="dayMainContent" class="font-serif text-lg sm:text-xl leading-relaxed text-[#4A2830] whitespace-pre-line">
+                {day.content}
+              </div>
+              {extra.author && (
+                <p class="mt-4 text-right font-serif italic text-sm text-vino-800/75">
+                  — {extra.author}
+                </p>
+              )}
+              {extra.seal && (
+                <div class="mt-5 flex justify-end">
+                  <span
+                    class="w-10 h-10 rounded-full bg-vino-800 text-dorado-300 font-serif font-bold text-lg flex items-center justify-center shadow-md border-2 border-dorado-400/50"
+                    title="Sello especial"
+                  >
+                    {extra.seal}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
 
           <!-- PREGUNTA DEL DÍA (OBLIGATORIA PARA DESBLOQUEAR EL SIGUIENTE DÍA) -->
           <section class="bg-rosepastel-50/90 border border-rosepastel-200 rounded-2xl p-5 sm:p-6 mb-7">

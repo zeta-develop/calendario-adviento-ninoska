@@ -25,13 +25,17 @@ export const defaultAdventDays = [
   },
   {
     day_number: 3,
-    title: "Una frase bonita",
-    subtitle: "Palabras para guardar en el pecho",
+    title: "Mi casualidad favorita",
+    subtitle: "Una frase para guardar en el corazón",
     type: "quote",
-    content: "«Hay personas que son como la brisa del atardecer: no necesitan pedir permiso para dejar una sensación de paz que dura mucho después de haberse ido.»",
+    content: "«Hay personas que llegan sin avisar y, casi sin darse cuenta, se convierten en nuestra casualidad favorita y en el pensamiento más bonito de cada día.»",
     image_url: "/images/honey/IMG-20260927-WA0075.jpg",
-    extra_data: { author: "Pensamiento para ti", caption: "La serenidad de un instante compartido" },
-    question_prompt: "¿Cuál es una frase, consejo o lema que siempre intentas recordar cuando las cosas se complican?"
+    extra_data: {
+      author: "Para ti, Ninoska",
+      caption: "Mi casualidad favorita ✨",
+      dedication: "Coincidir contigo fue de esas sorpresas bonitas que le dan otro brillo al año. Gracias por existir con esa luz tan tuya."
+    },
+    question_prompt: "¿Qué pequeño detalle o coincidencia de este año agradeces más?"
   },
   {
     day_number: 4,
