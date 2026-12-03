@@ -39,13 +39,17 @@ export const defaultAdventDays = [
   },
   {
     day_number: 4,
-    title: "Tres cosas que admiro de ti",
-    subtitle: "Detalles que te hacen única",
-    type: "list",
-    content: "1. Tu serenidad para escuchar con empatía genuina.\n2. La luz sincera que tienen tus ojos cuando te ríes de verdad.\n3. Tu fortaleza interior, incluso en los momentos donde sientes que todo es difícil.",
+    title: "Nuestro primer beso",
+    subtitle: "Entre juegos, una promesa y la foto que quedó pendiente",
+    type: "photo",
+    content: "Todo empezó casi como un juego. Me habías prometido un beso en el cachete y me pasé toda la tarde recordándote la deuda para que la pagaras. Además, queríamos tomarnos una foto justo en ese instante… pero me diste el beso tan rápido que ni siquiera alcancé a tomarla.\n\nAl final, cuando ya era hora de regresar y justo antes de subir a la moto, seguí insistiendo entre risas y un poquito de chantaje de mi parte hasta que te pedí un beso en la boca. Así, entre juegos y nervios bonitos, nació nuestro primer beso.\n\nComo aquella cámara se quedó esperando esa foto, quise recrear con esta imagen ese momento que desde entonces vive guardado en mi memoria.",
     image_url: "/images/honey/IMG-20260930-WA0075.jpg",
-    extra_data: { caption: "Detalles que iluminan cualquier día" },
-    question_prompt: "¿Qué virtud o cualidad tuya es la que más te gusta y valoras de ti misma?"
+    extra_data: {
+      polaroid: true,
+      caption: "La foto que no pude tomar aquel día… recreada para guardar el recuerdo ✨",
+      author: "Un recuerdo que siempre me saca una sonrisa"
+    },
+    question_prompt: "¿Qué fue lo primero que pensaste justo después de ese primer beso antes de subir a la moto?"
   },
   {
     day_number: 5,
