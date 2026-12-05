@@ -56,10 +56,10 @@ export const defaultAdventDays = [
     title: "El colmo de Cupido 😂",
     subtitle: "Prohibido terminar el día sin reírse",
     type: "meme",
-    content: "¿Cuál es el colmo de pedir ayuda en el amor?\n\nMandar a Roberto por el número de Ninoska, que te traiga el de la Mayerli… y cuando al fin invitas a Ninoska por hamburguesas, ¡te pregunte si puede ir la Mayerli! 🍔💀\n\nSolo faltó llegar al local, que el mesero también fuera Roberto y la hamburguesa especial del día se llamara \"La Mayerli\" 😂😂.\n\n— Firma: tu Ranita, especialista en humor \"turbio\" 🐸.",
+    content: "¿Cuál es el colmo de pedir ayuda para conquistar a la mujer que te gusta?\n\nMandar a Roberto por el número de Ninoska, que vuelva feliz con el de la Mayerli… y cuando al fin invitas a Ninoska por hamburguesas, ¡te pregunte si puede ir la Mayerli! 🍔💀\n\nRoberto trayéndome otro contacto y yo tratando de explicarle al universo que desde el día uno, la única que yo quería sentada frente a mí en esas hamburguesas eras tú 😉💘.\n\n— Firma: tu Ranita, especialista en humor \"turbio\" 🐸.",
     image_url: null,
-    extra_data: { meme_text: "El colmo de la Mayerli y Roberto" },
-    question_prompt: "Si algún día cobráramos esas hamburguesas que quedaron en deuda histórica, ¿seguirías metiendo a la Mayerli en el plan o ya le quitamos el puesto a Roberto? 😂🍔"
+    extra_data: { meme_text: "El colmo de Cupido: Roberto vs. Ninoska" },
+    question_prompt: "Seamos sinceros: después de semejante enredo con Roberto, ¿cómo debería invitarte la próxima vez para que digas que sí a esas hamburguesas conmigo (sin intermediarios)? 🍔😉"
   },
   {
     day_number: 6,
