@@ -53,12 +53,12 @@ export const defaultAdventDays = [
   },
   {
     day_number: 5,
-    title: "Operación Cupido Fallida",
-    subtitle: "Prohibido terminar el día sin reírse de cómo empezó todo 😂",
+    title: "El colmo de Cupido 😂",
+    subtitle: "Prohibido terminar el día sin reírse",
     type: "meme",
-    content: "Expediente secreto de mi \"suerte\" contigo 😂:\n\n1️⃣ Nivel de espionaje profesional: no me atreví a pedirte el número directo y mandé a Roberto… y el genio terminó trayéndome el número de la Mayerli 😅.\n\n2️⃣ Nivel de estrategia romántica: cuando por fin te invito a salir, vas tú y preguntas en son de broma si podía ir la Mayerli a comer hamburguesas 🍔😂.\n\n3️⃣ Nivel de logística impecable: tú podías de tarde, yo trabajaba de tarde y la salida pensada de noche… resultado oficial: 0 hamburguesas comidas, excusa perfecta para seguir hablando de todo y Roberto reprobado como Cupido 🧃👻.\n\nP.D. de tu Ranita 🐸: con un inicio tan caótico, ya se veía venir por qué terminamos compartiendo las bromas más \"turbias\"… si hasta la contraseña para entrar aquí nos delata 🤫😂.",
+    content: "¿Cuál es el colmo de pedir ayuda en el amor?\n\nMandar a Roberto por el número de Ninoska, que te traiga el de la Mayerli… y cuando al fin invitas a Ninoska por hamburguesas, ¡te pregunte si puede ir la Mayerli! 🍔💀\n\nSolo faltó llegar al local, que el mesero también fuera Roberto y la hamburguesa especial del día se llamara \"La Mayerli\" 😂😂.\n\n— Firma: tu Ranita, especialista en humor \"turbio\" 🐸.",
     image_url: null,
-    extra_data: { meme_text: "Expediente #01: El caso Roberto y las hamburguesas" },
+    extra_data: { meme_text: "El colmo de la Mayerli y Roberto" },
     question_prompt: "Si algún día cobráramos esas hamburguesas que quedaron en deuda histórica, ¿seguirías metiendo a la Mayerli en el plan o ya le quitamos el puesto a Roberto? 😂🍔"
   },
   {
