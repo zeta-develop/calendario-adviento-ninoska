@@ -73,13 +73,17 @@ export const defaultAdventDays = [
   },
   {
     day_number: 7,
-    title: "Atardecer en Poneloya",
-    subtitle: "Donde el mar guarda calma",
-    type: "photo",
-    content: "Aquel horizonte donde el cielo y el mar se fundían en tonos dorados. Un recordatorio visual de que los lugares más bonitos son aquellos donde el tiempo se detiene un ratito.",
+    title: "A veces hay canciones que describen a la perfección lo que pasa en mi vida",
+    subtitle: "Afecto Rebote — Piter-G",
+    type: "music",
+    content: "«Yo sé que nos quisimos, y sé que tienes miedo… pero no es creer lo que no vimos, es crear lo que no vemos.»\n\nEscucha esta canción tranquila hoy, porque cada verso parece escrito pensando en nuestra realidad. Piter-G canta sobre seguir queriendo aunque uno quede «fuera del juego», sobre preguntarse cuál camino lleva a esa persona como destino… y sobre algo que tú y yo conocemos demasiado bien: el miedo.\n\nSé que hoy tienes tu vida hecha con alguien más, que te asusta soltar lo que ya conoces y que también te da miedo empezar algo conmigo y que al final fracase. Lo entiendo, aunque me duela. Porque por más que yo quisiera borrar tus dudas y demostrar con hechos que estaría dispuesto a darlo todo por ti, hay veces en las que tus miedos terminan pesando más que todo lo que yo pueda hacer o sentir.\n\nAun así, como dice el coro de la canción, si algún día escuchas esta letra recuérdalo siempre: lo único que pido de corazón es que te quieran bonito… tanto y tan bien como te he querido yo.",
     image_url: "/images/honey/IMG_20260924_174530.jpg",
-    extra_data: { caption: "El mar y la brisa marina al caer el sol en Poneloya" },
-    question_prompt: "¿Prefieres los amaneceres frescos de montaña o los atardeceres dorados frente al mar?"
+    extra_data: {
+      song_title: "Afecto Rebote — Piter-G",
+      youtube_url: "https://youtu.be/y_nsO0NKozU?si=CAfatcdInWyMPk4X",
+      caption: "El mar de Poneloya y una canción que dice lo que a veces cuesta aceptar 🎧"
+    },
+    question_prompt: "Al escuchar «Afecto Rebote», ¿qué verso sentiste más parecido a lo que pasa por tu mente cuando piensas en tus miedos y en nosotros? 🎧💭"
   },
   {
     day_number: 8,
