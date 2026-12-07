@@ -81,7 +81,11 @@ export const defaultAdventDays = [
     extra_data: {
       song_title: "Afecto Rebote — Piter-G",
       youtube_url: "https://youtu.be/y_nsO0NKozU?si=CAfatcdInWyMPk4X",
-      caption: "El mar de Poneloya y una canción que dice lo que a veces cuesta aceptar 🎧"
+      caption: "El mar de Poneloya y una canción que dice lo que a veces cuesta aceptar 🎧",
+      note_title: "Notita especial",
+      note_text: "Hay un pequeño regalito esperándote en esta página 💌",
+      note_url: "https://ninoska.vercel.app",
+      note_cta: "Abrir regalito ↗"
     },
     question_prompt: "Al escuchar «Afecto Rebote», ¿qué verso sentiste más parecido a lo que pasa por tu mente cuando piensas en tus miedos y en nosotros? 🎧💭"
   },
