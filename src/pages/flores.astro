@@ -1,0 +1,730 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+---
+
+<Layout title="Un ramo que florece para ti | 24 pequeños detalles para ti">
+  <PasswordModal />
+
+  <div class="requires-calendar-auth w-full max-w-2xl mx-auto px-4 py-8 sm:py-12 flex-grow flex flex-col">
+    <!-- Barra superior -->
+    <nav class="flex items-center justify-between mb-6 gap-3">
+      <a
+        href="/dia/9"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 9</span>
+      </a>
+
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-100 hover:bg-rosepastel-50 border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition"
+      >
+        <span>🎄</span>
+        <span>Calendario</span>
+      </a>
+    </nav>
+
+    <main class="bg-cream-50/95 border border-rosepastel-200/80 rounded-3xl shadow-romantic overflow-hidden">
+      <div class="h-2 bg-gradient-to-r from-rosepastel-200 via-vino-800 to-dorado-300"></div>
+
+      <div class="p-5 sm:p-9">
+        <header class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosepastel-100 text-vino-800 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span>🌱</span>
+            <span>9 de Diciembre</span>
+          </span>
+
+          <h1 class="text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight">
+            Un ramo que florece para ti
+          </h1>
+          <p class="text-sm text-neutral-500 font-sans mt-1.5">
+            Planta la semilla y observa cómo crece paso a paso
+          </p>
+        </header>
+
+        <!-- Escenario interactivo del Time-Lapse -->
+        <section class="relative rounded-2xl border border-rosepastel-200/80 bg-gradient-to-b from-[#FFFDF9] via-[#FDF4F6] to-[#F7E8EC] shadow-inner overflow-hidden mb-6">
+          <!-- Indicador de fase del time-lapse -->
+          <div class="px-4 pt-4 pb-1 flex items-center justify-between gap-3 text-xs">
+            <span id="phaseLabel" class="font-medium text-vino-800/85">
+              Listo para plantar la semilla 🌱
+            </span>
+            <span id="phasePercent" class="font-mono text-[11px] text-neutral-500">
+              0%
+            </span>
+          </div>
+          <div class="mx-4 h-1.5 rounded-full bg-rosepastel-100 overflow-hidden mb-1">
+            <div
+              id="timelapseProgress"
+              class="h-full w-0 rounded-full bg-gradient-to-r from-dorado-400 via-rosepastel-300 to-vino-800 transition-none"
+            ></div>
+          </div>
+
+          <!-- Lienzo SVG del ramo animado -->
+          <div class="relative w-full max-w-lg mx-auto aspect-[6/5] select-none">
+            <svg
+              id="bouquetSvg"
+              viewBox="0 0 600 520"
+              class="w-full h-full block"
+              role="img"
+              aria-label="Animación en time-lapse de una semilla que crece hasta convertirse en un ramo de flores"
+            >
+              <defs>
+                <radialGradient id="sunAura" cx="50%" cy="38%" r="48%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.38" />
+                  <stop offset="60%" stop-color="#FBCFE8" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#FFFBF5" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6B4433" />
+                  <stop offset="55%" stop-color="#4E2F23" />
+                  <stop offset="100%" stop-color="#361E16" />
+                </linearGradient>
+                <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#2E5A36" />
+                  <stop offset="100%" stop-color="#4C8C52" />
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E8A5B8" />
+                  <stop offset="50%" stop-color="#D47A95" />
+                  <stop offset="100%" stop-color="#B85675" />
+                </linearGradient>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Aura de luz cálida -->
+              <circle id="bgAura" cx="300" cy="210" r="215" fill="url(#sunAura)" opacity="0.25" />
+
+              <!-- Grupo dinámico de tallos, hojas, flores, lazo y partículas -->
+              <g id="rootsLayer"></g>
+              <g id="stemsLayer"></g>
+              <g id="leavesLayer"></g>
+              <g id="babysBreathLayer"></g>
+              <g id="flowersLayer"></g>
+              <g id="ribbonLayer" opacity="0"></g>
+
+              <!-- Tierra cálida en la base -->
+              <path
+                d="M 70 438 Q 300 412 530 438 L 530 520 L 70 520 Z"
+                fill="url(#soilGrad)"
+                opacity="0.96"
+              />
+              <path
+                d="M 85 438 Q 300 414 515 438"
+                fill="none"
+                stroke="#8B5E4B"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.65"
+              />
+              <!-- Corte sutil de raíces visibles en la tierra -->
+              <g id="undergroundRoots" opacity="0.9"></g>
+
+              <!-- Semilla animada -->
+              <g id="seedGroup" transform="translate(300, 145)" opacity="0">
+                <circle cx="0" cy="0" r="18" fill="#FDE68A" opacity="0.35" filter="url(#softGlow)" />
+                <path
+                  d="M 0 -13 C 8 -4, 9 7, 0 13 C -9 7, -8 -4, 0 -13 Z"
+                  fill="#A16207"
+                  stroke="#FDE68A"
+                  stroke-width="1.5"
+                />
+                <path d="M 0 -8 C 2 -2, 2 4, 0 9" stroke="#FDE68A" stroke-width="1" fill="none" opacity="0.7" />
+              </g>
+
+              <!-- Punto luminoso donde caerá la semilla -->
+              <ellipse
+                id="soilTarget"
+                cx="300"
+                cy="428"
+                rx="24"
+                ry="6"
+                fill="#FDE68A"
+                opacity="0.45"
+              />
+
+              <!-- Destellos / pétalos flotantes -->
+              <g id="particlesLayer"></g>
+            </svg>
+
+            <!-- Botón inicial flotante para plantar la semilla -->
+            <div
+              id="plantOverlay"
+              class="absolute inset-0 flex flex-col items-center justify-center bg-cream-50/20 backdrop-blur-[1px] transition-opacity duration-500"
+            >
+              <button
+                id="plantSeedBtn"
+                type="button"
+                class="group px-7 py-4 rounded-2xl bg-vino-800 hover:bg-vino-700 text-cream-50 font-serif text-lg sm:text-xl font-semibold shadow-romantic transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-3 cursor-pointer"
+              >
+                <span class="text-2xl group-hover:scale-110 transition-transform">🌱</span>
+                <span>Plantar semilla</span>
+              </button>
+              <p class="mt-3 text-xs text-vino-800/75 font-medium bg-white/80 px-3 py-1 rounded-full border border-rosepastel-200">
+                Toca para iniciar el time-lapse
+              </p>
+            </div>
+          </div>
+
+          <!-- Mensaje final al completar el crecimiento -->
+          <div
+            id="finalMessageBox"
+            class="hidden px-5 pb-6 pt-2 text-center transition-all duration-700 opacity-0 translate-y-3"
+          >
+            <div class="inline-block bg-white/95 border border-dorado-300/80 rounded-2xl px-6 py-5 shadow-md max-w-md mx-auto">
+              <p class="font-serif italic text-2xl sm:text-3xl font-bold text-vino-800 leading-snug">
+                «Así puede ser nuestro amor»
+              </p>
+              <p class="mt-2 text-xs sm:text-sm text-[#5A3840] leading-relaxed">
+                Empieza con algo pequeño, se cuida con paciencia cada día… y termina floreciendo en algo hermoso.
+              </p>
+              <button
+                id="replayBtn"
+                type="button"
+                class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rosepastel-100 hover:bg-rosepastel-200 text-vino-800 text-xs font-semibold transition cursor-pointer"
+              >
+                <span>↻</span>
+                <span>Volver a plantar</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Poema romántico real de Rubén Darío -->
+        <section class="bg-gradient-to-b from-white via-cream-50/90 to-rosepastel-50/60 rounded-2xl p-6 sm:p-8 border border-dorado-300/60 shadow-romantic text-center relative overflow-hidden">
+          <span class="block font-serif text-5xl leading-none text-dorado-400/80 select-none mb-1" aria-hidden="true">“</span>
+          <p class="text-[11px] uppercase tracking-widest text-vino-800/70 font-semibold mb-3">
+            «Amo, amas» — Rubén Darío
+          </p>
+          <p class="font-serif italic text-lg sm:text-xl leading-relaxed text-vino-900 whitespace-pre-line">Amar, amar, amar, amar siempre, con todo
+el ser y con la tierra y con el cielo,
+con lo claro del sol y lo oscuro del lodo:
+amar por toda ciencia y amar por todo anhelo.
+
+Y cuando la montaña de la vida
+nos sea dura y larga y alta y llena de abismos,
+amar la inmensidad que es de amor encendida
+¡y arder en la fusión de nuestros pechos mismos!</p>
+          <div class="mt-5 flex justify-center">
+            <span class="w-10 h-10 rounded-full bg-vino-800 text-dorado-300 font-serif font-bold text-lg flex items-center justify-center shadow-md border-2 border-dorado-400/50">
+              💐
+            </span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const phaseLabel = document.getElementById('phaseLabel') as HTMLElement | null;
+  const phasePercent = document.getElementById('phasePercent') as HTMLElement | null;
+  const progressBar = document.getElementById('timelapseProgress') as HTMLElement | null;
+  const plantOverlay = document.getElementById('plantOverlay') as HTMLElement | null;
+  const plantSeedBtn = document.getElementById('plantSeedBtn') as HTMLButtonElement | null;
+  const replayBtn = document.getElementById('replayBtn') as HTMLButtonElement | null;
+  const finalMessageBox = document.getElementById('finalMessageBox') as HTMLElement | null;
+
+  const seedGroup = document.getElementById('seedGroup');
+  const soilTarget = document.getElementById('soilTarget');
+  const bgAura = document.getElementById('bgAura');
+  const undergroundRoots = document.getElementById('undergroundRoots');
+  const stemsLayer = document.getElementById('stemsLayer');
+  const leavesLayer = document.getElementById('leavesLayer');
+  const babysBreathLayer = document.getElementById('babysBreathLayer');
+  const flowersLayer = document.getElementById('flowersLayer');
+  const ribbonLayer = document.getElementById('ribbonLayer');
+  const particlesLayer = document.getElementById('particlesLayer');
+
+  function el(tag: string, attrs: Record<string, string | number>) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    return node;
+  }
+
+  function clamp01(v: number) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function easeOutCubic(t: number) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeOutBack(t: number) {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  function seg(progress: number, start: number, end: number) {
+    return clamp01((progress - start) / (end - start));
+  }
+
+  interface AnimatedPath {
+    node: SVGPathElement;
+    len: number;
+    start: number;
+    end: number;
+  }
+
+  interface AnimatedNode {
+    node: SVGGElement;
+    start: number;
+    end: number;
+    cx: number;
+    cy: number;
+    targetScale: number;
+    rot: number;
+  }
+
+  interface BloomFlower {
+    group: SVGGElement;
+    outerPetals: SVGElement[];
+    midPetals: SVGElement[];
+    core: SVGElement;
+    start: number;
+    end: number;
+    cx: number;
+    cy: number;
+  }
+
+  let rootPaths: AnimatedPath[] = [];
+  let stemPaths: AnimatedPath[] = [];
+  let leafNodes: AnimatedNode[] = [];
+  let breathNodes: AnimatedNode[] = [];
+  let bloomFlowers: BloomFlower[] = [];
+  let floatingParticles: { node: SVGElement; x0: number; y0: number; speed: number; sway: number; phase: number }[] = [];
+
+  let animFrameId: number | null = null;
+  let particleFrameId: number | null = null;
+
+  function buildScene() {
+    if (
+      !undergroundRoots ||
+      !stemsLayer ||
+      !leavesLayer ||
+      !babysBreathLayer ||
+      !flowersLayer ||
+      !ribbonLayer ||
+      !particlesLayer
+    ) {
+      return;
+    }
+
+    undergroundRoots.innerHTML = '';
+    stemsLayer.innerHTML = '';
+    leavesLayer.innerHTML = '';
+    babysBreathLayer.innerHTML = '';
+    flowersLayer.innerHTML = '';
+    ribbonLayer.innerHTML = '';
+    particlesLayer.innerHTML = '';
+
+    rootPaths = [];
+    stemPaths = [];
+    leafNodes = [];
+    breathNodes = [];
+    bloomFlowers = [];
+    floatingParticles = [];
+
+    // 1. Raíces bajo tierra (parten del punto 300, 442)
+    const rootDefs = [
+      { d: 'M 300 442 Q 285 468 258 492', w: 2.8, s: 0.12, e: 0.28 },
+      { d: 'M 300 442 Q 300 474 296 504', w: 3.2, s: 0.11, e: 0.27 },
+      { d: 'M 300 442 Q 320 468 346 495', w: 2.8, s: 0.13, e: 0.29 },
+      { d: 'M 282 468 Q 262 478 242 482', w: 1.8, s: 0.18, e: 0.30 },
+      { d: 'M 318 468 Q 340 478 362 484', w: 1.8, s: 0.19, e: 0.31 },
+    ];
+    for (const r of rootDefs) {
+      const p = el('path', {
+        d: r.d,
+        fill: 'none',
+        stroke: '#E7C896',
+        'stroke-width': r.w,
+        'stroke-linecap': 'round',
+        opacity: 0.85,
+      }) as SVGPathElement;
+      undergroundRoots.appendChild(p);
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = `${len}`;
+      rootPaths.push({ node: p, len, start: r.s, end: r.e });
+    }
+
+    // 2. Tallos elegantes que nacen en 300, 434 y se abren en ramo
+    const stemDefs = [
+      { d: 'M 300 434 Q 292 340 210 218', w: 5.2, s: 0.22, e: 0.50 },
+      { d: 'M 300 434 Q 296 330 250 165', w: 5.6, s: 0.23, e: 0.52 },
+      { d: 'M 300 434 Q 300 320 300 135', w: 6.2, s: 0.21, e: 0.51 },
+      { d: 'M 300 434 Q 306 330 352 162', w: 5.6, s: 0.24, e: 0.53 },
+      { d: 'M 300 434 Q 312 340 395 215', w: 5.2, s: 0.25, e: 0.54 },
+      { d: 'M 300 434 Q 286 355 245 258', w: 4.5, s: 0.27, e: 0.55 },
+      { d: 'M 300 434 Q 316 355 358 256', w: 4.5, s: 0.28, e: 0.56 },
+      { d: 'M 300 434 Q 280 350 175 268', w: 3.6, s: 0.30, e: 0.56 },
+      { d: 'M 300 434 Q 322 350 425 266', w: 3.6, s: 0.31, e: 0.57 },
+    ];
+    for (const st of stemDefs) {
+      const p = el('path', {
+        d: st.d,
+        fill: 'none',
+        stroke: 'url(#stemGrad)',
+        'stroke-width': st.w,
+        'stroke-linecap': 'round',
+      }) as SVGPathElement;
+      stemsLayer.appendChild(p);
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = `${len}`;
+      stemPaths.push({ node: p, len, start: st.s, end: st.e });
+    }
+
+    // 3. Hojas verdes y eucalipto a lo largo de los tallos
+    const leafDefs = [
+      { x: 266, y: 318, rot: -48, scale: 1.0, s: 0.38, e: 0.56, color: '#3E7A47' },
+      { x: 334, y: 316, rot: 48, scale: 1.0, s: 0.39, e: 0.57, color: '#3E7A47' },
+      { x: 245, y: 274, rot: -60, scale: 0.95, s: 0.42, e: 0.60, color: '#4E8C57' },
+      { x: 356, y: 272, rot: 60, scale: 0.95, s: 0.43, e: 0.61, color: '#4E8C57' },
+      { x: 215, y: 245, rot: -72, scale: 0.85, s: 0.46, e: 0.64, color: '#689F74' },
+      { x: 386, y: 244, rot: 72, scale: 0.85, s: 0.47, e: 0.65, color: '#689F74' },
+      { x: 282, y: 242, rot: -34, scale: 0.9, s: 0.45, e: 0.63, color: '#3B7244' },
+      { x: 318, y: 240, rot: 34, scale: 0.9, s: 0.46, e: 0.64, color: '#3B7244' },
+      { x: 188, y: 275, rot: -82, scale: 0.8, s: 0.49, e: 0.66, color: '#78AD85' },
+      { x: 412, y: 274, rot: 82, scale: 0.8, s: 0.50, e: 0.67, color: '#78AD85' },
+    ];
+    for (const lf of leafDefs) {
+      const g = el('g', {
+        transform: `translate(${lf.x}, ${lf.y}) rotate(${lf.rot}) scale(0)`,
+      }) as SVGGElement;
+      const shape = el('path', {
+        d: 'M 0 0 C -11 -10, -11 -30, 0 -42 C 11 -30, 11 -10, 0 0 Z',
+        fill: lf.color,
+      });
+      const vein = el('path', {
+        d: 'M 0 -3 L 0 -35',
+        stroke: '#A7D7B2',
+        'stroke-width': 1.2,
+        opacity: 0.65,
+      });
+      g.appendChild(shape);
+      g.appendChild(vein);
+      leavesLayer.appendChild(g);
+      leafNodes.push({
+        node: g,
+        start: lf.s,
+        end: lf.e,
+        cx: lf.x,
+        cy: lf.y,
+        targetScale: lf.scale,
+        rot: lf.rot,
+      });
+    }
+
+    // 4. Florecitas blancas tipo "nube" (gypsophila)
+    const breathCoords = [
+      [182, 232], [228, 192], [272, 148], [328, 146], [374, 192],
+      [420, 230], [206, 268], [396, 266], [270, 224], [332, 222],
+      [172, 265], [428, 263],
+    ];
+    breathCoords.forEach(([bx, by], idx) => {
+      const g = el('g', {
+        transform: `translate(${bx}, ${by}) scale(0)`,
+      }) as SVGGElement;
+      const offsets = [[0, 0], [-7, -5], [7, -4], [-5, 6], [6, 5]];
+      for (const [ox, oy] of offsets) {
+        g.appendChild(el('circle', { cx: ox, cy: oy, r: 3.6, fill: '#FFFFFF', opacity: 0.95 }));
+        g.appendChild(el('circle', { cx: ox, cy: oy, r: 1.3, fill: '#FDE68A' }));
+      }
+      babysBreathLayer.appendChild(g);
+      breathNodes.push({
+        node: g,
+        start: 0.58 + idx * 0.018,
+        end: 0.78 + idx * 0.016,
+        cx: bx,
+        cy: by,
+        targetScale: 1,
+        rot: 0,
+      });
+    });
+
+    // 5. Flores protagonistas (rosas vino, rosas pastel y peonías crema)
+    const flowerSpecs = [
+      { cx: 300, cy: 135, r: 34, palette: ['#7A1C33', '#9D2846', '#C94A6A', '#FDE68A'], s: 0.52, e: 0.84 },
+      { cx: 250, cy: 165, r: 30, palette: ['#F2B5C8', '#F8D1DE', '#FCE7EF', '#FBBF24'], s: 0.55, e: 0.85 },
+      { cx: 352, cy: 162, r: 30, palette: ['#FFF7ED', '#FEF3C7', '#FFFFFF', '#F59E0B'], s: 0.56, e: 0.86 },
+      { cx: 210, cy: 218, r: 28, palette: ['#881337', '#BE123C', '#FB7185', '#FDE68A'], s: 0.58, e: 0.87 },
+      { cx: 395, cy: 215, r: 28, palette: ['#F4B8CA', '#FAD6E2', '#FFF1F5', '#FBBF24'], s: 0.59, e: 0.88 },
+      { cx: 245, cy: 258, r: 27, palette: ['#FFFDF7', '#FDE8D7', '#FFFFFF', '#F59E0B'], s: 0.61, e: 0.89 },
+      { cx: 358, cy: 256, r: 27, palette: ['#7A1C33', '#A62B4A', '#D95B7A', '#FDE68A'], s: 0.62, e: 0.90 },
+      { cx: 300, cy: 205, r: 32, palette: ['#F3B6C9', '#FAD7E3', '#FFF5F8', '#F59E0B'], s: 0.60, e: 0.89 },
+    ];
+
+    for (const f of flowerSpecs) {
+      const g = el('g', { transform: `translate(${f.cx}, ${f.cy}) scale(0)` }) as SVGGElement;
+      const outerPetals: SVGElement[] = [];
+      const midPetals: SVGElement[] = [];
+
+      // 8 pétalos exteriores
+      for (let i = 0; i < 8; i++) {
+        const angle = i * 45;
+        const p = el('ellipse', {
+          cx: 0,
+          cy: -f.r * 0.52,
+          rx: f.r * 0.42,
+          ry: f.r * 0.56,
+          fill: f.palette[0],
+          transform: `rotate(${angle}) scale(0.3)`,
+          opacity: 0.95,
+        });
+        g.appendChild(p);
+        outerPetals.push(p);
+      }
+
+      // 6 pétalos medios
+      for (let i = 0; i < 6; i++) {
+        const angle = i * 60 + 18;
+        const p = el('ellipse', {
+          cx: 0,
+          cy: -f.r * 0.34,
+          rx: f.r * 0.34,
+          ry: f.r * 0.44,
+          fill: f.palette[1],
+          transform: `rotate(${angle}) scale(0.25)`,
+          opacity: 0.96,
+        });
+        g.appendChild(p);
+        midPetals.push(p);
+      }
+
+      // Centro en espiral suave
+      const core = el('g', {});
+      core.appendChild(el('circle', { cx: 0, cy: 0, r: f.r * 0.28, fill: f.palette[2] }));
+      core.appendChild(el('circle', { cx: 0, cy: 0, r: f.r * 0.14, fill: f.palette[3] }));
+      g.appendChild(core);
+
+      flowersLayer.appendChild(g);
+      bloomFlowers.push({
+        group: g,
+        outerPetals,
+        midPetals,
+        core,
+        start: f.s,
+        end: f.e,
+        cx: f.cx,
+        cy: f.cy,
+      });
+    }
+
+    // 6. Moño y lazo satinado que envuelve el ramo
+    const ribbonWrap = el('rect', {
+      x: 277,
+      y: 344,
+      width: 46,
+      height: 16,
+      rx: 7,
+      fill: 'url(#ribbonGrad)',
+    });
+    const bowLeft = el('path', {
+      d: 'M 294 352 C 268 334, 248 352, 266 365 C 276 371, 288 360, 294 352 Z',
+      fill: 'url(#ribbonGrad)',
+    });
+    const bowRight = el('path', {
+      d: 'M 306 352 C 332 334, 352 352, 334 365 C 324 371, 312 360, 306 352 Z',
+      fill: 'url(#ribbonGrad)',
+    });
+    const tailLeft = el('path', {
+      d: 'M 295 358 Q 278 392 266 418 L 278 414 Q 289 390 299 360 Z',
+      fill: '#C96886',
+    });
+    const tailRight = el('path', {
+      d: 'M 305 358 Q 322 392 335 418 L 323 414 Q 312 390 301 360 Z',
+      fill: '#C96886',
+    });
+    const knot = el('circle', { cx: 300, cy: 353, r: 7, fill: '#B85675' });
+    ribbonLayer.append(tailLeft, tailRight, ribbonWrap, bowLeft, bowRight, knot);
+
+    // 7. Destellos y pétalos suaves para el final
+    const pColors = ['#FDE68A', '#F4B8CA', '#C94A6A', '#FFFFFF'];
+    for (let i = 0; i < 16; i++) {
+      const x0 = 150 + (i * 21) % 300;
+      const y0 = 110 + (i * 37) % 210;
+      const isPetal = i % 2 === 0;
+      const node = isPetal
+        ? el('ellipse', {
+            cx: x0,
+            cy: y0,
+            rx: 4.5,
+            ry: 2.8,
+            fill: pColors[i % pColors.length],
+            opacity: 0,
+          })
+        : el('circle', {
+            cx: x0,
+            cy: y0,
+            r: 2.6,
+            fill: '#FDE68A',
+            opacity: 0,
+          });
+      particlesLayer.appendChild(node);
+      floatingParticles.push({
+        node,
+        x0,
+        y0,
+        speed: 0.4 + (i % 4) * 0.15,
+        sway: 6 + (i % 3) * 4,
+        phase: i * 0.7,
+      });
+    }
+  }
+
+  function startFloatingParticles() {
+    if (particleFrameId) cancelAnimationFrame(particleFrameId);
+    const t0 = performance.now();
+    function tick(now: number) {
+      const elapsed = (now - t0) / 1000;
+      for (const p of floatingParticles) {
+        const dy = (elapsed * 18 * p.speed) % 140;
+        const dx = Math.sin(elapsed * 1.4 + p.phase) * p.sway;
+        const alpha = Math.sin(((dy / 140) * Math.PI)) * 0.75;
+        p.node.setAttribute('transform', `translate(${dx.toFixed(1)}, ${(-dy).toFixed(1)})`);
+        p.node.setAttribute('opacity', alpha.toFixed(2));
+      }
+      particleFrameId = requestAnimationFrame(tick);
+    }
+    particleFrameId = requestAnimationFrame(tick);
+  }
+
+  function updateStage(p: number) {
+    // Barra y etiqueta de fase
+    const pct = Math.round(p * 100);
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    if (phasePercent) phasePercent.textContent = `${pct}%`;
+
+    if (phaseLabel) {
+      if (p < 0.14) phaseLabel.textContent = 'Sembrando la semilla… 🌱';
+      else if (p < 0.30) phaseLabel.textContent = 'Echando raíces profundas… 🌿';
+      else if (p < 0.52) phaseLabel.textContent = 'Time-lapse: creciendo los tallos… 🌷';
+      else if (p < 0.76) phaseLabel.textContent = 'Brotando hojas y capullos… 🌸';
+      else if (p < 0.94) phaseLabel.textContent = 'Abriendo el ramo completo… 💐';
+      else phaseLabel.textContent = '¡El ramo ha florecido! ✨';
+    }
+
+    if (bgAura) {
+      bgAura.setAttribute('opacity', (0.25 + p * 0.65).toFixed(2));
+    }
+
+    // Semilla cayendo (0.00 -> 0.14) y ocultándose bajo la tierra
+    if (seedGroup && soilTarget) {
+      if (p < 0.14) {
+        const sp = easeOutCubic(seg(p, 0, 0.14));
+        const sy = 145 + sp * (434 - 145);
+        seedGroup.setAttribute('transform', `translate(300, ${sy.toFixed(1)}) scale(${(1 - sp * 0.18).toFixed(2)})`);
+        seedGroup.setAttribute('opacity', '1');
+        soilTarget.setAttribute('opacity', (0.45 * (1 - sp)).toFixed(2));
+      } else {
+        const fade = 1 - seg(p, 0.14, 0.25);
+        seedGroup.setAttribute('transform', 'translate(300, 434) scale(0.82)');
+        seedGroup.setAttribute('opacity', Math.max(0, fade).toFixed(2));
+        soilTarget.setAttribute('opacity', '0');
+      }
+    }
+
+    // Raíces
+    for (const r of rootPaths) {
+      const rp = easeOutCubic(seg(p, r.start, r.end));
+      r.node.style.strokeDashoffset = `${(r.len * (1 - rp)).toFixed(1)}`;
+    }
+
+    // Tallos
+    for (const st of stemPaths) {
+      const sp = easeOutCubic(seg(p, st.start, st.end));
+      st.node.style.strokeDashoffset = `${(st.len * (1 - sp)).toFixed(1)}`;
+    }
+
+    // Hojas
+    for (const lf of leafNodes) {
+      const lp = easeOutBack(seg(p, lf.start, lf.end));
+      const sc = Math.max(0, lp * lf.targetScale);
+      lf.node.setAttribute('transform', `translate(${lf.cx}, ${lf.cy}) rotate(${lf.rot}) scale(${sc.toFixed(3)})`);
+    }
+
+    // Florecitas blancas
+    for (const b of breathNodes) {
+      const bp = easeOutBack(seg(p, b.start, b.end));
+      b.node.setAttribute('transform', `translate(${b.cx}, ${b.cy}) scale(${Math.max(0, bp).toFixed(3)})`);
+    }
+
+    // Flores principales abriéndose
+    for (const fl of bloomFlowers) {
+      const fp = seg(p, fl.start, fl.end);
+      const baseScale = easeOutBack(clamp01(fp * 1.4));
+      fl.group.setAttribute('transform', `translate(${fl.cx}, ${fl.cy}) scale(${Math.max(0, baseScale).toFixed(3)})`);
+
+      const outerOpen = 0.3 + 0.7 * easeOutCubic(seg(fp, 0.15, 0.85));
+      fl.outerPetals.forEach((pt, idx) => {
+        pt.setAttribute('transform', `rotate(${idx * 45}) scale(${outerOpen.toFixed(3)})`);
+      });
+
+      const midOpen = 0.25 + 0.75 * easeOutCubic(seg(fp, 0.3, 1.0));
+      fl.midPetals.forEach((pt, idx) => {
+        pt.setAttribute('transform', `rotate(${idx * 60 + 18}) scale(${midOpen.toFixed(3)})`);
+      });
+    }
+
+    // Lazo del ramo
+    if (ribbonLayer) {
+      const rp = easeOutCubic(seg(p, 0.78, 0.94));
+      ribbonLayer.setAttribute('opacity', rp.toFixed(2));
+    }
+  }
+
+  function runTimelapse() {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    if (particleFrameId) cancelAnimationFrame(particleFrameId);
+
+    buildScene();
+
+    if (plantOverlay) {
+      plantOverlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+    if (finalMessageBox) {
+      finalMessageBox.classList.add('hidden', 'opacity-0', 'translate-y-3');
+    }
+
+    const durationMs = 9000;
+    const startTime = performance.now();
+
+    function frame(now: number) {
+      const p = clamp01((now - startTime) / durationMs);
+      updateStage(p);
+
+      if (p < 1) {
+        animFrameId = requestAnimationFrame(frame);
+      } else {
+        startFloatingParticles();
+        if (finalMessageBox) {
+          finalMessageBox.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            finalMessageBox.classList.remove('opacity-0', 'translate-y-3');
+          });
+        }
+      }
+    }
+
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  buildScene();
+  plantSeedBtn?.addEventListener('click', runTimelapse);
+  replayBtn?.addEventListener('click', runTimelapse);
+</script>
