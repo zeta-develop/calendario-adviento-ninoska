@@ -101,13 +101,19 @@ export const defaultAdventDays = [
   },
   {
     day_number: 9,
-    title: "Pregunta para conocernos mejor",
-    subtitle: "Curiosidades que no salen en una charla común",
-    type: "photo",
-    content: "Dicen que los pequeños detalles revelan mundos enteros. Aquellos recuerdos que forjaron quiénes somos hoy.",
-    image_url: "/images/honey/IMG_20260924_174619.jpg",
-    extra_data: { caption: "La inmensidad del agua y las historias del alma" },
-    question_prompt: "De pequeña, ¿cuál era tu mayor sueño o qué profesión inocente decías que tendrías de grande?"
+    title: "Un ramo de flores para ti",
+    subtitle: "«Amo, amas» — Rubén Darío",
+    type: "quote",
+    content: "Amar, amar, amar, amar siempre, con todo\nel ser y con la tierra y con el cielo,\ncon lo claro del sol y lo oscuro del lodo:\namar por toda ciencia y amar por todo anhelo.\n\nY cuando la montaña de la vida\nnos sea dura y larga y alta y llena de abismos,\namar la inmensidad que es de amor encendida\n¡y arder en la fusión de nuestros pechos mismos!",
+    image_url: "/images/ramo-flores-dia9.jpg",
+    extra_data: {
+      polaroid: true,
+      caption: "Un ramo de flores para iluminar tu 9 de diciembre 💐",
+      author: "Rubén Darío («Amo, amas»)",
+      dedication: "Hoy quise regalarte estas flores junto a unos versos reales de nuestro gran poeta nicaragüense. Porque incluso cuando la montaña de la vida se siente alta o difícil, el cariño sincero siempre encuentra cómo florecer.",
+      seal: "💐"
+    },
+    question_prompt: "¿Qué flor de este ramo te gustó más y qué verso de Rubén Darío te tocó más el corazón hoy? 💐✨"
   },
   {
     day_number: 10,
