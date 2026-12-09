@@ -101,7 +101,7 @@ export const defaultAdventDays = [
   },
   {
     day_number: 9,
-    title: "Un ramo que florece para ti",
+    title: "Un detalle que florece para ti",
     subtitle: "«Amo, amas» — Rubén Darío",
     type: "quote",
     content: "Amar, amar, amar, amar siempre, con todo\nel ser y con la tierra y con el cielo,\ncon lo claro del sol y lo oscuro del lodo:\namar por toda ciencia y amar por todo anhelo.\n\nY cuando la montaña de la vida\nnos sea dura y larga y alta y llena de abismos,\namar la inmensidad que es de amor encendida\n¡y arder en la fusión de nuestros pechos mismos!",
@@ -110,13 +110,13 @@ export const defaultAdventDays = [
       caption: "La inmensidad del agua y las historias del alma",
       author: "Rubén Darío («Amo, amas»)",
       dedication: "Hoy quise unir este recuerdo con unos versos reales de nuestro gran poeta nicaragüense y un detalle animado pensado especialmente para ti.",
-      seal: "💐",
+      seal: "🌹",
       note_title: "Detalle animado de hoy 🌱",
-      note_text: "Preparé una página especial donde puedes plantar una semilla y ver crecer un ramo de flores en time-lapse:",
+      note_text: "Preparé una página especial donde puedes plantar una semilla y ver crecer una rosa en time-lapse:",
       note_url: "/flores",
-      note_cta: "Ver ramo florecer 🌱"
+      note_cta: "Ver rosa florecer 🌹"
     },
-    question_prompt: "¿Qué sentiste al ver crecer el ramo desde la semilla y qué verso de Rubén Darío te gustó más hoy? 🌱💐"
+    question_prompt: "Si pudieras soltar por un instante cualquier miedo y pedir un deseo para ti, ¿qué es lo que más anhela tu corazón?"
   },
   {
     day_number: 10,

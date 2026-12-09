@@ -5,11 +5,13 @@ import { isDemoAuthenticated } from '../lib/demoAuth.js';
 interface Props {
   title?: string;
   description?: string;
+  hideFooter?: boolean;
 }
 
 const { 
   title = "24 pequeños detalles para ti | Calendario de Adviento",
-  description = "Un pequeño regalo para acompañar tus días de diciembre."
+  description = "Un pequeño regalo para acompañar tus días de diciembre.",
+  hideFooter = false,
 } = Astro.props;
 
 const isDemoActive = isDemoAuthenticated(Astro.cookies);
@@ -60,6 +62,7 @@ const isDemoActive = isDemoAuthenticated(Astro.cookies);
       <slot />
     </main>
 
+    {!hideFooter && (
     <footer class="py-8 text-center text-xs text-vino-800/60 relative z-10 border-t border-rosepastel-200/50">
       <p class="font-serif italic text-sm">Creado con cariño y dedicación para iluminar tu diciembre ✨</p>
       <div class="mt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] text-neutral-400">
@@ -86,6 +89,7 @@ const isDemoActive = isDemoAuthenticated(Astro.cookies);
         )}
       </div>
     </footer>
+    )}
 
     {!isDemoActive && (
       <div
