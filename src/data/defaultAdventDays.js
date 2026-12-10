@@ -125,7 +125,11 @@ export const defaultAdventDays = [
     type: "letter",
     content: "A veces siento que lo que más necesita tu corazón no son promesas enormes ni presiones, sino un lugar sin ruido. Un espacio tranquilo —como mirar un paisaje en silencio o escuchar el mar— donde puedas soltar las dudas, respirar hondo y simplemente ser tú.\n\nAdmiro muchísimo esa mezcla tuya de ternura y honestidad, incluso cuando los nervios o el miedo aparecen. No hace falta tener todas las respuestas ni forzar nada; pero sí creo que mereces vivir lo que sientes con calma, elegir lo que te dé paz y disfrutar sin culpa de lo que hace sonreír al alma.\n\nPor mi parte, quiero que sepas que aquí tienes a alguien que no te esconde lo que siente: alguien dispuesto a tener valentía cuando toque dar un paso, a cuidar tus silencios y a regalarte momentos sencillos llenos de risas, cariño sincero y conversaciones sin sentido… de esos donde el mundo afuera deja de importar.",
     image_url: "/images/honey/IMG_20260924_174620.jpg",
-    extra_data: { caption: "Donde el ruido del mundo se apaga y solo queda calma" },
+    extra_data: {
+      caption: "Donde el ruido del mundo se apaga y solo queda calma",
+      preview_code: "Ani",
+      visible_excerpt: "A veces siento que lo que más necesita tu corazón no son promesas enormes ni presiones, sino un lugar sin ruido."
+    },
     question_prompt: "Cuando piensas en lo que te da paz de verdad, ¿qué es lo que hoy le pedirías a la vida sin miedo?"
   },
   {

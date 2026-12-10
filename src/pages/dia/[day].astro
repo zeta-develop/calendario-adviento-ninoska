@@ -48,6 +48,8 @@ function extractYoutubeId(url?: string): string | null {
 
 const youtubeId = extractYoutubeId(extra.youtube_url);
 const musicUrl = extra.youtube_url || extra.spotify_url || '';
+const previewCode = typeof extra.preview_code === 'string' ? extra.preview_code.trim() : '';
+const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible_excerpt : '';
 ---
 
 <Layout title={prevAnswered ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
@@ -151,6 +153,46 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
           </a>
         </section>
 
+        <!-- Vista de código secreto para vista previa anticipada -->
+        <section
+          id="dayCodeGateView"
+          class="hidden bg-cream-50/95 border border-rosepastel-200 rounded-3xl shadow-romantic p-8 sm:p-10 text-center my-auto"
+        >
+          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-rosepastel-100 flex items-center justify-center text-3xl shadow-inner">
+            🔑
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/30 text-vino-800 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span>Día {dayNum}</span>
+            <span>•</span>
+            <span>Adelanto especial</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-serif font-bold text-vino-800 mb-3">
+            Esta ventanita pide un código
+          </h1>
+          <p class="text-sm sm:text-base text-[#5A3840] max-w-md mx-auto leading-relaxed mb-6">
+            Ingresa el código secreto para abrir un adelanto del <strong>Día {dayNum}</strong> ✨
+          </p>
+          <form id="dayCodeGateForm" class="max-w-xs mx-auto space-y-3">
+            <input
+              id="dayCodeInput"
+              type="text"
+              placeholder="Escribe el código..."
+              autocomplete="off"
+              class="w-full text-center text-sm px-4 py-3 rounded-xl border border-rosepastel-200 bg-white focus:outline-none focus:ring-2 focus:ring-vino-500"
+              required
+            />
+            <p id="dayCodeError" class="hidden text-xs text-rose-700 font-medium">
+              Código incorrecto. Inténtalo de nuevo ✨
+            </p>
+            <button
+              type="submit"
+              class="w-full px-6 py-3 rounded-2xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-sm font-semibold transition shadow-md cursor-pointer"
+            >
+              Entrar 🔑
+            </button>
+          </form>
+        </section>
+
         <!-- Vista completa del día desbloqueado -->
         <article
           id="dayUnlockedView"
@@ -175,11 +217,11 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
               )}
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight">
+            <h1 class="day-censored-target text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight">
               {day.title}
             </h1>
             {day.subtitle && (
-              <p class="text-sm text-neutral-500 font-sans mt-1.5">
+              <p class="day-censored-target text-sm text-neutral-500 font-sans mt-1.5">
                 {day.subtitle}
               </p>
             )}
@@ -203,7 +245,7 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
                 )}
               </figure>
             ) : (
-              <figure class="mb-7 rounded-2xl overflow-hidden border border-rosepastel-200/90 shadow-md bg-white flex flex-col items-center">
+              <figure class="day-censored-target mb-7 rounded-2xl overflow-hidden border border-rosepastel-200/90 shadow-md bg-white flex flex-col items-center">
                 <div class="w-full max-h-[440px] sm:max-h-[520px] flex items-center justify-center bg-black/5 overflow-hidden p-1.5">
                   <img
                     src={day.image_url}
@@ -508,6 +550,8 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
     data-first-missing={firstMissingDay !== null ? String(firstMissingDay) : ''}
     data-is-answered={String(isAlreadyAnswered)}
     data-demo-mode={String(isDemoMode)}
+    data-preview-code={previewCode}
+    data-visible-excerpt={visibleExcerpt}
     class="hidden"
   ></div>
 </Layout>
@@ -522,12 +566,16 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
     const prevAnswered = meta.getAttribute('data-prev-answered') === 'true';
     const firstMissing = meta.getAttribute('data-first-missing');
     const isDemoMode = meta.getAttribute('data-demo-mode') === 'true';
+    const previewCode = (meta.getAttribute('data-preview-code') || '').trim();
+    const visibleExcerpt = meta.getAttribute('data-visible-excerpt') || '';
 
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth();
     const date = now.getDate();
-    const dateUnlocked = isDemoMode || year > 2026 || (year === 2026 && month === 11 && date >= dayNum);
+    const realDateUnlocked = year > 2026 || (year === 2026 && month === 11 && date >= dayNum);
+    const dateUnlocked = isDemoMode || realDateUnlocked;
+    const isPreviewCensored = Boolean(previewCode) && !realDateUnlocked;
 
     if (!prevAnswered) {
       // Si tampoco ha llegado la fecha, aclararlo amablemente
@@ -545,7 +593,112 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
     }
 
     const lockedByDateView = document.getElementById('dayLockedByDateView');
+    const codeGateView = document.getElementById('dayCodeGateView');
     const unlockedView = document.getElementById('dayUnlockedView');
+
+    function applyPreviewCensorship() {
+      if (!isPreviewCensored) return;
+
+      document.querySelectorAll('.day-censored-target').forEach(function (el) {
+        el.classList.add('blur-[6px]', 'select-none', 'pointer-events-none');
+      });
+
+      const mainContentEl = document.getElementById('dayMainContent');
+      if (mainContentEl && visibleExcerpt) {
+        const fullText = mainContentEl.textContent || '';
+        const idx = fullText.indexOf(visibleExcerpt);
+        mainContentEl.textContent = '';
+
+        if (idx >= 0) {
+          const beforeText = fullText.slice(0, idx);
+          const afterText = fullText.slice(idx + visibleExcerpt.length);
+
+          if (beforeText) {
+            const bSpan = document.createElement('span');
+            bSpan.className = 'blur-[5px] select-none pointer-events-none opacity-65';
+            bSpan.setAttribute('aria-hidden', 'true');
+            bSpan.textContent = beforeText;
+            mainContentEl.appendChild(bSpan);
+          }
+
+          const visSpan = document.createElement('span');
+          visSpan.className = 'text-vino-900 font-medium';
+          visSpan.textContent = visibleExcerpt;
+          mainContentEl.appendChild(visSpan);
+
+          if (afterText) {
+            const aSpan = document.createElement('span');
+            aSpan.className = 'blur-[5px] select-none pointer-events-none opacity-65';
+            aSpan.setAttribute('aria-hidden', 'true');
+            aSpan.textContent = afterText;
+            mainContentEl.appendChild(aSpan);
+          }
+        } else {
+          mainContentEl.classList.add('blur-[5px]', 'select-none', 'pointer-events-none');
+          mainContentEl.textContent = fullText;
+        }
+      }
+
+      const answerInput = document.getElementById('userAnswerInput');
+      const submitBtn = document.getElementById('submitAnswerBtn');
+      const hintBtn = document.getElementById('aniHintBtn');
+      const answerStatus = document.getElementById('answerStatus');
+      const questionBadge = document.getElementById('questionBadge');
+
+      if (answerInput) {
+        answerInput.disabled = true;
+        answerInput.placeholder = 'Podrás responder esta pregunta el ' + dayNum + ' de diciembre 🔒';
+        answerInput.classList.add('opacity-60', 'cursor-not-allowed', 'bg-neutral-100/80');
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+      if (hintBtn) {
+        hintBtn.classList.add('hidden');
+      }
+      if (questionBadge) {
+        questionBadge.textContent = '🔒 Disponible mañana';
+      }
+      if (answerStatus) {
+        answerStatus.textContent = '🔒 Hoy solo puedes leer la pregunta; se habilitará para responder el ' + dayNum + ' de diciembre.';
+      }
+    }
+
+    if (isPreviewCensored) {
+      const storageKey = 'advent_preview_code_day_' + dayNum;
+      let hasCode = false;
+      try {
+        hasCode = sessionStorage.getItem(storageKey) === '1';
+      } catch (e) {}
+
+      if (hasCode) {
+        applyPreviewCensorship();
+        if (unlockedView) unlockedView.classList.remove('hidden');
+      } else {
+        if (codeGateView) codeGateView.classList.remove('hidden');
+        const codeForm = document.getElementById('dayCodeGateForm');
+        const codeInput = document.getElementById('dayCodeInput');
+        const codeError = document.getElementById('dayCodeError');
+        if (codeForm && codeInput) {
+          codeForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const val = (codeInput.value || '').trim().toLowerCase();
+            if (val === previewCode.toLowerCase()) {
+              try { sessionStorage.setItem(storageKey, '1'); } catch (err) {}
+              if (codeError) codeError.classList.add('hidden');
+              if (codeGateView) codeGateView.classList.add('hidden');
+              applyPreviewCensorship();
+              if (unlockedView) unlockedView.classList.remove('hidden');
+            } else {
+              if (codeError) codeError.classList.remove('hidden');
+              codeInput.focus();
+            }
+          });
+        }
+      }
+      return;
+    }
 
     if (dateUnlocked) {
       if (unlockedView) unlockedView.classList.remove('hidden');
@@ -625,6 +778,8 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
   const dayNum = Number(meta?.getAttribute('data-day') || '0');
   const prevAnswered = meta?.getAttribute('data-prev-answered') === 'true';
   const isDemoMode = meta?.getAttribute('data-demo-mode') === 'true';
+  const previewCode = (meta?.getAttribute('data-preview-code') || '').trim();
+  const isPreviewCensored = Boolean(previewCode) && !isDateUnlockedForDay(dayNum, new Date());
   let isAnswered = meta?.getAttribute('data-is-answered') === 'true';
 
   // Control de música ambiental en la página del día
@@ -684,7 +839,7 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
   }
 
   // Si este día está visible y desbloqueado hoy, marcamos como abierto (solo en modo real) y lanzamos confeti
-  if (isDemoMode || (prevAnswered && isDateUnlockedForDay(dayNum, new Date()))) {
+  if (!isPreviewCensored && (isDemoMode || (prevAnswered && isDateUnlockedForDay(dayNum, new Date())))) {
     if (!isDemoMode) {
       const openedDays: number[] = JSON.parse(localStorage.getItem('advent_opened_days') || '[]');
       if (!openedDays.includes(dayNum)) {
@@ -770,6 +925,7 @@ const musicUrl = extra.youtube_url || extra.spotify_url || '';
   if (form && input) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isPreviewCensored) return;
       const responseText = input.value.trim();
       if (!responseText) return;
 

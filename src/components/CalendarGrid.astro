@@ -37,6 +37,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
         href={`/dia/${day.day_number}`}
         class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
         data-day={day.day_number}
+        data-has-preview-code={String(Boolean(day.extra_data?.preview_code))}
       >
         <!-- Adorno superior sutil -->
         <div class="w-full flex justify-between items-center text-xs">
@@ -51,7 +52,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
           <span class="font-serif text-3xl sm:text-4xl font-bold text-vino-800 transition-transform group-hover:scale-110">
             {day.day_number}
           </span>
-          <span class="text-[11px] font-serif italic text-vino-800/75 text-center line-clamp-1 max-w-[95%] mt-1">
+          <span class="card-title text-[11px] font-serif italic text-vino-800/75 text-center line-clamp-1 max-w-[95%] mt-1">
             {day.title}
           </span>
         </div>
@@ -140,12 +141,15 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
 
     cards.forEach((card) => {
       const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+      const hasPreviewCode = card.getAttribute('data-has-preview-code') === 'true';
       const iconEl = card.querySelector('.card-icon');
       const badgeEl = card.querySelector('.card-status-badge');
+      const titleEl = card.querySelector('.card-title');
       const openedTag = card.querySelector('.card-opened-tag');
 
       const state = getDayUnlockState(dayNum, answeredDays, openedDays, now, isDemoMode);
       const isToday = isDecember && dayNum === currentDay;
+      const canPreviewWithCode = !state.isUnlocked && state.lockReason === 'date' && state.prevAnswered && hasPreviewCode;
 
       card.classList.remove(
         'pulse-available',
@@ -175,6 +179,12 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
         card.setAttribute('aria-disabled', 'true');
         if (iconEl) iconEl.textContent = `🔒 Día ${state.firstMissingDay}`;
         if (badgeEl) badgeEl.textContent = 'Pendiente';
+      } else if (canPreviewWithCode) {
+        card.classList.add('bg-white/95', 'pulse-available');
+        card.setAttribute('aria-disabled', 'false');
+        if (iconEl) iconEl.textContent = '🔑 Con código';
+        if (badgeEl) badgeEl.textContent = 'Adelanto';
+        if (titleEl) titleEl.textContent = 'Requiere código ✨';
       } else {
         card.classList.add('opacity-65', 'cursor-not-allowed', 'bg-white/75');
         card.setAttribute('aria-disabled', 'true');
@@ -190,9 +200,11 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
       if (!card) return;
 
       const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
+      const hasPreviewCode = card.getAttribute('data-has-preview-code') === 'true';
       const state = getDayUnlockState(dayNum, answeredDays, [], new Date(), isDemoMode);
+      const canPreviewWithCode = !state.isUnlocked && state.lockReason === 'date' && state.prevAnswered && hasPreviewCode;
 
-      if (!state.isUnlocked) {
+      if (!state.isUnlocked && !canPreviewWithCode) {
         e.preventDefault();
         card.classList.add('animate-shake');
         setTimeout(() => card.classList.remove('animate-shake'), 450);
