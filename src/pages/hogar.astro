@@ -65,6 +65,13 @@ const memories = [
 <Layout title="Un domingo que se quedó a vivir en mí | 24 pequeños detalles" hideFooter={true}>
   <PasswordModal />
 
+  <!-- Preconexión y precarga de imágenes/música para apertura instantánea -->
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  {memories.map((mem) => (
+    <link rel="preload" as="image" href={mem.src} />
+  ))}
+
   <div class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-y-auto bg-[#110714] text-cream-50 select-none">
     <!-- Fondo cálido con luciérnagas -->
     <div
@@ -99,12 +106,16 @@ const memories = [
         <span>Pon de fondo: «A mi lado» — Cyclo, Zarcort y Piter-G</span>
       </button>
 
-      <div id="musicEmbedWrap" class="hidden mt-3 w-full max-w-sm rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black/60">
+      <div
+        id="musicEmbedWrap"
+        class="mt-3 w-full max-w-sm rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black/60 max-h-0 opacity-0 pointer-events-none transition-all duration-300"
+      >
         <div class="aspect-video w-full">
           <iframe
             id="cycloIframe"
-            data-src="https://www.youtube-nocookie.com/embed/Io8aBe51s2E?rel=0&autoplay=1"
+            src="https://www.youtube-nocookie.com/embed/Io8aBe51s2E?rel=0&playsinline=1&enablejsapi=1"
             title="A mi lado — Cyclo, Zarcort y Piter-G"
+            loading="eager"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
             class="w-full h-full border-0"
@@ -215,17 +226,30 @@ const memories = [
   const musicWrap = document.getElementById('musicEmbedWrap');
   const cycloIframe = document.getElementById('cycloIframe');
 
+  // Precargar las 8 fotos en memoria apenas carga la página
+  memories.forEach((m) => {
+    const pre = new Image();
+    pre.decoding = 'async';
+    pre.src = m.src;
+  });
+
   if (toggleMusicBtn && musicWrap && cycloIframe) {
+    let musicVisible = false;
     toggleMusicBtn.addEventListener('click', () => {
-      const isHidden = musicWrap.classList.contains('hidden');
-      if (isHidden) {
-        if (!cycloIframe.getAttribute('src')) {
-          cycloIframe.setAttribute('src', cycloIframe.getAttribute('data-src') || '');
-        }
-        musicWrap.classList.remove('hidden');
+      musicVisible = !musicVisible;
+      if (musicVisible) {
+        musicWrap.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
+        musicWrap.classList.add('max-h-[260px]', 'opacity-100');
+        try {
+          cycloIframe.contentWindow?.postMessage(
+            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+            '*'
+          );
+        } catch {}
         toggleMusicBtn.innerHTML = '<span>🎶</span><span>Ocultar reproductor</span>';
       } else {
-        musicWrap.classList.add('hidden');
+        musicWrap.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+        musicWrap.classList.remove('max-h-[260px]', 'opacity-100');
         toggleMusicBtn.innerHTML = '<span>🎧</span><span>Mostrar «A mi lado» — Cyclo, Zarcort y Piter-G</span>';
       }
     });
