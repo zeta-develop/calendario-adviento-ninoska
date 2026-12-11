@@ -142,7 +142,7 @@ export const defaultAdventDays = [
     extra_data: {
       caption: "Palabras que acompañan el silencio",
       note_title: "Tu regalo de hoy 🏡",
-      note_text: "Encendí unas luces con recuerdos de tu cumpleaños y música de Cyclo Music para ti:",
+      note_text: "Encendí unas luces con recuerdos especiales de tu cumpleaños:",
       note_url: "/hogar",
       note_cta: "Entrar a nuestros recuerdos 🏡"
     },
