@@ -140,7 +140,7 @@ export const defaultAdventDays = [
     content: "«Hay silencios que abrigan más que mil palabras,\ny miradas que en medio del tumulto,\nse sienten como llegar a casa.»",
     image_url: "/images/honey/IMG_20260924_174701.jpg",
     extra_data: { caption: "Palabras que acompañan el silencio" },
-    question_prompt: "¿Te gusta la poesía o eres más de historias, novelas o podcasts reflexivos?"
+    question_prompt: "Si pudieras describir qué se siente estar juntos cuando todo el ruido alrededor desaparece y solo quedamos tú y yo, ¿qué sensación o recuerdo describirías? ✨🏡"
   },
   {
     day_number: 12,
