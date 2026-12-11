@@ -1,0 +1,342 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const memories = [
+  {
+    id: 1,
+    time: '13:18',
+    title: 'La primera sonrisa de la tarde',
+    src: '/images/cumple/01-almuerzo.jpg',
+    caption: 'Empezando tu cumpleaños sentados lado a lado, sin prisas y con la sonrisa más tranquila.'
+  },
+  {
+    id: 2,
+    time: '13:19',
+    title: 'Tu mano en mi mejilla',
+    src: '/images/cumple/02-beso-almuerzo.jpg',
+    caption: 'Un beso en medio del almuerzo mientras sostienes mi rostro… ahí es donde el ruido del mundo se apaga.'
+  },
+  {
+    id: 3,
+    time: '16:24',
+    title: 'Bajo los arcos de la tarde',
+    src: '/images/cumple/03-arcos.jpg',
+    caption: 'Mejilla con mejilla bajo la luz dorada. Qué fácil se siente ser feliz cuando estás así de cerca.'
+  },
+  {
+    id: 4,
+    time: '16:45',
+    title: 'Esa risa tuya que te da pena',
+    src: '/images/cumple/04-risa-timida.jpg',
+    caption: 'Me encanta robar un beso en tu mejilla y ver cómo te tapas la cara riéndote bajito.'
+  },
+  {
+    id: 5,
+    time: '16:45',
+    title: 'Mirada cómplice',
+    src: '/images/cumple/05-mirada-juntos.jpg',
+    caption: 'Tu mirada tranquila apoyada en tu mano… como diciendo sin palabras que ese instante valía oro.'
+  },
+  {
+    id: 6,
+    time: '16:45',
+    title: 'Cerca de ti',
+    src: '/images/cumple/06-cerca-de-ti.jpg',
+    caption: 'Pegadito a ti, sabiendo que no hay ningún otro lugar en el mundo donde quisiera estar.'
+  },
+  {
+    id: 7,
+    time: '16:47',
+    title: 'Batidos de Pitaya',
+    src: '/images/cumple/07-pitaya.jpg',
+    caption: 'Dos batidos rosados "hechos con amor" y nuestras caras disfrutando lo simple de la tarde.'
+  },
+  {
+    id: 8,
+    time: '16:48',
+    title: 'El mejor cierre del domingo',
+    src: '/images/cumple/08-beso-pitaya.jpg',
+    caption: 'Un último beso entre batidos para sellar un domingo de cumpleaños que se quedó a vivir en mí.'
+  }
+];
+---
+
+<Layout title="Un domingo que se quedó a vivir en mí | 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-y-auto bg-[#110714] text-cream-50 select-none">
+    <!-- Fondo cálido con luciérnagas -->
+    <div
+      class="pointer-events-none fixed inset-0"
+      style="background: radial-gradient(circle at 50% 35%, rgba(122, 28, 51, 0.28) 0%, rgba(36, 12, 34, 0.55) 48%, rgba(12, 5, 16, 0.98) 100%);"
+    ></div>
+    <canvas id="firefliesCanvas" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
+
+    <!-- Barra superior mínima: botón único para regresar al Día 11 + contador -->
+    <header class="relative z-30 p-4 sm:p-6 flex items-center justify-between gap-3">
+      <a
+        href="/dia/11"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 11</span>
+      </a>
+
+      <div class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] sm:text-xs font-medium text-dorado-300 backdrop-blur-md">
+        🏡 <span id="memoryCounter">0</span> / {memories.length} recuerdos
+      </div>
+    </header>
+
+    <!-- Reproductor discreto de música de Cyclo Music -->
+    <div class="relative z-30 px-4 flex flex-col items-center">
+      <button
+        id="toggleMusicPlayerBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-vino-800/80 hover:bg-vino-700 border border-rosepastel-300/40 text-xs sm:text-sm text-cream-50 shadow-lg backdrop-blur-md transition cursor-pointer"
+      >
+        <span>🎧</span>
+        <span>Pon de fondo: «A mi lado» — Cyclo, Zarcort y Piter-G</span>
+      </button>
+
+      <div id="musicEmbedWrap" class="hidden mt-3 w-full max-w-sm rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black/60">
+        <div class="aspect-video w-full">
+          <iframe
+            id="cycloIframe"
+            data-src="https://www.youtube-nocookie.com/embed/Io8aBe51s2E?rel=0&autoplay=1"
+            title="A mi lado — Cyclo, Zarcort y Piter-G"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            class="w-full h-full border-0"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campo de luces cálidas interactivas -->
+    <main class="relative z-20 flex-grow flex flex-col items-center justify-center px-4 py-6">
+      <p id="lightsHint" class="text-xs sm:text-sm text-rosepastel-200/90 text-center mb-6 max-w-md">
+        Toca cada luz encendida para revivir los recuerdos de tu cumpleaños ✨
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl w-full">
+        {memories.map((mem, idx) => (
+          <button
+            type="button"
+            class="memory-light-btn group relative rounded-2xl border border-dorado-300/35 bg-white/5 hover:bg-white/12 p-4 sm:p-5 flex flex-col items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1 shadow-lg backdrop-blur-sm cursor-pointer"
+            data-memory-index={idx}
+          >
+            <span class="light-orb w-11 h-11 rounded-full bg-gradient-to-br from-dorado-300 via-rosepastel-300 to-vino-700 flex items-center justify-center text-lg shadow-[0_0_22px_rgba(253,230,138,0.45)] group-hover:scale-110 transition-transform">
+              ✨
+            </span>
+            <span class="font-mono text-[11px] text-dorado-300/90">{mem.time}</span>
+            <span class="font-serif text-xs sm:text-sm text-cream-50/90 text-center leading-snug">
+              {mem.title}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Texto final al completar los 8 recuerdos (o visible suavemente) -->
+      <section
+        id="hogarFinalEssay"
+        class="hidden opacity-0 translate-y-4 transition-all duration-700 mt-8 max-w-xl w-full rounded-3xl border border-dorado-300/45 bg-[#1D0B1B]/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md text-center"
+      >
+        <span class="text-2xl block mb-2">🏡✨</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-dorado-300 mb-4">
+          Un domingo que se quedó a vivir en mí
+        </h2>
+        <div class="font-serif text-sm sm:text-base leading-relaxed text-cream-100/95 space-y-3 text-left sm:text-center">
+          <p>
+            Desde la comida del mediodía hasta la tarde entre arcos y batidos de Pitaya, cada foto de ese domingo guarda algo que no se puede fingir: la paz de tenerte cerca. Me encanta cómo en una misma tarde caben nuestras risas cuando te da pena y te tapas la cara, la complicidad de pegarnos mejilla con mejilla sin decir nada, y esos besos tuyos que detienen por completo el ruido de afuera.
+          </p>
+          <p>
+            A veces me preguntan qué se siente encontrar un lugar seguro en alguien… y para mí se ve exactamente así: tú sosteniendo mi cara con tu mano, riéndote bajito entre sorbos y haciendo que una tarde cualquiera de cumpleaños se sienta como llegar a casa.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Polaroid para mostrar cada foto sin recortar rostros -->
+    <div
+      id="memoryModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-md bg-cream-50 text-[#3D2329] rounded-2xl p-4 sm:p-5 shadow-2xl border border-dorado-300/60">
+        <button
+          id="closeMemoryModalBtn"
+          type="button"
+          aria-label="Cerrar recuerdo"
+          class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-vino-800 flex items-center justify-center text-sm font-bold shadow cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <div class="w-full max-h-[60vh] flex items-center justify-center bg-black/5 rounded-xl overflow-hidden mb-3.5">
+          <img
+            id="modalMemoryImg"
+            src=""
+            alt=""
+            class="max-h-[58vh] w-auto max-w-full object-contain"
+          />
+        </div>
+
+        <div class="text-center px-2">
+          <span id="modalMemoryTime" class="text-[11px] font-mono uppercase tracking-wider text-vino-700/80 block"></span>
+          <h3 id="modalMemoryTitle" class="font-serif text-lg sm:text-xl font-bold text-vino-800 mt-0.5"></h3>
+          <p id="modalMemoryCaption" class="font-serif italic text-sm sm:text-base text-[#4A2830] mt-2 leading-relaxed"></p>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between gap-2">
+          <button
+            id="prevMemoryBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rosepastel-100 hover:bg-rosepastel-200 text-vino-800 text-xs font-semibold transition cursor-pointer"
+          >
+            ← Anterior
+          </button>
+          <button
+            id="nextMemoryBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs font-semibold transition shadow cursor-pointer"
+          >
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script define:vars={{ memories }}>
+  const toggleMusicBtn = document.getElementById('toggleMusicPlayerBtn');
+  const musicWrap = document.getElementById('musicEmbedWrap');
+  const cycloIframe = document.getElementById('cycloIframe');
+
+  if (toggleMusicBtn && musicWrap && cycloIframe) {
+    toggleMusicBtn.addEventListener('click', () => {
+      const isHidden = musicWrap.classList.contains('hidden');
+      if (isHidden) {
+        if (!cycloIframe.getAttribute('src')) {
+          cycloIframe.setAttribute('src', cycloIframe.getAttribute('data-src') || '');
+        }
+        musicWrap.classList.remove('hidden');
+        toggleMusicBtn.innerHTML = '<span>🎶</span><span>Ocultar reproductor</span>';
+      } else {
+        musicWrap.classList.add('hidden');
+        toggleMusicBtn.innerHTML = '<span>🎧</span><span>Mostrar «A mi lado» — Cyclo, Zarcort y Piter-G</span>';
+      }
+    });
+  }
+
+  const counterEl = document.getElementById('memoryCounter');
+  const finalEssay = document.getElementById('hogarFinalEssay');
+  const modal = document.getElementById('memoryModal');
+  const modalImg = document.getElementById('modalMemoryImg');
+  const modalTime = document.getElementById('modalMemoryTime');
+  const modalTitle = document.getElementById('modalMemoryTitle');
+  const modalCaption = document.getElementById('modalMemoryCaption');
+  const closeBtn = document.getElementById('closeMemoryModalBtn');
+  const prevBtn = document.getElementById('prevMemoryBtn');
+  const nextBtn = document.getElementById('nextMemoryBtn');
+  const lightBtns = document.querySelectorAll('.memory-light-btn');
+
+  const seenIndices = new Set();
+  let currentIndex = 0;
+
+  function openMemory(idx) {
+    currentIndex = (idx + memories.length) % memories.length;
+    const item = memories[currentIndex];
+    if (!item) return;
+
+    if (modalImg) {
+      modalImg.setAttribute('src', item.src);
+      modalImg.setAttribute('alt', item.title);
+    }
+    if (modalTime) modalTime.textContent = `6 de diciembre • ${item.time}`;
+    if (modalTitle) modalTitle.textContent = item.title;
+    if (modalCaption) modalCaption.textContent = item.caption;
+
+    if (!seenIndices.has(currentIndex)) {
+      seenIndices.add(currentIndex);
+      if (counterEl) counterEl.textContent = String(seenIndices.size);
+      const btn = document.querySelector(`.memory-light-btn[data-memory-index="${currentIndex}"]`);
+      if (btn) {
+        btn.classList.add('border-dorado-300', 'bg-white/15');
+        const orb = btn.querySelector('.light-orb');
+        if (orb) orb.textContent = '💛';
+      }
+    }
+
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    if (seenIndices.size >= memories.length && finalEssay) {
+      finalEssay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        finalEssay.classList.remove('opacity-0', 'translate-y-4');
+      });
+    }
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  lightBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-memory-index') || '0');
+      openMemory(idx);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  prevBtn?.addEventListener('click', () => openMemory(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => openMemory(currentIndex + 1));
+
+  // Luciérnagas suaves en canvas
+  const canvas = document.getElementById('firefliesCanvas');
+  const ctx = canvas?.getContext ? canvas.getContext('2d') : null;
+  if (canvas && ctx) {
+    const flies = Array.from({ length: 34 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1.4 + Math.random() * 2.2,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function tick(now) {
+      const t = now / 1000;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flies) {
+        f.x = (f.x + f.vx + canvas.width) % canvas.width;
+        f.y = (f.y + f.vy + canvas.height) % canvas.height;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.8 + f.phase));
+        ctx.fillStyle = `rgba(253, 230, 138, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+</script>
