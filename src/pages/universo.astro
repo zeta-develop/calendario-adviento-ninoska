@@ -1,0 +1,486 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+---
+
+<Layout title="Tu universo en tus manos | 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth fixed inset-0 z-20 overflow-hidden bg-[#05030D] text-cream-50 select-none">
+    <!-- Resplandor cósmico y calidez en la base -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(circle at 50% 45%, rgba(122, 28, 51, 0.24) 0%, rgba(45, 16, 68, 0.22) 38%, rgba(5, 3, 13, 0.96) 80%);"
+    ></div>
+
+    <!-- Lienzo 3D interactivo del universo -->
+    <canvas id="universeCanvas" class="absolute inset-0 w-full h-full touch-none cursor-grab active:cursor-grabbing"></canvas>
+
+    <!-- Único botón de navegación superior para volver al Día 12 -->
+    <div class="relative z-30 p-4 sm:p-6 flex items-center justify-between pointer-events-none">
+      <a
+        href="/dia/12"
+        class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 12</span>
+      </a>
+
+      <div
+        id="starProgressPill"
+        class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] sm:text-xs font-medium text-dorado-300 backdrop-blur-md"
+      >
+        ✨ <span id="starCounter">0</span> / 5 estrellas
+      </div>
+    </div>
+
+    <!-- Guía sutil inicial -->
+    <div id="universeHint" class="pointer-events-none relative z-20 text-center px-4 mt-1 transition-opacity duration-700">
+      <p class="inline-block text-xs sm:text-sm text-cream-100/80 bg-black/35 border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
+        Gira tu universo con el dedo y toca las 5 estrellas doradas ✨
+      </p>
+    </div>
+
+    <!-- Tarjeta flotante de mensaje de cada estrella tocada -->
+    <div
+      id="starMessageCard"
+      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-28 z-30 w-[90%] max-w-md opacity-0 translate-y-3 transition-all duration-500"
+    >
+      <div class="pointer-events-auto rounded-2xl bg-[#160A22]/88 border border-dorado-300/45 px-5 py-4 shadow-2xl backdrop-blur-md text-center">
+        <span id="starMessageTag" class="block text-[10px] uppercase tracking-widest text-dorado-300 font-semibold mb-1">
+          ✦ Estrella 1
+        </span>
+        <p id="starMessageText" class="font-serif italic text-base sm:text-lg text-cream-50 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Mensaje final tras descubrir todas las estrellas (o abajo sutilmente) -->
+    <div
+      id="universeFinale"
+      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-5 sm:bottom-7 z-30 w-[92%] max-w-lg text-center opacity-0 translate-y-4 transition-all duration-700"
+    >
+      <div class="inline-block rounded-2xl bg-gradient-to-r from-[#2D0E22]/90 via-[#1E0B2B]/90 to-[#2D0E22]/90 border border-rosepastel-300/45 px-6 py-3.5 shadow-2xl backdrop-blur-md">
+        <p class="font-serif italic text-lg sm:text-xl font-semibold text-cream-50">
+          Tu universo en tus manos 🌌🥹
+        </p>
+        <p class="text-[11px] sm:text-xs text-rosepastel-200 mt-0.5">
+          ¿Todavía te parece que andamos «muy cursiiii»? 😉
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const canvas = document.getElementById('universeCanvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d') || null;
+  const starCounterEl = document.getElementById('starCounter');
+  const hintEl = document.getElementById('universeHint');
+  const msgCard = document.getElementById('starMessageCard');
+  const msgTag = document.getElementById('starMessageTag');
+  const msgText = document.getElementById('starMessageText');
+  const finaleEl = document.getElementById('universeFinale');
+
+  interface Particle {
+    x: number;
+    y: number;
+    z: number;
+    size: number;
+    color: string;
+    alpha: number;
+    twinkleSpeed: number;
+    twinklePhase: number;
+  }
+
+  interface SpecialStar {
+    id: number;
+    label: string;
+    message: string;
+    x: number;
+    y: number;
+    z: number;
+    screenX: number;
+    screenY: number;
+    screenScale: number;
+    discovered: boolean;
+  }
+
+  interface BurstSpark {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    life: number;
+    color: string;
+  }
+
+  interface ShootingStar {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    life: number;
+  }
+
+  const specialStarData: SpecialStar[] = [
+    {
+      id: 1,
+      label: 'Estrella I',
+      message: 'Y decías: «awww como que andamos muy cursiiii» 😅 — pues sí, contigo me sale natural.',
+      x: 135,
+      y: -55,
+      z: 65,
+      screenX: 0,
+      screenY: 0,
+      screenScale: 1,
+      discovered: false,
+    },
+    {
+      id: 2,
+      label: 'Estrella II',
+      message: 'No puedo fabricar un universo literal… pero cada luz aquí guarda mis ganas de verte sonreír.',
+      x: -145,
+      y: -30,
+      z: 80,
+      screenX: 0,
+      screenY: 0,
+      screenScale: 1,
+      discovered: false,
+    },
+    {
+      id: 3,
+      label: 'Estrella III',
+      message: 'Entre tanto ruido del mundo, tú sigues siendo ese lugar tranquilo donde todo cobra sentido.',
+      x: 85,
+      y: 95,
+      z: -115,
+      screenX: 0,
+      screenY: 0,
+      screenScale: 1,
+      discovered: false,
+    },
+    {
+      id: 4,
+      label: 'Estrella IV',
+      message: 'Cuando digo que haría lo imposible por ti, no es exageración… es promesa.',
+      x: -105,
+      y: 80,
+      z: -95,
+      screenX: 0,
+      screenY: 0,
+      screenScale: 1,
+      discovered: false,
+    },
+    {
+      id: 5,
+      label: 'Estrella V',
+      message: 'Aquí tienes tu universo, Ninoska — literalmente en tus manos 🌌🥹.',
+      x: 0,
+      y: -10,
+      z: 10,
+      screenX: 0,
+      screenY: 0,
+      screenScale: 1,
+      discovered: false,
+    },
+  ];
+
+  const particles: Particle[] = [];
+  const sparks: BurstSpark[] = [];
+  const shooters: ShootingStar[] = [];
+
+  // Galaxia espiral 3D (~850 estrellas + polvo estelar)
+  const palette = ['#FFFDF9', '#FDE68A', '#F9A8D4', '#C084FC', '#F472B6', '#BAE6FD'];
+  for (let i = 0; i < 820; i++) {
+    const arm = i % 3;
+    const radius = Math.pow(Math.random(), 0.75) * 260;
+    const spinAngle = radius * 0.022 + (arm * (Math.PI * 2)) / 3;
+    const scatter = (Math.random() - 0.5) * (24 + radius * 0.18);
+    const x = Math.cos(spinAngle) * radius + scatter;
+    const z = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * (24 + radius * 0.18);
+    const y = (Math.random() - 0.5) * (42 * Math.exp(-radius / 180) + 12);
+
+    particles.push({
+      x,
+      y,
+      z,
+      size: Math.random() < 0.12 ? 2.4 : 0.8 + Math.random() * 1.4,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      alpha: 0.35 + Math.random() * 0.65,
+      twinkleSpeed: 1 + Math.random() * 2.2,
+      twinklePhase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  // Estrellas lejanas de fondo esférico
+  for (let i = 0; i < 180; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 340 + Math.random() * 180;
+    particles.push({
+      x: r * Math.sin(phi) * Math.cos(theta),
+      y: r * Math.sin(phi) * Math.sin(theta),
+      z: r * Math.cos(phi),
+      size: 0.7 + Math.random() * 1.1,
+      color: '#FFFDF9',
+      alpha: 0.25 + Math.random() * 0.55,
+      twinkleSpeed: 0.8 + Math.random() * 1.6,
+      twinklePhase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  let width = 0;
+  let height = 0;
+  let rotY = 0;
+  let rotX = 0.36;
+  let velY = 0.0024;
+  let velX = 0;
+  let isDragging = false;
+  let dragMoved = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let discoveredCount = 0;
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function project(x: number, y: number, z: number) {
+    // Rotar alrededor de Y
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+
+    // Rotar alrededor de X
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const fov = 560;
+    const dist = fov + z2 + 120;
+    if (dist <= 20) return null;
+
+    const scale = fov / dist;
+    return {
+      sx: width * 0.5 + x1 * scale,
+      sy: height * 0.47 + y2 * scale,
+      scale,
+      z: z2,
+    };
+  }
+
+  function spawnBurst(sx: number, sy: number) {
+    const burstColors = ['#FDE68A', '#F9A8D4', '#FFFFFF', '#F472B6'];
+    for (let i = 0; i < 24; i++) {
+      const a = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
+      const sp = 1.2 + Math.random() * 3.2;
+      sparks.push({
+        x: sx,
+        y: sy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        color: burstColors[i % burstColors.length],
+      });
+    }
+  }
+
+  function showStarMessage(star: SpecialStar) {
+    if (!star.discovered) {
+      star.discovered = true;
+      discoveredCount += 1;
+      if (starCounterEl) starCounterEl.textContent = String(discoveredCount);
+    }
+
+    if (hintEl) hintEl.classList.add('opacity-0');
+
+    if (msgTag) msgTag.textContent = `✦ ${star.label}`;
+    if (msgText) msgText.textContent = star.message;
+    if (msgCard) {
+      msgCard.classList.remove('opacity-0', 'translate-y-3');
+    }
+
+    spawnBurst(star.screenX, star.screenY);
+
+    if (discoveredCount >= specialStarData.length && finaleEl) {
+      finaleEl.classList.remove('opacity-0', 'translate-y-4');
+    }
+  }
+
+  function handleTap(clientX: number, clientY: number) {
+    let closest: SpecialStar | null = null;
+    let minDist = 42; // generoso para toque en móvil
+
+    for (const st of specialStarData) {
+      const dx = clientX - st.screenX;
+      const dy = clientY - st.screenY;
+      const d = Math.hypot(dx, dy);
+      if (d < minDist) {
+        minDist = d;
+        closest = st;
+      }
+    }
+
+    if (closest) {
+      showStarMessage(closest);
+    }
+  }
+
+  if (canvas) {
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      if (Math.hypot(dx, dy) > 4) dragMoved = true;
+
+      rotY += dx * 0.0055;
+      rotX = Math.max(-1.1, Math.min(1.1, rotX + dy * 0.0055));
+      velY = dx * 0.0012;
+      velX = dy * 0.0008;
+
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!dragMoved) {
+        handleTap(e.clientX, e.clientY);
+      }
+    });
+  }
+
+  function animate(now: number) {
+    if (!ctx) return;
+    const t = now / 1000;
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (!isDragging) {
+      rotY += velY;
+      rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+      velY = velY * 0.97 + 0.0022 * 0.03;
+      velX *= 0.94;
+    }
+
+    // Núcleo luminoso cálido en el centro de la galaxia
+    const core = project(0, 0, 0);
+    if (core) {
+      const g = ctx.createRadialGradient(core.sx, core.sy, 2, core.sx, core.sy, 110 * core.scale);
+      g.addColorStop(0, 'rgba(253, 230, 138, 0.55)');
+      g.addColorStop(0.35, 'rgba(244, 114, 182, 0.22)');
+      g.addColorStop(1, 'rgba(5, 3, 13, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(core.sx, core.sy, 110 * core.scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Dibujar partículas de la galaxia
+    for (const p of particles) {
+      const proj = project(p.x, p.y, p.z);
+      if (!proj) continue;
+      const tw = 0.65 + 0.35 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
+      ctx.globalAlpha = p.alpha * tw;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(proj.sx, proj.sy, Math.max(0.6, p.size * proj.scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Estrellas fugaces ocasionales
+    if (Math.random() < 0.015 && shooters.length < 2) {
+      shooters.push({
+        x: Math.random() * width * 0.8,
+        y: Math.random() * height * 0.35,
+        vx: 7 + Math.random() * 5,
+        vy: 2.5 + Math.random() * 3,
+        life: 1,
+      });
+    }
+    for (let i = shooters.length - 1; i >= 0; i--) {
+      const sh = shooters[i];
+      sh.x += sh.vx;
+      sh.y += sh.vy;
+      sh.life -= 0.032;
+      if (sh.life <= 0) {
+        shooters.splice(i, 1);
+        continue;
+      }
+      ctx.strokeStyle = `rgba(253, 230, 138, ${sh.life})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y);
+      ctx.lineTo(sh.x - sh.vx * 5, sh.y - sh.vy * 5);
+      ctx.stroke();
+    }
+
+    // Dibujar las 5 estrellas especiales tocables
+    for (const st of specialStarData) {
+      const proj = project(st.x, st.y, st.z);
+      if (!proj) continue;
+      st.screenX = proj.sx;
+      st.screenY = proj.sy;
+      st.screenScale = proj.scale;
+
+      const pulse = 1 + 0.18 * Math.sin(t * 3 + st.id);
+      const radius = (st.discovered ? 15 : 19) * proj.scale * pulse;
+
+      const halo = ctx.createRadialGradient(proj.sx, proj.sy, 1, proj.sx, proj.sy, radius * 1.9);
+      halo.addColorStop(0, st.discovered ? 'rgba(244, 114, 182, 0.95)' : 'rgba(253, 230, 138, 0.95)');
+      halo.addColorStop(0.45, st.discovered ? 'rgba(244, 114, 182, 0.35)' : 'rgba(253, 230, 138, 0.35)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(proj.sx, proj.sy, radius * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Destello en cruz de la estrella
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(proj.sx, proj.sy, Math.max(3, 4.5 * proj.scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Chispas al tocar una estrella
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= 0.028;
+      if (sp.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = sp.life;
+      ctx.fillStyle = sp.color;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(animate);
+</script>

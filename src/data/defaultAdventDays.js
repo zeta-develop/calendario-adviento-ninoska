@@ -144,13 +144,19 @@ export const defaultAdventDays = [
   },
   {
     day_number: 12,
-    title: "Mini Playlist de Diciembre",
-    subtitle: "Melodías para tu fin de semana",
-    type: "photo",
-    content: "1. *Yellow* - Versión acústica cálida.\n2. *Until I Found You* - Suavidad vintage.\n3. *Have Yourself a Merry Little Christmas* - Jazz clásico relajante.",
+    title: "Un universo en tus manos",
+    subtitle: "Decías que andaba muy cursi… mira lo que hice 🌌",
+    type: "letter",
+    content: "Ayer me dijiste «awww, como que andamos muy cursiiii» cuando te dije que era capaz de crear hasta un universo y regalártelo en tus manos 🥹.\n\nY bueno… siendo honestos, todavía no me alcanza para fabricar estrellas reales ni galaxias de verdad 😅. Pero sí puedo crear un pedacito de universo aquí en tu calendario, hecho solo para ti, para que cuando lo gires y toques sus estrellas recuerdes que cuando digo que haría lo imposible por verte sonreír, lo digo en serio.\n\nAunque me llamen cursi mil veces más, contigo siempre me nace intentarlo 🌌✨.",
     image_url: "/images/honey/IMG_20260924_174711.jpg",
-    extra_data: { caption: "Sonidos que abrigan la tarde" },
-    question_prompt: "¿Tienes algún género o grupo que sea tu 'gusto culposo' o que escuches solo cuando estás a solas?"
+    extra_data: {
+      caption: "Para la dueña de mis locuras más bonitas ✨",
+      note_title: "Tu regalo de hoy 🌌",
+      note_text: "Toca aquí para abrir el universo que creé para ti (gíralo con tu dedo y toca las estrellas brillantes):",
+      note_url: "/universo",
+      note_cta: "Abrir tu universo 🌌"
+    },
+    question_prompt: "Ahora dime la verdad sin reírte tanto 😂: después de ver tu universo en tus manos… ¿seguimos siendo 'muy cursis' o ya te gustó un poquito este lado mío? 🌌🥹"
   },
   {
     day_number: 13,
