@@ -126,7 +126,7 @@ import PasswordModal from '../components/PasswordModal.astro';
     {
       id: 1,
       label: 'Estrella I',
-      message: 'Y decías: «awww como que andamos muy cursiiii» 😅 — pues sí, contigo me sale natural.',
+      message: '',
       x: 135,
       y: -55,
       z: 65,
@@ -138,7 +138,7 @@ import PasswordModal from '../components/PasswordModal.astro';
     {
       id: 2,
       label: 'Estrella II',
-      message: 'No puedo fabricar un universo literal… pero cada luz aquí guarda mis ganas de verte sonreír.',
+      message: '',
       x: -145,
       y: -30,
       z: 80,
@@ -150,7 +150,7 @@ import PasswordModal from '../components/PasswordModal.astro';
     {
       id: 3,
       label: 'Estrella III',
-      message: 'Entre tanto ruido del mundo, tú sigues siendo ese lugar tranquilo donde todo cobra sentido.',
+      message: '',
       x: 85,
       y: 95,
       z: -115,
@@ -162,7 +162,7 @@ import PasswordModal from '../components/PasswordModal.astro';
     {
       id: 4,
       label: 'Estrella IV',
-      message: 'Cuando digo que haría lo imposible por ti, no es exageración… es promesa.',
+      message: '',
       x: -105,
       y: 80,
       z: -95,
@@ -174,7 +174,7 @@ import PasswordModal from '../components/PasswordModal.astro';
     {
       id: 5,
       label: 'Estrella V',
-      message: 'Aquí tienes tu universo, Ninoska — literalmente en tus manos 🌌🥹.',
+      message: '',
       x: 0,
       y: -10,
       z: 10,
@@ -293,22 +293,73 @@ import PasswordModal from '../components/PasswordModal.astro';
     }
   }
 
-  function showStarMessage(star: SpecialStar) {
+  let isFetchingStar = false;
+  const HISTORY_KEY = 'ani_universe_phrases';
+
+  function getHistory(): string[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter((s) => typeof s === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveToHistory(phrase: string) {
+    try {
+      const hist = getHistory().filter((p) => p !== phrase);
+      hist.push(phrase);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(-20)));
+    } catch {}
+  }
+
+  async function showStarMessage(star: SpecialStar) {
+    if (hintEl) hintEl.classList.add('opacity-0');
+    spawnBurst(star.screenX, star.screenY);
+
+    if (star.message) {
+      if (msgTag) msgTag.textContent = `✦ ${star.label}`;
+      if (msgText) msgText.textContent = star.message;
+      if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
+      return;
+    }
+
+    if (isFetchingStar) return;
+    isFetchingStar = true;
+
+    if (msgTag) msgTag.textContent = `✦ ${star.label} • Ani`;
+    if (msgText) msgText.textContent = 'Encendiendo esta estrella para ti… ✨';
+    if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
+
+    try {
+      const res = await fetch('/api/love-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'universe',
+          day_number: 12,
+          star_label: star.label,
+          previous_replies: getHistory().slice(-12),
+        }),
+      });
+      const data = await res.json();
+      const phrase = (data?.reply || '').trim() || 'Contigo hasta las estrellas se quedan cortas. ✨';
+      star.message = phrase;
+      saveToHistory(phrase);
+    } catch {
+      star.message = 'Aquí tienes tu universo, Ninoska — en tus manos 🌌🥹.';
+    } finally {
+      isFetchingStar = false;
+    }
+
     if (!star.discovered) {
       star.discovered = true;
       discoveredCount += 1;
       if (starCounterEl) starCounterEl.textContent = String(discoveredCount);
     }
 
-    if (hintEl) hintEl.classList.add('opacity-0');
-
     if (msgTag) msgTag.textContent = `✦ ${star.label}`;
     if (msgText) msgText.textContent = star.message;
-    if (msgCard) {
-      msgCard.classList.remove('opacity-0', 'translate-y-3');
-    }
-
-    spawnBurst(star.screenX, star.screenY);
 
     if (discoveredCount >= specialStarData.length && finaleEl) {
       finaleEl.classList.remove('opacity-0', 'translate-y-4');
