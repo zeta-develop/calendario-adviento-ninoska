@@ -5,19 +5,20 @@ import PasswordModal from '../components/PasswordModal.astro';
 
 <Layout title="Tu universo en tus manos | 24 pequeños detalles" hideFooter={true}>
   <PasswordModal />
+  <link rel="preload" as="image" href="/images/cumple/universo-tierra.jpg" />
 
-  <div class="requires-calendar-auth fixed inset-0 z-20 overflow-hidden bg-[#05030D] text-cream-50 select-none">
-    <!-- Resplandor cósmico y calidez en la base -->
+  <div class="requires-calendar-auth fixed inset-0 z-20 overflow-hidden bg-[#04020B] text-cream-50 select-none">
+    <!-- Resplandor cósmico profundo -->
     <div
       class="pointer-events-none absolute inset-0"
-      style="background: radial-gradient(circle at 50% 45%, rgba(122, 28, 51, 0.24) 0%, rgba(45, 16, 68, 0.22) 38%, rgba(5, 3, 13, 0.96) 80%);"
+      style="background: radial-gradient(circle at 50% 47%, rgba(122, 28, 51, 0.25) 0%, rgba(36, 14, 58, 0.24) 42%, rgba(4, 2, 11, 0.98) 84%);"
     ></div>
 
-    <!-- Lienzo 3D interactivo del universo -->
+    <!-- Lienzo 3D interactivo: Galaxia -> Warp -> Sistema Solar -->
     <canvas id="universeCanvas" class="absolute inset-0 w-full h-full touch-none cursor-grab active:cursor-grabbing"></canvas>
 
-    <!-- Único botón de navegación superior para volver al Día 12 -->
-    <div class="relative z-30 p-4 sm:p-6 flex items-center justify-between pointer-events-none">
+    <!-- Barra superior -->
+    <div class="relative z-30 p-4 sm:p-6 flex items-center justify-between gap-2 pointer-events-none">
       <a
         href="/dia/12"
         class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
@@ -26,45 +27,84 @@ import PasswordModal from '../components/PasswordModal.astro';
         <span>Volver al Día 12</span>
       </a>
 
-      <div
-        id="starProgressPill"
-        class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] sm:text-xs font-medium text-dorado-300 backdrop-blur-md"
-      >
-        ✨ <span id="starCounter">0</span> / 5 estrellas
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button
+          id="backToGalaxyBtn"
+          type="button"
+          class="hidden px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] sm:text-xs font-medium text-cream-50 backdrop-blur-md transition cursor-pointer"
+        >
+          🌌 Galaxia
+        </button>
+        <div
+          id="starProgressPill"
+          class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] sm:text-xs font-medium text-dorado-300 backdrop-blur-md"
+        >
+          ✨ <span id="starCounter">0</span> / 5 estrellas
+        </div>
       </div>
     </div>
 
-    <!-- Guía sutil inicial -->
-    <div id="universeHint" class="pointer-events-none relative z-20 text-center px-4 mt-1 transition-opacity duration-700">
-      <p class="inline-block text-xs sm:text-sm text-cream-100/80 bg-black/35 border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-        Gira tu universo con el dedo y toca las 5 estrellas doradas ✨
+    <!-- Guía contextual -->
+    <div id="universeHint" class="pointer-events-none relative z-20 text-center px-4 mt-1 transition-opacity duration-500">
+      <p id="universeHintText" class="inline-block text-xs sm:text-sm text-cream-100/85 bg-black/40 border border-white/12 px-4 py-1.5 rounded-full backdrop-blur-sm">
+        Explora las 5 estrellas ✨ o toca el centro brillante para entrar al Sistema Solar
       </p>
     </div>
 
-    <!-- Tarjeta flotante de mensaje de cada estrella tocada -->
+    <!-- Tarjeta flotante para mensajes de Ani (estrellas y planetas) -->
     <div
       id="starMessageCard"
-      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-28 z-30 w-[90%] max-w-md opacity-0 translate-y-3 transition-all duration-500"
+      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-6 sm:bottom-8 z-30 w-[92%] max-w-md opacity-0 translate-y-3 transition-all duration-500"
     >
-      <div class="pointer-events-auto rounded-2xl bg-[#160A22]/88 border border-dorado-300/45 px-5 py-4 shadow-2xl backdrop-blur-md text-center">
+      <div class="pointer-events-auto relative rounded-2xl bg-[#160A22]/90 border border-dorado-300/45 px-5 py-4 shadow-2xl backdrop-blur-md text-center">
+        <button
+          id="closeStarMsgBtn"
+          type="button"
+          aria-label="Cerrar mensaje"
+          class="absolute top-2.5 right-3 text-xs text-cream-100/60 hover:text-cream-50 cursor-pointer"
+        >
+          ✕
+        </button>
         <span id="starMessageTag" class="block text-[10px] uppercase tracking-widest text-dorado-300 font-semibold mb-1">
-          ✦ Estrella 1
+          ✦ Estrella
         </span>
         <p id="starMessageText" class="font-serif italic text-base sm:text-lg text-cream-50 leading-relaxed"></p>
       </div>
     </div>
 
-    <!-- Mensaje final tras descubrir todas las estrellas (o abajo sutilmente) -->
+    <!-- Modal especial del Planeta Tierra con foto y mensaje romántico -->
     <div
-      id="universeFinale"
-      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-5 sm:bottom-7 z-30 w-[92%] max-w-lg text-center opacity-0 translate-y-4 transition-all duration-700"
+      id="earthModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/82 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
     >
-      <div class="inline-block rounded-2xl bg-gradient-to-r from-[#2D0E22]/90 via-[#1E0B2B]/90 to-[#2D0E22]/90 border border-rosepastel-300/45 px-6 py-3.5 shadow-2xl backdrop-blur-md">
-        <p class="font-serif italic text-lg sm:text-xl font-semibold text-cream-50">
-          Tu universo en tus manos 🌌🥹
-        </p>
-        <p class="text-[11px] sm:text-xs text-rosepastel-200 mt-0.5">
-          ¿Todavía te parece que andamos «muy cursiiii»? 😉
+      <div class="relative w-full max-w-md bg-gradient-to-b from-cream-50 to-white text-[#3D2329] rounded-3xl p-4 sm:p-6 shadow-2xl border border-dorado-300/70">
+        <button
+          id="closeEarthModalBtn"
+          type="button"
+          aria-label="Cerrar"
+          class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-vino-800 flex items-center justify-center text-sm font-bold shadow cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <div class="flex items-center justify-center gap-1.5 text-xs uppercase tracking-widest text-vino-700 font-semibold mb-3">
+          <span>🌍</span>
+          <span>Planeta Tierra</span>
+        </div>
+
+        <div class="w-full max-h-[54vh] flex items-center justify-center bg-black/5 rounded-2xl overflow-hidden mb-4 border border-rosepastel-200/70">
+          <img
+            src="/images/cumple/universo-tierra.jpg"
+            alt="Nuestro lugar en el universo"
+            decoding="async"
+            class="max-h-[52vh] w-auto max-w-full object-contain"
+          />
+        </div>
+
+        <p class="font-serif italic text-base sm:text-lg text-vino-900 text-center leading-relaxed px-1">
+          «Quizás no puedo crear un universo de verdad para ponerlo en tus manos… pero de todo el cosmos, mi lugar favorito siempre será este pequeño planeta contigo. Quiero ser parte de tu universo, hoy y en todos los días que nos faltan por vivir 🥹🌍✨.»
         </p>
       </div>
     </div>
@@ -72,14 +112,28 @@ import PasswordModal from '../components/PasswordModal.astro';
 </Layout>
 
 <script>
+  // Precargar foto de la Tierra inmediatamente
+  const preloadEarth = new Image();
+  preloadEarth.decoding = 'async';
+  preloadEarth.src = '/images/cumple/universo-tierra.jpg';
+
   const canvas = document.getElementById('universeCanvas') as HTMLCanvasElement | null;
   const ctx = canvas?.getContext('2d') || null;
   const starCounterEl = document.getElementById('starCounter');
-  const hintEl = document.getElementById('universeHint');
+  const starProgressPill = document.getElementById('starProgressPill');
+  const backToGalaxyBtn = document.getElementById('backToGalaxyBtn');
+  const hintTextEl = document.getElementById('universeHintText');
   const msgCard = document.getElementById('starMessageCard');
   const msgTag = document.getElementById('starMessageTag');
   const msgText = document.getElementById('starMessageText');
-  const finaleEl = document.getElementById('universeFinale');
+  const closeStarMsgBtn = document.getElementById('closeStarMsgBtn');
+  const earthModal = document.getElementById('earthModal');
+  const closeEarthModalBtn = document.getElementById('closeEarthModalBtn');
+
+  type SceneMode = 'galaxy' | 'warp' | 'solar';
+  let sceneMode: SceneMode = 'galaxy';
+  let warpStartTime = 0;
+  const WARP_DURATION = 1450;
 
   interface Particle {
     x: number;
@@ -105,6 +159,22 @@ import PasswordModal from '../components/PasswordModal.astro';
     discovered: boolean;
   }
 
+  interface Planet {
+    name: string;
+    orbitRadius: number;
+    size: number;
+    speed: number;
+    angle: number;
+    color: string;
+    glow: string;
+    hasRing?: boolean;
+    isEarth?: boolean;
+    screenX: number;
+    screenY: number;
+    screenR: number;
+    message: string;
+  }
+
   interface BurstSpark {
     x: number;
     y: number;
@@ -123,88 +193,44 @@ import PasswordModal from '../components/PasswordModal.astro';
   }
 
   const specialStarData: SpecialStar[] = [
-    {
-      id: 1,
-      label: 'Estrella I',
-      message: '',
-      x: 135,
-      y: -55,
-      z: 65,
-      screenX: 0,
-      screenY: 0,
-      screenScale: 1,
-      discovered: false,
-    },
-    {
-      id: 2,
-      label: 'Estrella II',
-      message: '',
-      x: -145,
-      y: -30,
-      z: 80,
-      screenX: 0,
-      screenY: 0,
-      screenScale: 1,
-      discovered: false,
-    },
-    {
-      id: 3,
-      label: 'Estrella III',
-      message: '',
-      x: 85,
-      y: 95,
-      z: -115,
-      screenX: 0,
-      screenY: 0,
-      screenScale: 1,
-      discovered: false,
-    },
-    {
-      id: 4,
-      label: 'Estrella IV',
-      message: '',
-      x: -105,
-      y: 80,
-      z: -95,
-      screenX: 0,
-      screenY: 0,
-      screenScale: 1,
-      discovered: false,
-    },
-    {
-      id: 5,
-      label: 'Estrella V',
-      message: '',
-      x: 0,
-      y: -10,
-      z: 10,
-      screenX: 0,
-      screenY: 0,
-      screenScale: 1,
-      discovered: false,
-    },
+    { id: 1, label: 'Estrella I', message: '', x: 215, y: -75, z: 95, screenX: 0, screenY: 0, screenScale: 1, discovered: false },
+    { id: 2, label: 'Estrella II', message: '', x: -230, y: -45, z: 120, screenX: 0, screenY: 0, screenScale: 1, discovered: false },
+    { id: 3, label: 'Estrella III', message: '', x: 135, y: 135, z: -175, screenX: 0, screenY: 0, screenScale: 1, discovered: false },
+    { id: 4, label: 'Estrella IV', message: '', x: -170, y: 115, z: -145, screenX: 0, screenY: 0, screenScale: 1, discovered: false },
+    { id: 5, label: 'Estrella V', message: '', x: 45, y: -150, z: -110, screenX: 0, screenY: 0, screenScale: 1, discovered: false },
+  ];
+
+  const planets: Planet[] = [
+    { name: 'Mercurio', orbitRadius: 74, size: 6.5, speed: 0.55, angle: 0.4, color: '#A8A29E', glow: 'rgba(168,162,158,0.45)', screenX: 0, screenY: 0, screenR: 12, message: '' },
+    { name: 'Venus', orbitRadius: 108, size: 9.5, speed: 0.41, angle: 2.1, color: '#FBBF24', glow: 'rgba(251,191,36,0.5)', screenX: 0, screenY: 0, screenR: 14, message: '' },
+    { name: 'Tierra', orbitRadius: 148, size: 12.5, speed: 0.31, angle: 4.3, color: '#38BDF8', glow: 'rgba(56,189,248,0.85)', isEarth: true, screenX: 0, screenY: 0, screenR: 18, message: '' },
+    { name: 'Marte', orbitRadius: 188, size: 8.5, speed: 0.24, angle: 1.0, color: '#F87171', glow: 'rgba(248,113,113,0.55)', screenX: 0, screenY: 0, screenR: 14, message: '' },
+    { name: 'Júpiter', orbitRadius: 238, size: 19, speed: 0.16, angle: 3.4, color: '#FDBA74', glow: 'rgba(253,186,116,0.55)', screenX: 0, screenY: 0, screenR: 22, message: '' },
+    { name: 'Saturno', orbitRadius: 292, size: 15.5, speed: 0.12, angle: 5.2, color: '#FDE68A', glow: 'rgba(253,230,138,0.5)', hasRing: true, screenX: 0, screenY: 0, screenR: 22, message: '' },
+    { name: 'Urano', orbitRadius: 340, size: 11, speed: 0.085, angle: 2.8, color: '#67E8F9', glow: 'rgba(103,232,249,0.5)', screenX: 0, screenY: 0, screenR: 16, message: '' },
+    { name: 'Neptuno', orbitRadius: 382, size: 10.5, speed: 0.065, angle: 0.7, color: '#818CF8', glow: 'rgba(129,140,248,0.55)', screenX: 0, screenY: 0, screenR: 16, message: '' },
   ];
 
   const particles: Particle[] = [];
   const sparks: BurstSpark[] = [];
   const shooters: ShootingStar[] = [];
 
-  // Galaxia espiral 3D (~850 estrellas + polvo estelar)
+  // Galaxia más grande y densa (1,350 estrellas + polvo estelar en 4 brazos)
   const palette = ['#FFFDF9', '#FDE68A', '#F9A8D4', '#C084FC', '#F472B6', '#BAE6FD'];
-  for (let i = 0; i < 820; i++) {
-    const arm = i % 3;
-    const radius = Math.pow(Math.random(), 0.75) * 260;
-    const spinAngle = radius * 0.022 + (arm * (Math.PI * 2)) / 3;
-    const scatter = (Math.random() - 0.5) * (24 + radius * 0.18);
-    const x = Math.cos(spinAngle) * radius + scatter;
-    const z = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * (24 + radius * 0.18);
-    const y = (Math.random() - 0.5) * (42 * Math.exp(-radius / 180) + 12);
+  for (let i = 0; i < 1100; i++) {
+    const arm = i % 4;
+    const radius = Math.pow(Math.random(), 0.72) * 430;
+    const spinAngle = radius * 0.017 + (arm * (Math.PI * 2)) / 4;
+    const spread = 32 + radius * 0.18;
+    const x = Math.cos(spinAngle) * radius + (Math.random() - 0.5) * spread;
+    const z = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * spread;
+    const y = (Math.random() - 0.5) * (62 * Math.exp(-radius / 260) + 16);
 
     particles.push({
       x,
       y,
       z,
-      size: Math.random() < 0.12 ? 2.4 : 0.8 + Math.random() * 1.4,
+      size: Math.random() < 0.14 ? 2.6 : 0.85 + Math.random() * 1.5,
       color: palette[Math.floor(Math.random() * palette.length)],
       alpha: 0.35 + Math.random() * 0.65,
       twinkleSpeed: 1 + Math.random() * 2.2,
@@ -212,16 +238,15 @@ import PasswordModal from '../components/PasswordModal.astro';
     });
   }
 
-  // Estrellas lejanas de fondo esférico
-  for (let i = 0; i < 180; i++) {
+  for (let i = 0; i < 260; i++) {
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
-    const r = 340 + Math.random() * 180;
+    const r = 480 + Math.random() * 280;
     particles.push({
       x: r * Math.sin(phi) * Math.cos(theta),
       y: r * Math.sin(phi) * Math.sin(theta),
       z: r * Math.cos(phi),
-      size: 0.7 + Math.random() * 1.1,
+      size: 0.75 + Math.random() * 1.2,
       color: '#FFFDF9',
       alpha: 0.25 + Math.random() * 0.55,
       twinkleSpeed: 0.8 + Math.random() * 1.6,
@@ -232,14 +257,16 @@ import PasswordModal from '../components/PasswordModal.astro';
   let width = 0;
   let height = 0;
   let rotY = 0;
-  let rotX = 0.36;
-  let velY = 0.0024;
+  let rotX = 0.38;
+  let velY = 0.0022;
   let velX = 0;
   let isDragging = false;
   let dragMoved = false;
   let lastPointerX = 0;
   let lastPointerY = 0;
   let discoveredCount = 0;
+  let coreScreenX = 0;
+  let coreScreenY = 0;
 
   function resize() {
     if (!canvas || !ctx) return;
@@ -251,49 +278,40 @@ import PasswordModal from '../components/PasswordModal.astro';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function project(x: number, y: number, z: number) {
-    // Rotar alrededor de Y
+  function project(x: number, y: number, z: number, fovBoost = 0) {
     const cosY = Math.cos(rotY);
     const sinY = Math.sin(rotY);
     const x1 = x * cosY - z * sinY;
     const z1 = x * sinY + z * cosY;
 
-    // Rotar alrededor de X
     const cosX = Math.cos(rotX);
     const sinX = Math.sin(rotX);
     const y2 = y * cosX - z1 * sinX;
     const z2 = y * sinX + z1 * cosX;
 
-    const fov = 560;
-    const dist = fov + z2 + 120;
+    const fov = 620 + fovBoost;
+    const dist = fov + z2 + 110;
     if (dist <= 20) return null;
 
     const scale = fov / dist;
     return {
       sx: width * 0.5 + x1 * scale,
-      sy: height * 0.47 + y2 * scale,
+      sy: height * 0.48 + y2 * scale,
       scale,
       z: z2,
     };
   }
 
   function spawnBurst(sx: number, sy: number) {
-    const burstColors = ['#FDE68A', '#F9A8D4', '#FFFFFF', '#F472B6'];
+    const burstColors = ['#FDE68A', '#F9A8D4', '#FFFFFF', '#38BDF8'];
     for (let i = 0; i < 24; i++) {
       const a = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
       const sp = 1.2 + Math.random() * 3.2;
-      sparks.push({
-        x: sx,
-        y: sy,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
-        life: 1,
-        color: burstColors[i % burstColors.length],
-      });
+      sparks.push({ x: sx, y: sy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color: burstColors[i % burstColors.length] });
     }
   }
 
-  let isFetchingStar = false;
+  let isFetchingAni = false;
   const HISTORY_KEY = 'ani_universe_phrases';
 
   function getHistory(): string[] {
@@ -313,24 +331,18 @@ import PasswordModal from '../components/PasswordModal.astro';
     } catch {}
   }
 
-  async function showStarMessage(star: SpecialStar) {
-    if (hintEl) hintEl.classList.add('opacity-0');
-    spawnBurst(star.screenX, star.screenY);
+  function hideMsgCard() {
+    if (msgCard) msgCard.classList.add('opacity-0', 'translate-y-3');
+  }
 
-    if (star.message) {
-      if (msgTag) msgTag.textContent = `✦ ${star.label}`;
-      if (msgText) msgText.textContent = star.message;
-      if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
-      return;
-    }
-
-    if (isFetchingStar) return;
-    isFetchingStar = true;
-
-    if (msgTag) msgTag.textContent = `✦ ${star.label} • Ani`;
-    if (msgText) msgText.textContent = 'Encendiendo esta estrella para ti… ✨';
+  async function requestAniPhrase(label: string, onDone: (txt: string) => void) {
+    if (isFetchingAni) return;
+    isFetchingAni = true;
+    if (msgTag) msgTag.textContent = `✦ ${label} • Ani`;
+    if (msgText) msgText.textContent = 'Escuchando al universo… ✨';
     if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
 
+    let phrase = '';
     try {
       const res = await fetch('/api/love-reply', {
         method: 'POST',
@@ -338,52 +350,142 @@ import PasswordModal from '../components/PasswordModal.astro';
         body: JSON.stringify({
           mode: 'universe',
           day_number: 12,
-          star_label: star.label,
+          star_label: label,
           previous_replies: getHistory().slice(-12),
         }),
       });
       const data = await res.json();
-      const phrase = (data?.reply || '').trim() || 'Contigo hasta las estrellas se quedan cortas. ✨';
-      star.message = phrase;
+      phrase = (data?.reply || '').trim() || 'Contigo hasta el infinito se queda corto. ✨';
       saveToHistory(phrase);
     } catch {
-      star.message = 'Aquí tienes tu universo, Ninoska — en tus manos 🌌🥹.';
+      phrase = 'Contigo cada rincón del cosmos tiene sentido. ✨';
     } finally {
-      isFetchingStar = false;
+      isFetchingAni = false;
     }
 
-    if (!star.discovered) {
-      star.discovered = true;
-      discoveredCount += 1;
-      if (starCounterEl) starCounterEl.textContent = String(discoveredCount);
-    }
+    onDone(phrase);
+    if (msgTag) msgTag.textContent = `✦ ${label}`;
+    if (msgText) msgText.textContent = phrase;
+  }
 
-    if (msgTag) msgTag.textContent = `✦ ${star.label}`;
-    if (msgText) msgText.textContent = star.message;
-
-    if (discoveredCount >= specialStarData.length && finaleEl) {
-      finaleEl.classList.remove('opacity-0', 'translate-y-4');
+  function showStarMessage(star: SpecialStar) {
+    spawnBurst(star.screenX, star.screenY);
+    if (star.message) {
+      if (msgTag) msgTag.textContent = `✦ ${star.label}`;
+      if (msgText) msgText.textContent = star.message;
+      if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
+      return;
     }
+    requestAniPhrase(star.label, (txt) => {
+      star.message = txt;
+      if (!star.discovered) {
+        star.discovered = true;
+        discoveredCount += 1;
+        if (starCounterEl) starCounterEl.textContent = String(discoveredCount);
+      }
+    });
+  }
+
+  function enterSolarSystem() {
+    if (sceneMode !== 'galaxy') return;
+    hideMsgCard();
+    spawnBurst(coreScreenX, coreScreenY);
+    sceneMode = 'warp';
+    warpStartTime = performance.now();
+    if (hintTextEl) hintTextEl.textContent = 'Viajando al corazón de la galaxia… 🚀✨';
+  }
+
+  function switchToSolarView() {
+    sceneMode = 'solar';
+    rotX = 0.52;
+    if (backToGalaxyBtn) backToGalaxyBtn.classList.remove('hidden');
+    if (starProgressPill) starProgressPill.classList.add('hidden');
+    if (hintTextEl) hintTextEl.textContent = 'Toca los planetas ✨ — y descubre el secreto del Planeta Tierra 🌍';
+  }
+
+  function switchToGalaxyView() {
+    sceneMode = 'galaxy';
+    hideMsgCard();
+    if (backToGalaxyBtn) backToGalaxyBtn.classList.add('hidden');
+    if (starProgressPill) starProgressPill.classList.remove('hidden');
+    if (hintTextEl) hintTextEl.textContent = 'Explora las 5 estrellas ✨ o toca el centro brillante para entrar al Sistema Solar';
   }
 
   function handleTap(clientX: number, clientY: number) {
-    let closest: SpecialStar | null = null;
-    let minDist = 42; // generoso para toque en móvil
-
-    for (const st of specialStarData) {
-      const dx = clientX - st.screenX;
-      const dy = clientY - st.screenY;
-      const d = Math.hypot(dx, dy);
-      if (d < minDist) {
-        minDist = d;
-        closest = st;
+    if (sceneMode === 'galaxy') {
+      // 1. Verificar estrellas especiales primero
+      let closestStar: SpecialStar | null = null;
+      let minDist = 42;
+      for (const st of specialStarData) {
+        const d = Math.hypot(clientX - st.screenX, clientY - st.screenY);
+        if (d < minDist) {
+          minDist = d;
+          closestStar = st;
+        }
       }
+      if (closestStar) {
+        showStarMessage(closestStar);
+        return;
+      }
+
+      // 2. Verificar núcleo galáctico en el centro
+      const distCore = Math.hypot(clientX - coreScreenX, clientY - coreScreenY);
+      if (distCore < 64) {
+        enterSolarSystem();
+      }
+      return;
     }
 
-    if (closest) {
-      showStarMessage(closest);
+    if (sceneMode === 'solar') {
+      let closestPlanet: Planet | null = null;
+      let minDist = 44;
+      for (const pl of planets) {
+        const d = Math.hypot(clientX - pl.screenX, clientY - pl.screenY);
+        if (d < Math.max(minDist, pl.screenR + 18)) {
+          minDist = d;
+          closestPlanet = pl;
+        }
+      }
+
+      if (!closestPlanet) return;
+      spawnBurst(closestPlanet.screenX, closestPlanet.screenY);
+
+      if (closestPlanet.isEarth) {
+        hideMsgCard();
+        if (earthModal) {
+          earthModal.classList.remove('hidden');
+          earthModal.classList.add('flex');
+        }
+        return;
+      }
+
+      if (closestPlanet.message) {
+        if (msgTag) msgTag.textContent = `🪐 ${closestPlanet.name}`;
+        if (msgText) msgText.textContent = closestPlanet.message;
+        if (msgCard) msgCard.classList.remove('opacity-0', 'translate-y-3');
+        return;
+      }
+
+      requestAniPhrase(`el planeta ${closestPlanet.name}`, (txt) => {
+        closestPlanet!.message = txt;
+      });
     }
   }
+
+  backToGalaxyBtn?.addEventListener('click', switchToGalaxyView);
+  closeStarMsgBtn?.addEventListener('click', hideMsgCard);
+  closeEarthModalBtn?.addEventListener('click', () => {
+    if (earthModal) {
+      earthModal.classList.add('hidden');
+      earthModal.classList.remove('flex');
+    }
+  });
+  earthModal?.addEventListener('click', (e) => {
+    if (e.target === earthModal) {
+      earthModal.classList.add('hidden');
+      earthModal.classList.remove('flex');
+    }
+  });
 
   if (canvas) {
     canvas.addEventListener('pointerdown', (e) => {
@@ -426,45 +528,214 @@ import PasswordModal from '../components/PasswordModal.astro';
     if (!isDragging) {
       rotY += velY;
       rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
-      velY = velY * 0.97 + 0.0022 * 0.03;
+      velY = velY * 0.97 + 0.0018 * 0.03;
       velX *= 0.94;
     }
 
-    // Núcleo luminoso cálido en el centro de la galaxia
-    const core = project(0, 0, 0);
-    if (core) {
-      const g = ctx.createRadialGradient(core.sx, core.sy, 2, core.sx, core.sy, 110 * core.scale);
-      g.addColorStop(0, 'rgba(253, 230, 138, 0.55)');
-      g.addColorStop(0.35, 'rgba(244, 114, 182, 0.22)');
-      g.addColorStop(1, 'rgba(5, 3, 13, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(core.sx, core.sy, 110 * core.scale, 0, Math.PI * 2);
-      ctx.fill();
+    if (sceneMode === 'galaxy' || sceneMode === 'warp') {
+      let warpP = 0;
+      if (sceneMode === 'warp') {
+        warpP = Math.min(1, (now - warpStartTime) / WARP_DURATION);
+        if (warpP >= 1) {
+          switchToSolarView();
+        }
+      }
+
+      const boost = warpP > 0 ? Math.pow(warpP, 2) * 1800 : 0;
+
+      // Núcleo galáctico grande y tocable
+      const core = project(0, 0, 0, boost);
+      if (core) {
+        coreScreenX = core.sx;
+        coreScreenY = core.sy;
+        const pulse = 1 + 0.08 * Math.sin(t * 2.8);
+        const coreR = 135 * core.scale * pulse;
+        const g = ctx.createRadialGradient(core.sx, core.sy, 4, core.sx, core.sy, coreR);
+        g.addColorStop(0, 'rgba(255, 253, 240, 0.95)');
+        g.addColorStop(0.22, 'rgba(253, 230, 138, 0.75)');
+        g.addColorStop(0.5, 'rgba(244, 114, 182, 0.28)');
+        g.addColorStop(1, 'rgba(4, 2, 11, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(core.sx, core.sy, coreR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (sceneMode === 'galaxy') {
+          ctx.font = '600 11px sans-serif';
+          ctx.fillStyle = 'rgba(255, 251, 245, 0.85)';
+          ctx.textAlign = 'center';
+          ctx.fillText('Toca el centro ✨', core.sx, core.sy + 38 * core.scale);
+        }
+      }
+
+      // Estrellas de la galaxia (se estiran en warp!)
+      for (const p of particles) {
+        const proj = project(p.x, p.y, p.z, boost);
+        if (!proj) continue;
+        const tw = 0.65 + 0.35 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
+        ctx.globalAlpha = p.alpha * tw;
+
+        if (warpP > 0.05) {
+          const cx = width * 0.5;
+          const cy = height * 0.48;
+          const dx = proj.sx - cx;
+          const dy = proj.sy - cy;
+          const stretch = 1 + warpP * 0.45;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = Math.max(1, p.size * proj.scale * 0.9);
+          ctx.beginPath();
+          ctx.moveTo(proj.sx, proj.sy);
+          ctx.lineTo(cx + dx * stretch, cy + dy * stretch);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(proj.sx, proj.sy, Math.max(0.65, p.size * proj.scale), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      if (sceneMode === 'galaxy') {
+        for (const st of specialStarData) {
+          const proj = project(st.x, st.y, st.z);
+          if (!proj) continue;
+          st.screenX = proj.sx;
+          st.screenY = proj.sy;
+          st.screenScale = proj.scale;
+
+          const pulse = 1 + 0.18 * Math.sin(t * 3 + st.id);
+          const radius = (st.discovered ? 15 : 19) * proj.scale * pulse;
+
+          const halo = ctx.createRadialGradient(proj.sx, proj.sy, 1, proj.sx, proj.sy, radius * 1.9);
+          halo.addColorStop(0, st.discovered ? 'rgba(244, 114, 182, 0.95)' : 'rgba(253, 230, 138, 0.95)');
+          halo.addColorStop(0.45, st.discovered ? 'rgba(244, 114, 182, 0.35)' : 'rgba(253, 230, 138, 0.35)');
+          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(proj.sx, proj.sy, radius * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(proj.sx, proj.sy, Math.max(3, 4.5 * proj.scale), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (sceneMode === 'solar') {
+      // Fondo estrellado suave
+      for (let i = 0; i < 240; i++) {
+        const p = particles[i * 4];
+        if (!p) continue;
+        const proj = project(p.x * 1.6, p.y * 1.6, p.z * 1.6);
+        if (!proj) continue;
+        ctx.globalAlpha = p.alpha * 0.45;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(proj.sx, proj.sy, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const solarScaleFactor = Math.min(width, height) / 860;
+      const clampedFactor = Math.max(0.56, Math.min(1.15, solarScaleFactor));
+
+      // Órbitas
+      for (const pl of planets) {
+        ctx.strokeStyle = pl.isEarth ? 'rgba(56, 189, 248, 0.38)' : 'rgba(255, 255, 255, 0.13)';
+        ctx.lineWidth = pl.isEarth ? 1.5 : 1;
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.12) {
+          const ox = Math.cos(a) * pl.orbitRadius * clampedFactor;
+          const oz = Math.sin(a) * pl.orbitRadius * clampedFactor;
+          const pr = project(ox, 0, oz);
+          if (!pr) continue;
+          if (a === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.stroke();
+      }
+
+      // Sol en el centro
+      const sun = project(0, 0, 0);
+      if (sun) {
+        const sunR = 32 * clampedFactor * sun.scale;
+        const sg = ctx.createRadialGradient(sun.sx, sun.sy, 2, sun.sx, sun.sy, sunR * 2.5);
+        sg.addColorStop(0, '#FFFBEB');
+        sg.addColorStop(0.28, '#FDE047');
+        sg.addColorStop(0.55, 'rgba(249, 115, 22, 0.42)');
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sun.sx, sun.sy, sunR * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Planetas ordenados por profundidad Z para correcto solapamiento 3D
+      const projectedPlanets = planets
+        .map((pl) => {
+          const curAngle = pl.angle + t * pl.speed;
+          const px = Math.cos(curAngle) * pl.orbitRadius * clampedFactor;
+          const pz = Math.sin(curAngle) * pl.orbitRadius * clampedFactor;
+          const pr = project(px, 0, pz);
+          return { pl, pr };
+        })
+        .filter((item) => item.pr !== null)
+        .sort((a, b) => b.pr!.z - a.pr!.z);
+
+      for (const { pl, pr } of projectedPlanets) {
+        if (!pr) continue;
+        const r = pl.size * clampedFactor * pr.scale;
+        pl.screenX = pr.sx;
+        pl.screenY = pr.sy;
+        pl.screenR = r;
+
+        // Halo especial para la Tierra
+        if (pl.isEarth) {
+          const pulse = 1 + 0.16 * Math.sin(t * 3.2);
+          const eh = ctx.createRadialGradient(pr.sx, pr.sy, r * 0.5, pr.sx, pr.sy, r * 2.4 * pulse);
+          eh.addColorStop(0, 'rgba(56, 189, 248, 0.75)');
+          eh.addColorStop(0.55, 'rgba(253, 230, 138, 0.28)');
+          eh.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = eh;
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, r * 2.4 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Anillos de Saturno
+        if (pl.hasRing) {
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.7)';
+          ctx.lineWidth = Math.max(1.5, r * 0.24);
+          ctx.beginPath();
+          ctx.ellipse(pr.sx, pr.sy, r * 1.85, r * 0.58, -0.25, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = pl.color;
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, Math.max(4, r), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (pl.isEarth) {
+          // Detalle verde de continentes en la Tierra
+          ctx.fillStyle = '#34D399';
+          ctx.beginPath();
+          ctx.arc(pr.sx - r * 0.25, pr.sy - r * 0.15, r * 0.42, 0, Math.PI * 2);
+          ctx.arc(pr.sx + r * 0.28, pr.sy + r * 0.22, r * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.font = pl.isEarth ? '700 12px sans-serif' : '500 10px sans-serif';
+        ctx.fillStyle = pl.isEarth ? '#BAE6FD' : 'rgba(255,251,245,0.75)';
+        ctx.textAlign = 'center';
+        ctx.fillText(pl.isEarth ? '🌍 Tierra' : pl.name, pr.sx, pr.sy + Math.max(6, r) + 13);
+      }
     }
 
-    // Dibujar partículas de la galaxia
-    for (const p of particles) {
-      const proj = project(p.x, p.y, p.z);
-      if (!proj) continue;
-      const tw = 0.65 + 0.35 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
-      ctx.globalAlpha = p.alpha * tw;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(proj.sx, proj.sy, Math.max(0.6, p.size * proj.scale), 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    // Estrellas fugaces ocasionales
+    // Estrellas fugaces
     if (Math.random() < 0.015 && shooters.length < 2) {
-      shooters.push({
-        x: Math.random() * width * 0.8,
-        y: Math.random() * height * 0.35,
-        vx: 7 + Math.random() * 5,
-        vy: 2.5 + Math.random() * 3,
-        life: 1,
-      });
+      shooters.push({ x: Math.random() * width * 0.8, y: Math.random() * height * 0.35, vx: 7 + Math.random() * 5, vy: 2.5 + Math.random() * 3, life: 1 });
     }
     for (let i = shooters.length - 1; i >= 0; i--) {
       const sh = shooters[i];
@@ -483,34 +754,7 @@ import PasswordModal from '../components/PasswordModal.astro';
       ctx.stroke();
     }
 
-    // Dibujar las 5 estrellas especiales tocables
-    for (const st of specialStarData) {
-      const proj = project(st.x, st.y, st.z);
-      if (!proj) continue;
-      st.screenX = proj.sx;
-      st.screenY = proj.sy;
-      st.screenScale = proj.scale;
-
-      const pulse = 1 + 0.18 * Math.sin(t * 3 + st.id);
-      const radius = (st.discovered ? 15 : 19) * proj.scale * pulse;
-
-      const halo = ctx.createRadialGradient(proj.sx, proj.sy, 1, proj.sx, proj.sy, radius * 1.9);
-      halo.addColorStop(0, st.discovered ? 'rgba(244, 114, 182, 0.95)' : 'rgba(253, 230, 138, 0.95)');
-      halo.addColorStop(0.45, st.discovered ? 'rgba(244, 114, 182, 0.35)' : 'rgba(253, 230, 138, 0.35)');
-      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(proj.sx, proj.sy, radius * 1.9, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Destello en cruz de la estrella
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.arc(proj.sx, proj.sy, Math.max(3, 4.5 * proj.scale), 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Chispas al tocar una estrella
+    // Chispas
     for (let i = sparks.length - 1; i >= 0; i--) {
       const sp = sparks[i];
       sp.x += sp.vx;
