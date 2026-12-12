@@ -53,7 +53,7 @@ const coupons = [
     </header>
 
     <!-- Contenido principal -->
-    <main class="w-full max-w-4xl mx-auto px-4 py-5 sm:py-8 flex-grow flex flex-col items-center">
+    <main class="w-full max-w-4xl mx-auto px-5 sm:px-6 py-5 sm:py-8 flex-grow flex flex-col items-center">
       <div class="text-center max-w-xl mb-7">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/35 text-vino-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
           <span>🎁</span>
@@ -68,7 +68,7 @@ const coupons = [
       </div>
 
       <!-- 3 Tarjetas Raspa y Gana -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
         {coupons.map((coupon, idx) => (
           <div
             class="coupon-card relative rounded-3xl bg-white border-2 border-rosepastel-200 shadow-romantic p-5 flex flex-col justify-between min-h-[300px] overflow-hidden transition-all duration-300"
@@ -77,8 +77,8 @@ const coupons = [
             data-coupon-title={coupon.title}
             data-whatsapp-text={coupon.whatsappText}
           >
-            <!-- Contenido oculto debajo de la capa raspable -->
-            <div class="flex flex-col items-center text-center flex-grow justify-center py-2">
+            <!-- Contenido oculto debajo de la capa raspable (invisible hasta que el canvas esté pintado o raspado) -->
+            <div class="coupon-prize-content opacity-0 flex flex-col items-center text-center flex-grow justify-center py-2 transition-opacity duration-300">
               <div class="w-14 h-14 rounded-2xl bg-rosepastel-50 border border-rosepastel-200 flex items-center justify-center text-3xl mb-3 shadow-inner">
                 {coupon.emoji}
               </div>
@@ -128,7 +128,7 @@ const coupons = [
                 href={`https://wa.me/50577463702?text=${encodeURIComponent(coupon.whatsappText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="whatsapp-redeem-btn hidden w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-semibold transition shadow-md flex items-center justify-center gap-2"
+                class="whatsapp-redeem-btn hidden w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-semibold transition shadow-md items-center justify-center gap-2"
               >
                 <span>💬</span>
                 <span>Canjear por WhatsApp</span>
@@ -139,10 +139,19 @@ const coupons = [
               </p>
             </div>
 
+            <!-- Capa opaca de respaldo mientras se pinta el canvas (evita que se vea el premio antes de tiempo) -->
+            <div
+              class="scratch-fallback absolute inset-0 z-10 flex flex-col items-center justify-center bg-gradient-to-br from-[#D4AF37] via-[#F3E5AB] to-[#9E7817] text-[#580C23]"
+            >
+              <span class="font-serif font-bold text-sm tracking-wider mb-2">CUPÓN #{idx + 1}</span>
+              <span class="text-3xl mb-2">✨ 🎟️ ✨</span>
+              <span class="text-xs font-semibold text-[#6B0F2B]">Raspa aquí con tu dedo</span>
+            </div>
+
             <!-- Lienzo Canvas raspable encima -->
             <canvas
               class="scratch-canvas absolute inset-0 w-full h-full z-20 touch-none cursor-crosshair transition-opacity duration-500"
-              aria-label={`Raspa para revelar ${coupon.title}`}
+              aria-label={`Raspa para revelar cupón ${idx + 1}`}
             ></canvas>
           </div>
         ))}
@@ -215,20 +224,23 @@ const coupons = [
 
     cards.forEach((card) => {
       const id = card.dataset.couponId || '';
+      const prizeContent = card.querySelector('.coupon-prize-content');
       const chooseBtn = card.querySelector('.choose-coupon-btn');
       const confirmBox = card.querySelector('.confirm-coupon-box');
       const waBtn = card.querySelector('.whatsapp-redeem-btn');
       const lockedMsg = card.querySelector('.locked-other-msg');
       const actions = card.querySelector('.coupon-actions');
 
+      prizeContent?.classList.remove('opacity-0');
       actions?.classList.remove('opacity-0', 'pointer-events-none');
       chooseBtn?.classList.add('hidden');
       confirmBox?.classList.add('hidden');
 
       if (id === chosenCouponId) {
         card.classList.add('border-dorado-400', 'ring-2', 'ring-dorado-300/60', 'shadow-xl');
-        card.classList.remove('opacity-60');
+        card.classList.remove('opacity-65');
         waBtn?.classList.remove('hidden');
+        waBtn?.classList.add('flex');
         lockedMsg?.classList.add('hidden');
 
         if (chosenSummaryBanner && chosenSummaryTitle) {
@@ -238,6 +250,7 @@ const coupons = [
       } else {
         card.classList.add('opacity-65');
         waBtn?.classList.add('hidden');
+        waBtn?.classList.remove('flex');
         lockedMsg?.classList.remove('hidden');
       }
     });
@@ -248,21 +261,24 @@ const coupons = [
     updateHeaderPill();
   }
 
-  function paintFoil(canvas: HTMLCanvasElement, cardIndex: number) {
+  function paintFoil(card: HTMLElement, canvas: HTMLCanvasElement, cardIndex: number): boolean {
     const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) {
+      return false;
+    }
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(240, Math.round(rect.width));
-    const h = Math.max(280, Math.round(rect.height));
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
 
     canvas.width = w * dpr;
     canvas.height = h * dpr;
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return false;
 
     ctx.scale(dpr, dpr);
 
-    // Fondo metálico dorado/rosa navideño
     const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, '#D4AF37');
     grad.addColorStop(0.45, '#F3E5AB');
@@ -271,7 +287,6 @@ const coupons = [
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Textura sutil de puntitos brillantes
     ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
     for (let x = 12; x < w; x += 22) {
       for (let y = 12; y < h; y += 22) {
@@ -281,12 +296,10 @@ const coupons = [
       }
     }
 
-    // Marco interior decorativo
     ctx.strokeStyle = 'rgba(136, 19, 55, 0.28)';
     ctx.lineWidth = 2;
     ctx.strokeRect(12, 12, w - 24, h - 24);
 
-    // Texto central
     ctx.fillStyle = '#580C23';
     ctx.textAlign = 'center';
     ctx.font = 'bold 14px Georgia, serif';
@@ -298,13 +311,21 @@ const coupons = [
     ctx.font = '600 13px system-ui, sans-serif';
     ctx.fillStyle = '#6B0F2B';
     ctx.fillText('Raspa aquí con tu dedo', w / 2, h / 2 + 44);
+
+    // Ya pintado: quitamos la capa de respaldo y hacemos visible el premio debajo del canvas
+    card.querySelector('.scratch-fallback')?.remove();
+    card.querySelector('.coupon-prize-content')?.classList.remove('opacity-0');
+    return true;
   }
 
   function revealCard(card: HTMLElement, canvas: HTMLCanvasElement, withConfetti = true) {
     const id = card.dataset.couponId || '';
+    card.querySelector('.scratch-fallback')?.remove();
+    card.querySelector('.coupon-prize-content')?.classList.remove('opacity-0');
+
     canvas.style.opacity = '0';
     canvas.style.pointerEvents = 'none';
-    setTimeout(() => canvas.remove(), 500);
+    setTimeout(() => canvas.remove(), 450);
 
     const actions = card.querySelector('.coupon-actions');
     actions?.classList.remove('opacity-0', 'pointer-events-none');
@@ -324,98 +345,121 @@ const coupons = [
     }
   }
 
-  cards.forEach((card, idx) => {
-    const id = card.dataset.couponId || '';
-    const canvas = card.querySelector('.scratch-canvas') as HTMLCanvasElement | null;
-    const chooseBtn = card.querySelector('.choose-coupon-btn');
-    const confirmBox = card.querySelector('.confirm-coupon-box');
-    const yesBtn = card.querySelector('.confirm-yes-btn');
-    const noBtn = card.querySelector('.confirm-no-btn');
+  function setupCards() {
+    cards.forEach((card, idx) => {
+      const id = card.dataset.couponId || '';
+      const canvas = card.querySelector('.scratch-canvas') as HTMLCanvasElement | null;
+      const chooseBtn = card.querySelector('.choose-coupon-btn');
+      const confirmBox = card.querySelector('.confirm-coupon-box');
+      const yesBtn = card.querySelector('.confirm-yes-btn');
+      const noBtn = card.querySelector('.confirm-no-btn');
 
-    if (canvas) {
-      if (scratchedIds.has(id) || chosenCouponId) {
-        // Si ya fue raspada previamente o ya hay premio elegido, revelar sin animación
-        canvas.remove();
-        card.querySelector('.coupon-actions')?.classList.remove('opacity-0', 'pointer-events-none');
-      } else {
-        paintFoil(canvas, idx);
+      if (canvas && !canvas.dataset.bound) {
+        if (scratchedIds.has(id) || chosenCouponId) {
+          card.querySelector('.scratch-fallback')?.remove();
+          card.querySelector('.coupon-prize-content')?.classList.remove('opacity-0');
+          canvas.remove();
+          card.querySelector('.coupon-actions')?.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          const painted = paintFoil(card, canvas, idx);
+          if (!painted) return; // Se reintentará al dispararse advent_authed
 
-        let isDrawing = false;
-        let lastCheck = 0;
-        let revealed = false;
+          canvas.dataset.bound = '1';
 
-        const scratchAt = (clientX: number, clientY: number) => {
-          if (revealed) return;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
+          // Grilla ligera 8x8 en memoria para calcular % raspado sin usar getImageData (cero lag/congelamiento)
+          const COLS = 8;
+          const ROWS = 8;
+          const cells = new Uint8Array(COLS * ROWS);
+          let clearedCells = 0;
+          let isDrawing = false;
+          let revealed = false;
 
-          const rect = canvas.getBoundingClientRect();
-          const x = clientX - rect.left;
-          const y = clientY - rect.top;
+          const scratchAt = (clientX: number, clientY: number) => {
+            if (revealed) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.beginPath();
-          ctx.arc(x, y, 24, 0, Math.PI * 2);
-          ctx.fill();
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
 
-          const now = Date.now();
-          if (now - lastCheck > 140) {
-            lastCheck = now;
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-            let transparent = 0;
-            const step = 32; // Muestreo rápido cada 8 píxeles
-            let total = 0;
-            for (let i = 3; i < imgData.length; i += step) {
-              total++;
-              if (imgData[i] < 40) transparent++;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Marcar celdas cercanas dentro del radio del pincel
+            const col = Math.floor((x / rect.width) * COLS);
+            const row = Math.floor((y / rect.height) * ROWS);
+            for (let dc = -1; dc <= 1; dc++) {
+              for (let dr = -1; dr <= 1; dr++) {
+                const c = col + dc;
+                const r = row + dr;
+                if (c >= 0 && c < COLS && r >= 0 && r < ROWS) {
+                  const index = r * COLS + c;
+                  if (cells[index] === 0) {
+                    cells[index] = 1;
+                    clearedCells++;
+                  }
+                }
+              }
             }
-            if (total > 0 && transparent / total >= 0.42) {
+
+            if (clearedCells >= Math.floor(COLS * ROWS * 0.42)) {
               revealed = true;
               revealCard(card, canvas, true);
             }
-          }
-        };
+          };
 
-        canvas.addEventListener('pointerdown', (e) => {
-          isDrawing = true;
-          canvas.setPointerCapture(e.pointerId);
-          scratchAt(e.clientX, e.clientY);
-        });
-        canvas.addEventListener('pointermove', (e) => {
-          if (!isDrawing) return;
-          scratchAt(e.clientX, e.clientY);
-        });
-        canvas.addEventListener('pointerup', () => { isDrawing = false; });
-        canvas.addEventListener('pointercancel', () => { isDrawing = false; });
+          canvas.addEventListener('pointerdown', (e) => {
+            isDrawing = true;
+            scratchAt(e.clientX, e.clientY);
+          });
+          canvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing) return;
+            scratchAt(e.clientX, e.clientY);
+          });
+          window.addEventListener('pointerup', () => { isDrawing = false; });
+          canvas.addEventListener('pointercancel', () => { isDrawing = false; });
+        }
       }
-    }
 
-    chooseBtn?.addEventListener('click', () => {
-      if (chosenCouponId) return;
-      chooseBtn.classList.add('hidden');
-      confirmBox?.classList.remove('hidden');
+      if (!card.dataset.actionsBound) {
+        card.dataset.actionsBound = '1';
+
+        chooseBtn?.addEventListener('click', () => {
+          if (chosenCouponId) return;
+          chooseBtn.classList.add('hidden');
+          confirmBox?.classList.remove('hidden');
+        });
+
+        noBtn?.addEventListener('click', () => {
+          confirmBox?.classList.add('hidden');
+          chooseBtn?.classList.remove('hidden');
+        });
+
+        yesBtn?.addEventListener('click', () => {
+          chosenCouponId = id;
+          try {
+            localStorage.setItem(STORAGE_CHOSEN_KEY, id);
+          } catch {}
+          applyChosenState();
+          confetti({
+            particleCount: 80,
+            spread: 75,
+            origin: { y: 0.6 },
+            colors: ['#881337', '#FBCFE8', '#D4AF37', '#25D366']
+          });
+        });
+      }
     });
 
-    noBtn?.addEventListener('click', () => {
-      confirmBox?.classList.add('hidden');
-      chooseBtn?.classList.remove('hidden');
-    });
+    updateHeaderPill();
+    applyChosenState();
+  }
 
-    yesBtn?.addEventListener('click', () => {
-      chosenCouponId = id;
-      try {
-        localStorage.setItem(STORAGE_CHOSEN_KEY, id);
-      } catch {}
-      applyChosenState();
-      confetti({
-        particleCount: 80,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ['#881337', '#FBCFE8', '#D4AF37', '#25D366']
-      });
-    });
+  setupCards();
+  window.addEventListener('advent_authed', () => {
+    requestAnimationFrame(setupCards);
   });
-
-  updateHeaderPill();
-  applyChosenState();
 </script>
