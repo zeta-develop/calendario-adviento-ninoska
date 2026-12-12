@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PasswordModal from '../components/PasswordModal.astro';
+import { isDemoAuthenticated } from '../lib/demoAuth.js';
+
+const isDemoMode = isDemoAuthenticated(Astro.cookies);
 
 const coupons = [
   {
@@ -44,11 +47,22 @@ const coupons = [
         <span>Volver al Día 13</span>
       </a>
 
-      <div
-        id="scratchStatusPill"
-        class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm"
-      >
-        🎟️ <span id="scratchedCount">0</span> / 3 raspados
+      <div class="flex items-center gap-2">
+        {isDemoMode && (
+          <button
+            id="demoResetCouponsBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-vino-800 hover:bg-vino-700 text-cream-50 text-[11px] font-semibold shadow-sm transition cursor-pointer"
+          >
+            🔄 Reiniciar (Demo)
+          </button>
+        )}
+        <div
+          id="scratchStatusPill"
+          class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm"
+        >
+          🎟️ <span id="scratchedCount">0</span> / 3 raspados
+        </div>
       </div>
     </header>
 
@@ -179,6 +193,26 @@ const coupons = [
 
   const STORAGE_SCRATCHED_KEY = 'ninoska_day13_scratched';
   const STORAGE_CHOSEN_KEY = 'ninoska_day13_chosen_coupon';
+
+  // Permite reiniciar la prueba entrando a /vales?reset=1
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('reset') === '1') {
+    try {
+      localStorage.removeItem(STORAGE_SCRATCHED_KEY);
+      localStorage.removeItem(STORAGE_CHOSEN_KEY);
+    } catch {}
+    urlParams.delete('reset');
+    const cleanSearch = urlParams.toString();
+    window.history.replaceState({}, '', `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ''}`);
+  }
+
+  document.getElementById('demoResetCouponsBtn')?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_SCRATCHED_KEY);
+      localStorage.removeItem(STORAGE_CHOSEN_KEY);
+    } catch {}
+    window.location.reload();
+  });
 
   const cards = Array.from(document.querySelectorAll('.coupon-card')) as HTMLElement[];
   const scratchedCountEl = document.getElementById('scratchedCount');
