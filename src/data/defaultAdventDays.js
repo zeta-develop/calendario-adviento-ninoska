@@ -178,7 +178,7 @@ export const defaultAdventDays = [
       note_url: "/vales",
       note_cta: "Raspar tarjetas 🎟️"
     },
-    question_prompt: "¿Cuál de los tres planes elegiste y qué día te queda mejor para hacerlo? 😉"
+    question_prompt: "Si hoy tuvieras la tarde libre solo para nosotros dos, ¿qué es lo primero que te gustaría que hiciéramos? 😉"
   },
   {
     day_number: 14,
