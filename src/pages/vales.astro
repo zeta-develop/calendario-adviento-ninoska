@@ -1,0 +1,421 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const coupons = [
+  {
+    id: 'hamburguesas',
+    emoji: '🍔',
+    title: 'Noche de hamburguesas',
+    subtitle: 'Cupón #1 • Plan de comida',
+    description: 'Salida pendiente por hamburguesas, solo tú y yo.',
+    whatsappText: '¡Hola! 🎄 Raspé mis tarjetas del Día 13 y elegí el cupón: 🍔 "Noche de hamburguesas". ¿Cuándo vamos? 😉'
+  },
+  {
+    id: 'pelicula',
+    emoji: '🎬',
+    title: 'Película con manta y palomitas',
+    subtitle: 'Cupón #2 • Tarde de calma',
+    description: 'Una tarde tranquila viendo una buena película, con manta, palomitas y sin estar viendo el reloj.',
+    whatsappText: '¡Hola! 🎄 Raspé mis tarjetas del Día 13 y elegí el cupón: 🎬 "Película con manta y palomitas". ¿Cuándo la vemos? 🍿'
+  },
+  {
+    id: 'atardecer',
+    emoji: '🌅',
+    title: 'Paseo al atardecer frente al mar',
+    subtitle: 'Cupón #3 • Brisa y mar',
+    description: 'Ir a caminar por la orilla del mar viendo caer la tarde, platicando de cualquier cosa.',
+    whatsappText: '¡Hola! 🎄 Raspé mis tarjetas del Día 13 y elegí el cupón: 🌅 "Paseo al atardecer frente al mar". ¿Cuándo vamos? 🌊'
+  }
+];
+---
+
+<Layout title="Raspa y gana | Día 13 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth min-h-dvh flex flex-col bg-gradient-to-b from-[#FFFDF9] via-[#FDF3F6] to-[#F9E8EE] text-vino-900 select-none">
+    <!-- Barra superior -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/13"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 13</span>
+      </a>
+
+      <div
+        id="scratchStatusPill"
+        class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm"
+      >
+        🎟️ <span id="scratchedCount">0</span> / 3 raspados
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="w-full max-w-4xl mx-auto px-4 py-5 sm:py-8 flex-grow flex flex-col items-center">
+      <div class="text-center max-w-xl mb-7">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/35 text-vino-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
+          <span>🎁</span>
+          <span>Día 13 • Raspa y Gana</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight mb-2">
+          Elige tu premio especial
+        </h1>
+        <p id="scratchInstruction" class="text-sm sm:text-base text-[#5A3840] leading-relaxed">
+          Raspa las 3 tarjetas para descubrir qué hay debajo. Cuando veas todas, <strong>elige 1 premio</strong> para canjearlo por WhatsApp 💌.
+        </p>
+      </div>
+
+      <!-- 3 Tarjetas Raspa y Gana -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
+        {coupons.map((coupon, idx) => (
+          <div
+            class="coupon-card relative rounded-3xl bg-white border-2 border-rosepastel-200 shadow-romantic p-5 flex flex-col justify-between min-h-[300px] overflow-hidden transition-all duration-300"
+            data-coupon-id={coupon.id}
+            data-coupon-index={idx}
+            data-coupon-title={coupon.title}
+            data-whatsapp-text={coupon.whatsappText}
+          >
+            <!-- Contenido oculto debajo de la capa raspable -->
+            <div class="flex flex-col items-center text-center flex-grow justify-center py-2">
+              <div class="w-14 h-14 rounded-2xl bg-rosepastel-50 border border-rosepastel-200 flex items-center justify-center text-3xl mb-3 shadow-inner">
+                {coupon.emoji}
+              </div>
+              <span class="text-[10px] uppercase tracking-widest font-semibold text-dorado-500 mb-1">
+                {coupon.subtitle}
+              </span>
+              <h2 class="font-serif text-xl font-bold text-vino-800 leading-snug mb-2">
+                {coupon.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-[#5A3840] leading-relaxed mb-4">
+                {coupon.description}
+              </p>
+            </div>
+
+            <!-- Acciones de selección / WhatsApp (ocultas hasta raspar) -->
+            <div class="coupon-actions opacity-0 pointer-events-none transition-opacity duration-300 pt-2 border-t border-rosepastel-100">
+              <button
+                type="button"
+                class="choose-coupon-btn w-full py-2.5 px-4 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow cursor-pointer"
+              >
+                Elegir este premio ✨
+              </button>
+
+              <!-- Confirmación inline (sin alert/confirm) -->
+              <div class="confirm-coupon-box hidden space-y-2 text-center">
+                <p class="text-[11px] font-medium text-vino-800">
+                  Solo puedes elegir 1 premio. ¿Confirmas este?
+                </p>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    class="confirm-yes-btn flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    Sí, quiero este ✓
+                  </button>
+                  <button
+                    type="button"
+                    class="confirm-no-btn py-2 px-3 rounded-xl bg-rosepastel-100 hover:bg-rosepastel-200 text-vino-800 text-xs font-semibold transition cursor-pointer"
+                  >
+                    Ver otros
+                  </button>
+                </div>
+              </div>
+
+              <!-- Botón final de WhatsApp -->
+              <a
+                href={`https://wa.me/50577463702?text=${encodeURIComponent(coupon.whatsappText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-redeem-btn hidden w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-semibold transition shadow-md flex items-center justify-center gap-2"
+              >
+                <span>💬</span>
+                <span>Canjear por WhatsApp</span>
+              </a>
+
+              <p class="locked-other-msg hidden text-center text-[11px] text-neutral-400 italic py-1.5">
+                Ya elegiste tu premio especial ✨
+              </p>
+            </div>
+
+            <!-- Lienzo Canvas raspable encima -->
+            <canvas
+              class="scratch-canvas absolute inset-0 w-full h-full z-20 touch-none cursor-crosshair transition-opacity duration-500"
+              aria-label={`Raspa para revelar ${coupon.title}`}
+            ></canvas>
+          </div>
+        ))}
+      </div>
+
+      <!-- Banner resumen cuando ya eligió su premio -->
+      <div
+        id="chosenSummaryBanner"
+        class="hidden mt-7 w-full max-w-xl rounded-2xl bg-white/90 border border-dorado-300/70 p-4 sm:p-5 shadow-md text-center"
+      >
+        <p class="text-xs uppercase tracking-wider font-semibold text-dorado-500 mb-1">
+          ✨ Premio guardado
+        </p>
+        <p class="font-serif text-base sm:text-lg text-vino-800 font-semibold" id="chosenSummaryTitle"></p>
+        <p class="text-xs text-neutral-500 mt-1">
+          Toca el botón verde de WhatsApp en tu tarjeta para enviarme el mensaje pregrabado y coordinarlo 💌.
+        </p>
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_SCRATCHED_KEY = 'ninoska_day13_scratched';
+  const STORAGE_CHOSEN_KEY = 'ninoska_day13_chosen_coupon';
+
+  const cards = Array.from(document.querySelectorAll('.coupon-card')) as HTMLElement[];
+  const scratchedCountEl = document.getElementById('scratchedCount');
+  const statusPill = document.getElementById('scratchStatusPill');
+  const instructionEl = document.getElementById('scratchInstruction');
+  const chosenSummaryBanner = document.getElementById('chosenSummaryBanner');
+  const chosenSummaryTitle = document.getElementById('chosenSummaryTitle');
+
+  function loadScratched(): string[] {
+    try {
+      const raw = localStorage.getItem(STORAGE_SCRATCHED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveScratched(list: string[]) {
+    try {
+      localStorage.setItem(STORAGE_SCRATCHED_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  let scratchedIds = new Set<string>(loadScratched());
+  let chosenCouponId: string | null = null;
+  try {
+    chosenCouponId = localStorage.getItem(STORAGE_CHOSEN_KEY);
+  } catch {}
+
+  function updateHeaderPill() {
+    if (chosenCouponId && statusPill) {
+      statusPill.textContent = '✨ 1 premio elegido';
+      return;
+    }
+    if (scratchedCountEl) {
+      scratchedCountEl.textContent = String(scratchedIds.size);
+    }
+  }
+
+  function applyChosenState() {
+    if (!chosenCouponId) return;
+
+    cards.forEach((card) => {
+      const id = card.dataset.couponId || '';
+      const chooseBtn = card.querySelector('.choose-coupon-btn');
+      const confirmBox = card.querySelector('.confirm-coupon-box');
+      const waBtn = card.querySelector('.whatsapp-redeem-btn');
+      const lockedMsg = card.querySelector('.locked-other-msg');
+      const actions = card.querySelector('.coupon-actions');
+
+      actions?.classList.remove('opacity-0', 'pointer-events-none');
+      chooseBtn?.classList.add('hidden');
+      confirmBox?.classList.add('hidden');
+
+      if (id === chosenCouponId) {
+        card.classList.add('border-dorado-400', 'ring-2', 'ring-dorado-300/60', 'shadow-xl');
+        card.classList.remove('opacity-60');
+        waBtn?.classList.remove('hidden');
+        lockedMsg?.classList.add('hidden');
+
+        if (chosenSummaryBanner && chosenSummaryTitle) {
+          chosenSummaryTitle.textContent = card.dataset.couponTitle || '';
+          chosenSummaryBanner.classList.remove('hidden');
+        }
+      } else {
+        card.classList.add('opacity-65');
+        waBtn?.classList.add('hidden');
+        lockedMsg?.classList.remove('hidden');
+      }
+    });
+
+    if (instructionEl) {
+      instructionEl.innerHTML = '¡Listo! Ya elegiste tu premio especial. Ahora puedes canjearlo directo por WhatsApp 💌.';
+    }
+    updateHeaderPill();
+  }
+
+  function paintFoil(canvas: HTMLCanvasElement, cardIndex: number) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(280, Math.round(rect.height));
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.scale(dpr, dpr);
+
+    // Fondo metálico dorado/rosa navideño
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#D4AF37');
+    grad.addColorStop(0.45, '#F3E5AB');
+    grad.addColorStop(0.85, '#C59B27');
+    grad.addColorStop(1, '#9E7817');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Textura sutil de puntitos brillantes
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    for (let x = 12; x < w; x += 22) {
+      for (let y = 12; y < h; y += 22) {
+        ctx.beginPath();
+        ctx.arc(x + ((y % 44) ? 5 : 0), y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Marco interior decorativo
+    ctx.strokeStyle = 'rgba(136, 19, 55, 0.28)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+
+    // Texto central
+    ctx.fillStyle = '#580C23';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 14px Georgia, serif';
+    ctx.fillText(`CUPÓN #${cardIndex + 1}`, w / 2, h / 2 - 22);
+
+    ctx.font = '28px sans-serif';
+    ctx.fillText('✨ 🎟️ ✨', w / 2, h / 2 + 12);
+
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = '#6B0F2B';
+    ctx.fillText('Raspa aquí con tu dedo', w / 2, h / 2 + 44);
+  }
+
+  function revealCard(card: HTMLElement, canvas: HTMLCanvasElement, withConfetti = true) {
+    const id = card.dataset.couponId || '';
+    canvas.style.opacity = '0';
+    canvas.style.pointerEvents = 'none';
+    setTimeout(() => canvas.remove(), 500);
+
+    const actions = card.querySelector('.coupon-actions');
+    actions?.classList.remove('opacity-0', 'pointer-events-none');
+
+    if (!scratchedIds.has(id)) {
+      scratchedIds.add(id);
+      saveScratched(Array.from(scratchedIds));
+      updateHeaderPill();
+      if (withConfetti) {
+        confetti({
+          particleCount: 45,
+          spread: 60,
+          origin: { y: 0.65 },
+          colors: ['#881337', '#FBCFE8', '#D4AF37']
+        });
+      }
+    }
+  }
+
+  cards.forEach((card, idx) => {
+    const id = card.dataset.couponId || '';
+    const canvas = card.querySelector('.scratch-canvas') as HTMLCanvasElement | null;
+    const chooseBtn = card.querySelector('.choose-coupon-btn');
+    const confirmBox = card.querySelector('.confirm-coupon-box');
+    const yesBtn = card.querySelector('.confirm-yes-btn');
+    const noBtn = card.querySelector('.confirm-no-btn');
+
+    if (canvas) {
+      if (scratchedIds.has(id) || chosenCouponId) {
+        // Si ya fue raspada previamente o ya hay premio elegido, revelar sin animación
+        canvas.remove();
+        card.querySelector('.coupon-actions')?.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        paintFoil(canvas, idx);
+
+        let isDrawing = false;
+        let lastCheck = 0;
+        let revealed = false;
+
+        const scratchAt = (clientX: number, clientY: number) => {
+          if (revealed) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fill();
+
+          const now = Date.now();
+          if (now - lastCheck > 140) {
+            lastCheck = now;
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let transparent = 0;
+            const step = 32; // Muestreo rápido cada 8 píxeles
+            let total = 0;
+            for (let i = 3; i < imgData.length; i += step) {
+              total++;
+              if (imgData[i] < 40) transparent++;
+            }
+            if (total > 0 && transparent / total >= 0.42) {
+              revealed = true;
+              revealCard(card, canvas, true);
+            }
+          }
+        };
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDrawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isDrawing) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointerup', () => { isDrawing = false; });
+        canvas.addEventListener('pointercancel', () => { isDrawing = false; });
+      }
+    }
+
+    chooseBtn?.addEventListener('click', () => {
+      if (chosenCouponId) return;
+      chooseBtn.classList.add('hidden');
+      confirmBox?.classList.remove('hidden');
+    });
+
+    noBtn?.addEventListener('click', () => {
+      confirmBox?.classList.add('hidden');
+      chooseBtn?.classList.remove('hidden');
+    });
+
+    yesBtn?.addEventListener('click', () => {
+      chosenCouponId = id;
+      try {
+        localStorage.setItem(STORAGE_CHOSEN_KEY, id);
+      } catch {}
+      applyChosenState();
+      confetti({
+        particleCount: 80,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#881337', '#FBCFE8', '#D4AF37', '#25D366']
+      });
+    });
+  });
+
+  updateHeaderPill();
+  applyChosenState();
+</script>

@@ -166,33 +166,51 @@ export const defaultAdventDays = [
   },
   {
     day_number: 13,
-    title: "El cielo sobre el agua",
-    subtitle: "La inmensidad de un recuerdo",
-    type: "photo",
-    content: "Los tonos lilas y anaranjados reflejándose en las olas. Hay momentos que quedan grabados como una postal eterna en la memoria.",
-    image_url: "/images/honey/IMG_20260924_174712.jpg",
-    extra_data: { caption: "Colores mágicos antes de que caiga la noche" },
-    question_prompt: "¿Cuál es el paisaje más bonito que tus propios ojos han tenido la dicha de ver?"
+    title: "Raspa y gana",
+    subtitle: "Hoy toca elegir un plan de verdad",
+    type: "list",
+    content: "Hoy quise cambiar un poco la dinámica y dejarte algo para la vida real.\n\nTe armé 3 tarjetitas sorpresa de Raspa y Gana con planes distintos para nosotros. No te voy a adelantar qué hay debajo… toca raspar las tres para descubrirlo y quedarte con la que más se te antoje.\n\nCuando elijas una, te va a salir el botón para mandármela directo por WhatsApp.",
+    image_url: "/images/honey/IMG-20261017-WA0095.jpg",
+    extra_data: {
+      caption: "Tú eliges el plan 🎟️",
+      note_title: "Tu raspa y gana de hoy",
+      note_text: "Entra aquí para raspar las 3 tarjetas y elegir tu premio:",
+      note_url: "/vales",
+      note_cta: "Raspar tarjetas 🎟️"
+    },
+    question_prompt: "¿Cuál de los tres planes elegiste y qué día te queda mejor para hacerlo? 😉"
   },
   {
     day_number: 14,
-    title: "Algo bonito que he descubierto de ti",
-    subtitle: "Un detalle especial",
-    type: "photo",
-    content: "He notado que tienes una paciencia infinita y una manera muy dulce y respetuosa de expresarte, incluso cuando los días son pesados. Esa elegancia en el trato humano es un tesoro.",
+    title: "Cosas que haces sin darte cuenta",
+    subtitle: "Nadie como tú — Zarcort, Cyclo y Piter-G",
+    type: "music",
+    content: "Hay cosas tuyas que seguramente haces en automático, pero yo sí las noto:\n\n1. Cuando te da pena algo, te ríes bajito y te tapas la cara.\n2. La paciencia con la que escuchas y hablas, incluso cuando andas cansada o el día estuvo pesado.\n3. Lo fácil que se pasa el tiempo cuando estoy platicando contigo.\n\nTe dejo «Nadie como tú» de fondo porque va justo con eso.",
     image_url: "/images/honey/IMG_20261010_172020.jpg",
-    extra_data: { caption: "Tu calidez es tu mejor magia" },
-    question_prompt: "¿Cuál consideras que es el rasgo que la gente más nota en ti apenas te conocen?"
+    extra_data: {
+      song_title: "Nadie como tú — Zarcort, Cyclo y Piter-G",
+      youtube_url: "https://www.youtube.com/watch?v=gNBfSybSsAU",
+      caption: "Detalles tuyos que me gustan"
+    },
+    question_prompt: "¿Qué es algo que haces casi sin pensarlo, pero que la gente cercana a ti siempre termina notando?"
   },
   {
     day_number: 15,
-    title: "Un recuerdo especial",
+    title: "Cómo empezó todo",
     subtitle: "Aquel tiempo extra en OM",
     type: "photo",
-    content: "A veces pienso en aquel tiempo extra aprendiendo para OM. Los nervios comiéndome por dentro, buscando la excusa perfecta solo para acercarme y escuchar tu voz por primera vez. Quién diría que de ese instante nacería tanta complicidad y tanto cariño.",
+    content: "Ya vamos por la mitad de diciembre y me puse a pensar en cómo empezó todo esto: aquel tiempo extra aprendiendo para OM.\n\nMe acuerdo clarito de los nervios que tenía por dentro mientras buscaba cualquier excusa para acercarme y escuchar tu voz por primera vez. Quién iba a decir que de ese rato terminaríamos pasando por nuestro primer beso, tantas risas y estos quince días del calendario.",
     image_url: "/images/honey/IMG_20261010_172126.jpg",
-    extra_data: { caption: "Los inicios donde empezó todo" },
-    question_prompt: "¿Te diste cuenta desde el primer instante en que me acerqué de lo nervioso que estaba?"
+    extra_data: {
+      polaroid: true,
+      seal: "OM",
+      caption: "Donde empezó todo ✨",
+      note_title: "Recuerdo interactivo ⏳",
+      note_text: "Te armé una pequeña línea de tiempo con música desde aquel día en OM hasta hoy:",
+      note_url: "/origen",
+      note_cta: "Ver línea de tiempo ⏳"
+    },
+    question_prompt: "Dime la verdad: aquel día en OM, ¿se me notó mucho lo nervioso que estaba o logré disimularlo aunque sea un poco?"
   },
   {
     day_number: 16,
