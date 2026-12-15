@@ -196,17 +196,21 @@ export const defaultAdventDays = [
   },
   {
     day_number: 15,
-    title: "Un detalle en camino",
-    subtitle: "Preparando la sorpresa del día 15",
-    type: "photo",
-    content: "Esta ventanita se está preparando con algo especial ✨.",
-    image_url: "/images/honey/IMG_20261010_172126.jpg",
+    title: "Un sobre para el próximo año",
+    subtitle: "Mitad de diciembre y todo lo que viene",
+    type: "letter",
+    content: "Llegamos a la mitad del calendario, y hoy quise hacer una pausa para mirar hacia adelante.\n\nTe dejé un sobre sellado con una carta sobre lo que me gustaría vivir contigo el próximo año y un pequeño espacio para que guardes tres deseos tuyos. Toca el botón de abajo para abrirlo.",
+    image_url: "/images/honey/IMG-20261104-WA0057.jpg",
     extra_data: {
       polaroid: true,
-      seal: "OM",
-      caption: "Muy pronto ✨"
+      seal: "N",
+      caption: "Por todo lo que viene juntos ✨",
+      note_title: "Tu sobre de hoy 💌",
+      note_text: "Toca el sello para abrir tu carta y guardar tus deseos del próximo año:",
+      note_url: "/sobre",
+      note_cta: "Abrir sobre sellado 💌"
     },
-    question_prompt: "Dime la verdad: aquel día en OM, ¿se me notó mucho lo nervioso que estaba o logré disimularlo aunque sea un poco?"
+    question_prompt: "Pensando en el próximo año, ¿qué es lo que más ilusión te hace vivir juntos?"
   },
   {
     day_number: 16,

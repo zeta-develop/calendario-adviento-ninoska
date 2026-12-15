@@ -7,7 +7,7 @@
 
 export const ADVENT_YEAR = 2026;
 export const TOTAL_DAYS = 24;
-export const BLOCKED_DAYS = [15];
+export const BLOCKED_DAYS = [];
 
 export function isDateUnlockedForDay(dayNum, now = new Date()) {
   if (BLOCKED_DAYS.includes(dayNum)) return false;

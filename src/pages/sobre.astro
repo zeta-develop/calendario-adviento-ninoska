@@ -1,0 +1,332 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+---
+
+<Layout title="Un sobre para ti | Día 15 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth min-h-dvh flex flex-col bg-gradient-to-b from-[#FFFDF9] via-[#FDF3F6] to-[#F9E8EE] text-vino-900">
+    <!-- Barra superior -->
+    <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/15"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 15</span>
+      </a>
+
+      <span class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm">
+        💌 Día 15 • Para el próximo año
+      </span>
+    </header>
+
+    <main class="w-full max-w-2xl mx-auto px-4 py-6 sm:py-10 flex-grow flex flex-col items-center justify-center">
+      <!-- FASE 1: Sobre sellado -->
+      <section id="sealedEnvelopeStage" class="w-full max-w-md text-center transition-all duration-500">
+        <div class="mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/35 text-vino-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
+            <span>✉️</span>
+            <span>Sobre sellado</span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-serif font-bold text-vino-800">
+            Tienes una carta y un espacio para tus deseos
+          </h1>
+        </div>
+
+        <button
+          id="openEnvelopeBtn"
+          type="button"
+          class="group relative w-full aspect-[4/3] rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FDF0F4] to-[#F6DCE5] border-2 border-rosepastel-300/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-center p-6 overflow-hidden cursor-pointer"
+        >
+          <!-- Líneas decorativas de sobre -->
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-1/2 border-b border-rosepastel-300/50 rounded-b-[48%]"></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-vino-800 text-dorado-300 border-4 border-dorado-300/60 shadow-lg flex items-center justify-center text-2xl font-serif font-bold group-hover:scale-110 transition-transform duration-300">
+              N
+            </div>
+            <p class="mt-5 font-serif italic text-base sm:text-lg text-vino-800 font-semibold">
+              Toca el sello para abrir el sobre
+            </p>
+            <span class="mt-1 text-xs text-neutral-500">
+              Adentro hay una carta y 3 preguntas para guardar ✨
+            </span>
+          </div>
+        </button>
+      </section>
+
+      <!-- FASE 2: Carta + Formulario de deseos -->
+      <section id="openedLetterStage" class="hidden opacity-0 translate-y-4 transition-all duration-500 w-full space-y-6">
+        <!-- Carta enfocada en el futuro -->
+        <article class="bg-white/90 border border-rosepastel-200 rounded-3xl shadow-romantic p-6 sm:p-8 relative">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-[11px] uppercase tracking-widest font-semibold text-dorado-500">
+              Para lo que viene juntos
+            </span>
+            <span class="w-8 h-8 rounded-full bg-vino-800 text-dorado-300 text-xs font-serif font-bold flex items-center justify-center border border-dorado-300/50">
+              N
+            </span>
+          </div>
+
+          <div class="font-serif text-base sm:text-lg leading-relaxed text-[#4A2830] space-y-4">
+            <p>
+              Ya vamos por la mitad de diciembre y, más que mirar atrás, hoy me dio por pensar en todo lo que viene para el próximo año.
+            </p>
+            <p>
+              No hace falta planear la vida entera de golpe, pero sí me ilusiona imaginar más domingos tranquilos contigo, salidas improvisadas, metas que celebremos juntos y esos ratos sencillos donde el tiempo se pasa volando.
+            </p>
+            <p>
+              Quiero que este nuevo año te traiga mucha paz, que te animes con tus propios proyectos y que sepas que aquí tienes a alguien que quiere caminar a tu lado y apoyarte en lo que te propongas.
+            </p>
+          </div>
+        </article>
+
+        <!-- Formulario de deseos guardado en /admin -->
+        <section class="bg-rosepastel-50/90 border border-rosepastel-200 rounded-3xl shadow-sm p-6 sm:p-7">
+          <div class="mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-vino-800 border border-rosepastel-200 text-[11px] font-semibold uppercase tracking-wider mb-2">
+              <span>📝</span>
+              <span>Formulario de deseos</span>
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-vino-800">
+              Cuéntame qué te gustaría para nosotros
+            </h2>
+            <p class="text-xs sm:text-sm text-[#5A3840] mt-1">
+              Tus respuestas quedarán guardadas para ir haciéndolas realidad el próximo año 💌.
+            </p>
+          </div>
+
+          <!-- Vista cuando ya guardó el formulario -->
+          <div id="wishesSavedBox" class="hidden space-y-4">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900 text-sm font-medium flex items-center gap-2">
+              <span>✨</span>
+              <span>¡Tus deseos quedaron guardados!</span>
+            </div>
+
+            <div class="space-y-3 text-sm bg-white/90 rounded-2xl p-4 border border-rosepastel-200">
+              <div>
+                <p class="text-xs font-semibold text-vino-800">1. ¿Qué te gustaría que hagamos juntos en enero?</p>
+                <p id="savedJanText" class="font-serif text-base text-[#3D2329] mt-0.5 whitespace-pre-line"></p>
+              </div>
+              <div class="border-t border-rosepastel-100 pt-2.5">
+                <p class="text-xs font-semibold text-vino-800">2. ¿Cuál es tu plan ideal para un domingo?</p>
+                <p id="savedSunText" class="font-serif text-base text-[#3D2329] mt-0.5 whitespace-pre-line"></p>
+              </div>
+              <div class="border-t border-rosepastel-100 pt-2.5">
+                <p class="text-xs font-semibold text-vino-800">3. ¿Qué meta personal quieres que te apoye a cumplir?</p>
+                <p id="savedGoalText" class="font-serif text-base text-[#3D2329] mt-0.5 whitespace-pre-line"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                id="editWishesBtn"
+                type="button"
+                class="text-xs font-semibold text-vino-800 hover:underline cursor-pointer"
+              >
+                ✏️ Editar respuestas
+              </button>
+              <a
+                href="/dia/15"
+                class="px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow"
+              >
+                Volver al Día 15 para responder su pregunta →
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <form id="wishesForm" class="space-y-4">
+            <div>
+              <label for="januaryPlanInput" class="block text-xs sm:text-sm font-semibold text-vino-800 mb-1.5">
+                1. ¿Qué te gustaría que hagamos juntos en enero?
+              </label>
+              <textarea
+                id="januaryPlanInput"
+                rows="2"
+                required
+                placeholder="Escribe tu idea para enero..."
+                class="w-full text-sm p-3 rounded-xl border border-rosepastel-200 bg-white focus:outline-none focus:ring-2 focus:ring-vino-500"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="sundayPlanInput" class="block text-xs sm:text-sm font-semibold text-vino-800 mb-1.5">
+                2. ¿Cuál es tu plan ideal para un domingo?
+              </label>
+              <textarea
+                id="sundayPlanInput"
+                rows="2"
+                required
+                placeholder="Tu domingo perfecto..."
+                class="w-full text-sm p-3 rounded-xl border border-rosepastel-200 bg-white focus:outline-none focus:ring-2 focus:ring-vino-500"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="personalGoalInput" class="block text-xs sm:text-sm font-semibold text-vino-800 mb-1.5">
+                3. ¿Qué meta personal quieres que te apoye a cumplir?
+              </label>
+              <textarea
+                id="personalGoalInput"
+                rows="2"
+                required
+                placeholder="Eso que quieres lograr este nuevo año..."
+                class="w-full text-sm p-3 rounded-xl border border-rosepastel-200 bg-white focus:outline-none focus:ring-2 focus:ring-vino-500"
+              ></textarea>
+            </div>
+
+            <p id="wishesStatusMsg" class="text-xs text-rose-700 font-medium hidden"></p>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="submit"
+                id="submitWishesBtn"
+                class="px-6 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow cursor-pointer"
+              >
+                Guardar mis deseos 💌
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_KEY = 'ninoska_day15_wishes';
+  const STORAGE_OPENED_KEY = 'ninoska_day15_envelope_opened';
+
+  const sealedStage = document.getElementById('sealedEnvelopeStage');
+  const openedStage = document.getElementById('openedLetterStage');
+  const openBtn = document.getElementById('openEnvelopeBtn');
+
+  const form = document.getElementById('wishesForm') as HTMLFormElement | null;
+  const janInput = document.getElementById('januaryPlanInput') as HTMLTextAreaElement | null;
+  const sunInput = document.getElementById('sundayPlanInput') as HTMLTextAreaElement | null;
+  const goalInput = document.getElementById('personalGoalInput') as HTMLTextAreaElement | null;
+  const statusMsg = document.getElementById('wishesStatusMsg');
+  const submitBtn = document.getElementById('submitWishesBtn') as HTMLButtonElement | null;
+
+  const savedBox = document.getElementById('wishesSavedBox');
+  const savedJan = document.getElementById('savedJanText');
+  const savedSun = document.getElementById('savedSunText');
+  const savedGoal = document.getElementById('savedGoalText');
+  const editBtn = document.getElementById('editWishesBtn');
+
+  function revealLetter(withConfetti = true) {
+    sealedStage?.classList.add('hidden');
+    openedStage?.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      openedStage?.classList.remove('opacity-0', 'translate-y-4');
+    });
+    try {
+      localStorage.setItem(STORAGE_OPENED_KEY, '1');
+    } catch {}
+    if (withConfetti) {
+      confetti({
+        particleCount: 55,
+        spread: 65,
+        origin: { y: 0.6 },
+        colors: ['#881337', '#FBCFE8', '#D4AF37']
+      });
+    }
+  }
+
+  function showSaved(data: { january_plan: string; sunday_plan: string; personal_goal: string }) {
+    if (savedJan) savedJan.textContent = data.january_plan;
+    if (savedSun) savedSun.textContent = data.sunday_plan;
+    if (savedGoal) savedGoal.textContent = data.personal_goal;
+    form?.classList.add('hidden');
+    savedBox?.classList.remove('hidden');
+  }
+
+  // Restaurar estado si ya abrió el sobre o ya guardó deseos
+  try {
+    const savedRaw = localStorage.getItem(STORAGE_KEY);
+    if (savedRaw) {
+      const parsed = JSON.parse(savedRaw);
+      if (parsed?.january_plan && parsed?.sunday_plan && parsed?.personal_goal) {
+        revealLetter(false);
+        showSaved(parsed);
+      }
+    } else if (localStorage.getItem(STORAGE_OPENED_KEY) === '1') {
+      revealLetter(false);
+    }
+  } catch {}
+
+  openBtn?.addEventListener('click', () => revealLetter(true));
+
+  editBtn?.addEventListener('click', () => {
+    try {
+      const savedRaw = localStorage.getItem(STORAGE_KEY);
+      if (savedRaw) {
+        const parsed = JSON.parse(savedRaw);
+        if (janInput) janInput.value = parsed.january_plan || '';
+        if (sunInput) sunInput.value = parsed.sunday_plan || '';
+        if (goalInput) goalInput.value = parsed.personal_goal || '';
+      }
+    } catch {}
+    savedBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!janInput || !sunInput || !goalInput) return;
+
+    const payload = {
+      january_plan: janInput.value.trim(),
+      sunday_plan: sunInput.value.trim(),
+      personal_goal: goalInput.value.trim(),
+      device_info: navigator.userAgent.slice(0, 200)
+    };
+
+    if (!payload.january_plan || !payload.sunday_plan || !payload.personal_goal) return;
+
+    statusMsg?.classList.add('hidden');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Guardando...';
+    }
+
+    try {
+      const res = await fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'No se pudo guardar');
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+
+      showSaved(payload);
+      confetti({
+        particleCount: 70,
+        spread: 70,
+        origin: { y: 0.65 },
+        colors: ['#881337', '#FBCFE8', '#D4AF37']
+      });
+    } catch (err: any) {
+      if (statusMsg) {
+        statusMsg.textContent = err?.message || 'Error al guardar, intenta de nuevo.';
+        statusMsg.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Guardar mis deseos 💌';
+      }
+    }
+  });
+</script>
