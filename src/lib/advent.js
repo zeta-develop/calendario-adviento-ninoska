@@ -7,8 +7,10 @@
 
 export const ADVENT_YEAR = 2026;
 export const TOTAL_DAYS = 24;
+export const BLOCKED_DAYS = [15];
 
 export function isDateUnlockedForDay(dayNum, now = new Date()) {
+  if (BLOCKED_DAYS.includes(dayNum)) return false;
   const year = now.getFullYear();
   const month = now.getMonth(); // 11 = Diciembre (0-indexed)
   const date = now.getDate();

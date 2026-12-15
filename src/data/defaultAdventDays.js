@@ -196,19 +196,15 @@ export const defaultAdventDays = [
   },
   {
     day_number: 15,
-    title: "Cómo empezó todo",
-    subtitle: "Aquel tiempo extra en OM",
+    title: "Un detalle en camino",
+    subtitle: "Preparando la sorpresa del día 15",
     type: "photo",
-    content: "Ya vamos por la mitad de diciembre y me puse a pensar en cómo empezó todo esto: aquel tiempo extra aprendiendo para OM.\n\nMe acuerdo clarito de los nervios que tenía por dentro mientras buscaba cualquier excusa para acercarme y escuchar tu voz por primera vez. Quién iba a decir que de ese rato terminaríamos pasando por nuestro primer beso, tantas risas y estos quince días del calendario.",
+    content: "Esta ventanita se está preparando con algo especial ✨.",
     image_url: "/images/honey/IMG_20261010_172126.jpg",
     extra_data: {
       polaroid: true,
       seal: "OM",
-      caption: "Donde empezó todo ✨",
-      note_title: "Recuerdo interactivo ⏳",
-      note_text: "Te armé una pequeña línea de tiempo con música desde aquel día en OM hasta hoy:",
-      note_url: "/origen",
-      note_cta: "Ver línea de tiempo ⏳"
+      caption: "Muy pronto ✨"
     },
     question_prompt: "Dime la verdad: aquel día en OM, ¿se me notó mucho lo nervioso que estaba o logré disimularlo aunque sea un poco?"
   },
