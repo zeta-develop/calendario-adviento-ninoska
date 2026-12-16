@@ -214,43 +214,62 @@ export const defaultAdventDays = [
   },
   {
     day_number: 16,
-    title: "Paz y tranquilidad",
-    subtitle: "Un respiro para ti",
+    title: "Un segundo donde el mundo calla",
+    subtitle: "Para regalarte un respiro bonito",
     type: "photo",
-    content: "Imagina una tarde sin pendientes, con el aire fresco entrando por la ventana, una taza tibia entre las manos y el silencio reconfortante de quien no tiene que demostrarle nada a nadie.",
+    content: "A veces el día viene pesado y uno solo quiere que el tiempo baje un poquito la velocidad. Cuando pienso en qué me gustaría regalarte hoy, no es algo enorme ni complicado: es simplemente un momento así, tranquilo, donde puedas soltar lo que llevas encima y respirar en paz.\n\nMe encanta cómo contigo hasta el silencio se siente bonito. No tienes que fingir que todo está perfecto ni cargar con todo tú sola; aquí siempre vas a tener un lugarcito seguro para descansar el corazón, mi niña hermosa ❤️.",
     image_url: "/images/honey/IMG_20261010_172127.jpg",
-    extra_data: { caption: "La paz de estar en sintonía con uno mismo" },
-    question_prompt: "¿Tu bebida caliente favorita para una tarde fría: café, chocolate, té o capuchino?"
+    extra_data: {
+      polaroid: true,
+      caption: "De esos momentos donde no hace falta decir nada ✨"
+    },
+    question_prompt: "Si hoy pudieras regalarte una hora de calma absoluta para ti, ¿qué estarías haciendo en ese ratito? ✨"
   },
   {
     day_number: 17,
-    title: "Frase motivadora",
-    subtitle: "Para recargar energías",
-    type: "quote",
-    content: "«No tienes que tener todo resuelto hoy. Confía en el ritmo de tu vida y en la persona maravillosa en la que te estás convirtiendo paso a paso.»",
+    title: "Para cuando el día pese",
+    subtitle: "Pequeños abracitos guardados para ti",
+    type: "letter",
+    content: "Quisiera ser ese abracito que te acompañe cuando el cansancio aprieta y sientes que el día se hace demasiado largo. Como no siempre puedo estar justo al lado en cada momento en que lo necesitas, te dejé algo chiquito guardado aquí abajo.\n\nEs un rincón pensado solo para recordarte que no caminas sola y que siempre hay alguien deseando de todo corazón que tengas una sonrisa bonita, incluso en los días grises 🌷.",
     image_url: null,
-    extra_data: { mood: "Paz y confianza" },
-    question_prompt: "¿Qué meta o deseo personal tienes en mente para el próximo año que te ilusione mucho?"
+    extra_data: {
+      seal: "🌷",
+      note_title: "Tu detalle de hoy 🌷",
+      note_text: "Te dejé cuatro abracitos guardados para que los abras cuando los necesites:",
+      note_url: "/abrazos",
+      note_cta: "Abrir tus abracitos 🌷"
+    },
+    question_prompt: "¿Cuál de esas cuatro notitas sentiste más cerquita de lo que necesitaba tu corazón hoy? 🌷"
   },
   {
     day_number: 18,
-    title: "Un mensaje para alegrarte el día",
-    subtitle: "Sonrisa garantizada",
-    type: "letter",
-    content: "Solo pasaba por tu calendario para recordarte que eres increíble, que vales muchísimo y que tu sonrisa tiene el poder de iluminar el día más gris. Que tengas una jornada ligera y hermosa.",
+    title: "Una canción que dice lo que siento",
+    subtitle: "Dos vidas contigo — Piter-G",
+    type: "music",
+    content: "«Y si la vida fueran dos días, pues dos días daría por ti…»\n\nEscucha esta canción tranquila hoy, mi niña hermosa. Me gusta tanto porque dice de frente algo que muchas veces siento y no sé cómo acomodar en palabras: que contigo no me basta el ratito que tenemos, que yo de verdad querría una y mil vidas más para aprender a quererte bien y cuidarte bonito.\n\nHay una parte casi al final que me llega mucho, cuando promete que no vas a estar sola, que aquí siempre vas a tener mi abrigo y alguien dispuesto a caminar contigo incluso en los días en que callas lo que sientes. Eso mismo quiero ser para ti: un lugar seguro donde nunca te falte cariño ni paz ❤️.",
     image_url: null,
-    extra_data: { mood: "Cariño sincero" },
-    question_prompt: "¿Qué detalle pequeño (un mensaje, un dulce, un gesto) es capaz de cambiarte un mal día al instante?"
+    extra_data: {
+      song_title: "Dos vidas contigo — Piter-G",
+      youtube_url: "https://www.youtube.com/watch?v=6DyRglemYBY"
+    },
+    question_prompt: "Al escuchar «Dos vidas contigo», ¿qué verso sentiste más bonito o qué es lo que más te gustaría que nunca nos faltara juntos? 🎧"
   },
   {
     day_number: 19,
-    title: "5 cosas que recordar de ti misma",
-    subtitle: "Notas para tu corazón",
-    type: "photo",
-    content: "1. Tu corazón es noble y sincero.\n2. Tienes una intuición brillante.\n3. Tu calidez deja huella donde vas.\n4. Mereces paz, tranquilidad y alegría todos los días.\n5. Eres más fuerte de lo que crees.",
-    image_url: "/images/honey/IMG_20261010_172204.jpg",
-    extra_data: { caption: "Cinco verdades que nunca debes olvidar" },
-    question_prompt: "De esas 5 cosas, ¿cuál es la que a veces se te olvida y necesitas recordarte más seguido?"
+    title: "Lo que veo en ti",
+    subtitle: "Sentimientos guardados sin prisa",
+    type: "letter",
+    content: "A veces me quedo pensando en lo fácil que haces que los días cambien de color simplemente con estar. No es por nada grandioso que tengas que demostrar, sino por esa forma tan tuya de ser: tu dulzura cuando sonríes, tu fuerza silenciosa y la paz tan real que dejas cuando estás cerca.\n\nQuisiera que nunca olvides lo valiosa que eres ni lo mucho que mereces ser querida con calma, con respeto y con el corazón entero. Contigo me nace siempre querer dar mi mejor parte, mi vida 🥹❤️.",
+    image_url: "/images/honey/IMG_20261010_172234.jpg",
+    extra_data: {
+      seal: "N",
+      caption: "Lo que haces sentir sin siquiera intentarlo ✨",
+      note_title: "Tu detalle de hoy ✨",
+      note_text: "Preparé cinco tarjetitas con cosas muy reales que veo en ti:",
+      note_url: "/detalles",
+      note_cta: "Descubrir las 5 tarjetas ✨"
+    },
+    question_prompt: "De todo lo bonito que guardas en tu corazón, ¿qué es lo que más te hace sentir amada y en calma? ❤️"
   },
   {
     day_number: 20,

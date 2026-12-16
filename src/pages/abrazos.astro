@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const hugs = [
+  {
+    id: 'cansada',
+    emoji: '🌙',
+    label: 'Si hoy estás cansada',
+    tag: 'Abracito #1',
+    message:
+      'Descansa tranquila, mi niña hermosa. No tienes que poder con todo hoy; ya diste muchísimo y aquí tienes mi hombro y toda mi calma para cuando quieras soltar el peso del día.'
+  },
+  {
+    id: 'dudas',
+    emoji: '🤍',
+    label: 'Si hoy dudas de ti',
+    tag: 'Abracito #2',
+    message:
+      'Ojalá pudieras verte un segundo como yo te veo: eres mucho más fuerte, dulce y valiosa de lo que a veces te alcanzas a creer. No te exijas tanto, lo estás haciendo bonito.'
+  },
+  {
+    id: 'calma',
+    emoji: '🌷',
+    label: 'Si hoy necesitas calma',
+    tag: 'Abracito #3',
+    message:
+      'Respira hondo y no corras hoy. Las cosas buenas toman su tiempo y no hay prisa para nada. Aquí estoy para cuidar tus silencios y darte paz, nunca ruido.'
+  },
+  {
+    id: 'querida',
+    emoji: '❤️',
+    label: 'Si hoy quieres sentirte querida',
+    tag: 'Abracito #4',
+    message:
+      'Recuerda que hay alguien pensando en ti con el corazón sincero, deseando de todo corazón que sonrías bonito y que nunca te falte cariño limpio del que abraza el alma, mi princesita.'
+  }
+];
+---
+
+<Layout title="Pequeños abracitos para ti | Día 17 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth min-h-dvh flex flex-col bg-gradient-to-b from-[#FFFDF9] via-[#FDF3F6] to-[#F9E8EE] text-vino-900 select-none">
+    <!-- Barra superior -->
+    <header class="w-full max-w-3xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/17"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 17</span>
+      </a>
+
+      <div
+        id="hugsProgressPill"
+        class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm"
+      >
+        🌷 <span id="openedHugsCount">0</span> / {hugs.length} abracitos
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="w-full max-w-3xl mx-auto px-5 sm:px-6 py-6 sm:py-10 flex-grow flex flex-col items-center justify-center">
+      <div class="text-center max-w-lg mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/35 text-vino-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
+          <span>🌷</span>
+          <span>Día 17 • Tu rincón de calma</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight mb-2">
+          Abracitos guardados para ti
+        </h1>
+        <p class="text-sm sm:text-base text-[#5A3840] leading-relaxed">
+          Toca cada notita según lo que necesite tu corazón hoy. Puedes abrirlas todas las veces que quieras 🤍.
+        </p>
+      </div>
+
+      <!-- 4 Tarjetas interactivas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
+        {hugs.map((hug) => (
+          <button
+            type="button"
+            class="hug-card group text-left rounded-3xl bg-white/90 hover:bg-white border border-rosepastel-200 shadow-romantic hover:shadow-romantic-hover p-5 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between"
+            data-hug-id={hug.id}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rosepastel-100 text-vino-800 text-[11px] font-semibold">
+                  <span>{hug.tag}</span>
+                </span>
+                <span class="hug-status-icon text-lg transition-transform group-hover:scale-110">
+                  {hug.emoji}
+                </span>
+              </div>
+
+              <h2 class="font-serif text-xl font-bold text-vino-800 leading-snug">
+                {hug.label}
+              </h2>
+
+              <p class="hug-tap-hint mt-2 text-xs text-neutral-500 italic">
+                Toca para abrir este abracito ✨
+              </p>
+
+              <div class="hug-message hidden mt-3 pt-3 border-t border-rosepastel-100 font-serif text-base leading-relaxed text-[#4A2830]">
+                {hug.message}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- Mensaje final al abrir los 4 -->
+      <section
+        id="hugsFinalBox"
+        class="hidden opacity-0 translate-y-3 transition-all duration-500 mt-8 w-full max-w-xl rounded-3xl bg-white/95 border border-dorado-300/75 p-6 shadow-romantic text-center"
+      >
+        <p class="font-serif italic text-lg sm:text-xl text-vino-900 leading-relaxed mb-4">
+          «Siempre que un día se ponga pesado, acuérdate de pasar por aquí. Con todo mi cariño, siempre estoy para cuidarte bonito ❤️.»
+        </p>
+        <a
+          href="/dia/17"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow"
+        >
+          Volver al Día 17 para responder →
+        </a>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_KEY = 'ninoska_day17_opened_hugs';
+  const cards = Array.from(document.querySelectorAll('.hug-card')) as HTMLButtonElement[];
+  const countEl = document.getElementById('openedHugsCount');
+  const finalBox = document.getElementById('hugsFinalBox');
+
+  function loadOpened(): string[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveOpened(list: string[]) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  const openedSet = new Set<string>(loadOpened());
+
+  function revealHugCard(card: HTMLButtonElement, animate = false) {
+    card.classList.add('border-dorado-400', 'bg-cream-50');
+    card.querySelector('.hug-tap-hint')?.classList.add('hidden');
+    card.querySelector('.hug-message')?.classList.remove('hidden');
+
+    if (animate) {
+      confetti({
+        particleCount: 24,
+        spread: 55,
+        origin: { y: 0.65 },
+        colors: ['#881337', '#FBCFE8', '#D4AF37']
+      });
+    }
+  }
+
+  function refreshProgress(justCompleted = false) {
+    if (countEl) countEl.textContent = String(openedSet.size);
+    if (openedSet.size >= cards.length && finalBox) {
+      finalBox.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        finalBox.classList.remove('opacity-0', 'translate-y-3');
+      });
+      if (justCompleted) {
+        confetti({
+          particleCount: 65,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#881337', '#FBCFE8', '#D4AF37']
+        });
+      }
+    }
+  }
+
+  cards.forEach((card) => {
+    const id = card.dataset.hugId || '';
+    if (openedSet.has(id)) {
+      revealHugCard(card, false);
+    }
+
+    card.addEventListener('click', () => {
+      const wasNew = !openedSet.has(id);
+      if (wasNew) {
+        openedSet.add(id);
+        saveOpened(Array.from(openedSet));
+        revealHugCard(card, true);
+        refreshProgress(openedSet.size === cards.length);
+      }
+    });
+  });
+
+  refreshProgress(false);
+</script>

@@ -1,0 +1,204 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const details = [
+  {
+    id: 1,
+    emoji: '✨',
+    frontTitle: 'Detalle #1',
+    title: 'Tu ternura que calma',
+    text: 'Tienes una forma tan bonita de mirar y hablar que logra bajar el ruido de cualquier día pesado sin siquiera proponértelo.'
+  },
+  {
+    id: 2,
+    emoji: '🌿',
+    frontTitle: 'Detalle #2',
+    title: 'Tu fuerza en silencio',
+    text: 'Admiro muchísimo cómo sigues adelante incluso cuando el cansancio pesa, manteniendo intacto tu buen corazón.'
+  },
+  {
+    id: 3,
+    emoji: '🌸',
+    frontTitle: 'Detalle #3',
+    title: 'La luz de tu sonrisa',
+    text: 'Cuando sonríes de verdad, incluso con un poquito de pena, haces que todo alrededor se sienta más cálido.'
+  },
+  {
+    id: 4,
+    emoji: '🤍',
+    frontTitle: 'Detalle #4',
+    title: 'La paz de tenerte cerca',
+    text: 'Contigo no hace falta llenar los silencios ni fingir nada; simplemente estar a tu lado ya se siente suficiente.'
+  },
+  {
+    id: 5,
+    emoji: '❤️',
+    frontTitle: 'Detalle #5',
+    title: 'Lo bonito que nace contigo',
+    text: 'Sacas mis ganas de cuidar, de tener paciencia y de construir algo limpio, bonito y real paso a paso.'
+  }
+];
+---
+
+<Layout title="Lo que veo en ti | Día 19 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+  <link rel="preload" as="image" href="/images/honey/IMG_20261010_172204.jpg" />
+
+  <div class="requires-calendar-auth min-h-dvh flex flex-col bg-gradient-to-b from-[#FFFDF9] via-[#FDF3F6] to-[#F9E8EE] text-vino-900 select-none">
+    <!-- Barra superior -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/19"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-medium text-vino-800 shadow-sm transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 19</span>
+      </a>
+
+      <div class="px-3.5 py-1.5 rounded-full bg-white/85 border border-dorado-300/60 text-[11px] sm:text-xs font-semibold text-vino-800 shadow-sm">
+        ✨ <span id="flippedCount">0</span> / {details.length} descubiertos
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="w-full max-w-4xl mx-auto px-5 sm:px-6 py-6 sm:py-8 flex-grow flex flex-col items-center">
+      <div class="text-center max-w-xl mb-7">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/35 text-vino-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
+          <span>✨</span>
+          <span>Día 19 • Cinco verdades</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-vino-800 leading-tight mb-2">
+          Lo que veo en ti
+        </h1>
+        <p class="text-sm sm:text-base text-[#5A3840] leading-relaxed">
+          Toca cada tarjeta dorada para voltearla y descubrir lo que guardo sobre ti 💌.
+        </p>
+      </div>
+
+      <!-- 5 Tarjetas Flip 3D -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+        {details.map((item) => (
+          <button
+            type="button"
+            class="flip-card perspective-1000 w-full h-56 sm:h-60 cursor-pointer text-left"
+            data-detail-id={item.id}
+          >
+            <div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+              <!-- Cara frontal -->
+              <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-cream-50 via-rosepastel-50 to-rosepastel-100 border-2 border-dorado-300/70 shadow-romantic p-6 flex flex-col items-center justify-center text-center">
+                <div class="w-12 h-12 rounded-full bg-vino-800 text-dorado-300 flex items-center justify-center text-xl shadow-md mb-3 border border-dorado-300/50">
+                  {item.emoji}
+                </div>
+                <span class="font-serif text-xl font-bold text-vino-800">
+                  {item.frontTitle}
+                </span>
+                <span class="mt-2 text-xs text-vino-700/75 font-medium">
+                  Toca para voltear ✨
+                </span>
+              </div>
+
+              <!-- Cara trasera -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-white border-2 border-dorado-400 shadow-romantic p-5 sm:p-6 flex flex-col justify-center text-center">
+                <span class="text-xl mb-1.5">{item.emoji}</span>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-vino-800 mb-2 leading-snug">
+                  {item.title}
+                </h2>
+                <p class="font-serif text-sm sm:text-base text-[#4A2830] leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- Cierre con foto al descubrir las 5 -->
+      <section
+        id="detailsFinalSection"
+        class="hidden opacity-0 translate-y-4 transition-all duration-700 mt-9 w-full max-w-lg rounded-3xl bg-white/95 border border-dorado-300/80 p-5 sm:p-6 shadow-romantic text-center"
+      >
+        <div class="w-full max-h-[380px] flex items-center justify-center bg-black/5 rounded-2xl overflow-hidden mb-4 border border-rosepastel-100">
+          <img
+            src="/images/honey/IMG_20261010_172204.jpg"
+            alt="Sonriendo juntos al atardecer"
+            class="max-h-[360px] w-auto max-w-full object-contain"
+          />
+        </div>
+        <p class="font-serif italic text-lg sm:text-xl text-vino-900 leading-relaxed mb-4">
+          «Gracias por ser exactamente como eres y por llenar mis días con esa luz tan tuya, mi vida 🥹❤️.»
+        </p>
+        <a
+          href="/dia/19"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow"
+        >
+          Volver al Día 19 para responder →
+        </a>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_KEY = 'ninoska_day19_flipped_details';
+  const cards = Array.from(document.querySelectorAll('.flip-card')) as HTMLButtonElement[];
+  const countEl = document.getElementById('flippedCount');
+  const finalSection = document.getElementById('detailsFinalSection');
+
+  function loadFlipped(): string[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveFlipped(list: string[]) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  const flippedSet = new Set<string>(loadFlipped());
+
+  function updateUI(justCompleted = false) {
+    if (countEl) countEl.textContent = String(flippedSet.size);
+    if (flippedSet.size >= cards.length && finalSection) {
+      finalSection.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        finalSection.classList.remove('opacity-0', 'translate-y-4');
+      });
+      if (justCompleted) {
+        confetti({
+          particleCount: 70,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#881337', '#FBCFE8', '#D4AF37']
+        });
+      }
+    }
+  }
+
+  cards.forEach((card) => {
+    const id = card.dataset.detailId || '';
+    const inner = card.querySelector('.flip-card-inner');
+
+    if (flippedSet.has(id)) {
+      inner?.classList.add('rotate-y-180');
+    }
+
+    card.addEventListener('click', () => {
+      inner?.classList.toggle('rotate-y-180');
+      if (!flippedSet.has(id)) {
+        flippedSet.add(id);
+        saveFlipped(Array.from(flippedSet));
+        updateUI(flippedSet.size === cards.length);
+      }
+    });
+  });
+
+  updateUI(false);
+</script>
