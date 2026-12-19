@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const lights = [
+  {
+    id: 'tiempo',
+    cx: 180,
+    cy: 158,
+    color: '#FDE68A',
+    title: 'Tu tiempo bonito',
+    message: 'Gracias por regalarme ratitos de tu día incluso cuando andas cansada o con mil cosas encima.'
+  },
+  {
+    id: 'paciencia',
+    cx: 148,
+    cy: 215,
+    color: '#F9A8D4',
+    title: 'Tu paciencia',
+    message: 'Gracias por escucharme de verdad y por tener esa calma bonita que hace que todo se sienta seguro.'
+  },
+  {
+    id: 'risa',
+    cx: 216,
+    cy: 225,
+    color: '#FBBF24',
+    title: 'Tu risa espontánea',
+    message: 'Gracias por cada sonrisa que me regalas; no tienes idea de cuánto logra alegrarme la jornada entera.'
+  },
+  {
+    id: 'cuidado',
+    cx: 126,
+    cy: 288,
+    color: '#FDA4AF',
+    title: 'Tu forma de cuidar',
+    message: 'Gracias por esos pequeños gestos tuyos que salen sin pensar, pero se quedan guardados en el corazón.'
+  },
+  {
+    id: 'coincidir',
+    cx: 184,
+    cy: 298,
+    color: '#FDE047',
+    title: 'Coincidir contigo',
+    message: 'Gracias por cruzarte en mi camino este año y darle un brillo completamente distinto a mis días.'
+  },
+  {
+    id: 'paz',
+    cx: 238,
+    cy: 286,
+    color: '#FBCFE8',
+    title: 'La paz que das',
+    message: 'Gracias por ser ese lugar tranquilo donde puedo ser yo mismo y querer bonito, sin prisas ni ruido.'
+  }
+];
+---
+
+<Layout title="Luces de gratitud | Día 21 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth min-h-dvh flex flex-col bg-[#120714] text-cream-50 select-none relative overflow-x-hidden">
+    <div
+      class="pointer-events-none fixed inset-0"
+      style="background: radial-gradient(circle at 50% 25%, rgba(122, 34, 52, 0.34) 0%, rgba(28, 10, 30, 0.72) 52%, rgba(10, 5, 14, 0.98) 100%);"
+    ></div>
+
+    <!-- Barra superior -->
+    <header class="relative z-20 w-full max-w-3xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/21"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 21</span>
+      </a>
+
+      <div class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/45 text-[11px] sm:text-xs font-semibold text-dorado-300 backdrop-blur-md">
+        🎄 <span id="litLightsCount">0</span> / {lights.length} luces
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="relative z-20 w-full max-w-3xl mx-auto px-5 py-4 sm:py-6 flex-grow flex flex-col items-center justify-center">
+      <div class="text-center max-w-lg mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-dorado-300/35 text-dorado-300 text-[11px] font-semibold uppercase tracking-wider mb-2">
+          <span>✨</span>
+          <span>Día 21 • Luces de gratitud</span>
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-cream-50 leading-tight mb-1.5">
+          Enciende cada luz del arbolito
+        </h1>
+        <p class="text-xs sm:text-sm text-rosepastel-200/85">
+          Toca las 6 esferas apagadas para descubrir lo que agradezco de ti 🎄.
+        </p>
+      </div>
+
+      <!-- Arbolito SVG interactivo -->
+      <div class="w-full max-w-[330px] sm:max-w-[360px] mx-auto">
+        <svg viewBox="0 0 360 400" class="w-full h-auto overflow-visible" role="img" aria-label="Arbolito navideño con 6 luces interactivas">
+          <defs>
+            <linearGradient id="treeBodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E4D3B" />
+              <stop offset="100%" stop-color="#0F2920" />
+            </linearGradient>
+            <filter id="bulbGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="7" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Tronco -->
+          <rect x="160" y="330" width="40" height="44" rx="6" fill="#5C3A28" />
+          <ellipse cx="180" cy="376" rx="70" ry="10" fill="rgba(253,230,138,0.12)" />
+
+          <!-- Capas del árbol -->
+          <path d="M 180 65 L 250 165 L 110 165 Z" fill="url(#treeBodyGrad)" stroke="rgba(253,230,138,0.22)" stroke-width="1.5" />
+          <path d="M 180 122 L 278 242 L 82 242 Z" fill="url(#treeBodyGrad)" stroke="rgba(253,230,138,0.22)" stroke-width="1.5" />
+          <path d="M 180 190 L 306 334 L 54 334 Z" fill="url(#treeBodyGrad)" stroke="rgba(253,230,138,0.25)" stroke-width="1.5" />
+
+          <!-- Guirnaldas suaves -->
+          <path d="M 138 160 Q 180 176 222 160" fill="none" stroke="rgba(253,230,138,0.3)" stroke-width="2" stroke-dasharray="4 5" />
+          <path d="M 108 236 Q 180 258 252 236" fill="none" stroke="rgba(253,230,138,0.3)" stroke-width="2" stroke-dasharray="4 5" />
+          <path d="M 80 314 Q 180 338 280 314" fill="none" stroke="rgba(253,230,138,0.3)" stroke-width="2" stroke-dasharray="4 5" />
+
+          <!-- Estrella superior -->
+          <g id="treeTopStar" transform="translate(180, 50)" opacity="0.35" class="transition-all duration-700">
+            <polygon
+              points="0,-22 6,-7 22,-7 9,3 14,18 0,9 -14,18 -9,3 -22,-7 -6,-7"
+              fill="#FDE68A"
+              stroke="#FFFBEB"
+              stroke-width="1.2"
+            />
+          </g>
+
+          <!-- 6 Luces interactivas -->
+          {lights.map((light) => (
+            <g
+              class="tree-light-node cursor-pointer"
+              data-light-id={light.id}
+              data-light-title={light.title}
+              data-light-message={light.message}
+              data-light-color={light.color}
+              role="button"
+              tabindex="0"
+              aria-label={`Encender luz: ${light.title}`}
+            >
+              <circle cx={light.cx} cy={light.cy} r="22" fill="transparent" />
+              <circle
+                class="light-halo transition-opacity duration-500"
+                cx={light.cx}
+                cy={light.cy}
+                r="17"
+                fill={light.color}
+                opacity="0"
+                filter="url(#bulbGlow)"
+              />
+              <circle
+                class="light-bulb transition-all duration-300"
+                cx={light.cx}
+                cy={light.cy}
+                r="11"
+                fill="#2F2133"
+                stroke="rgba(253,230,138,0.55)"
+                stroke-width="2"
+              />
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <!-- Tarjeta de lectura de la luz seleccionada -->
+      <div
+        id="lightMessageBox"
+        class="w-full max-w-lg rounded-2xl border border-dorado-300/45 bg-[#1D0B1B]/90 px-5 py-4 shadow-2xl backdrop-blur-md text-center min-h-[104px] flex flex-col items-center justify-center mt-2"
+      >
+        <span id="lightMessageTitle" class="text-xs uppercase tracking-widest text-dorado-300 font-semibold mb-1">
+          ✨ Toca una esfera del arbolito
+        </span>
+        <p id="lightMessageText" class="font-serif text-base sm:text-lg text-cream-100 leading-relaxed">
+          Cada luz guarda algo sincero que agradezco de ti.
+        </p>
+      </div>
+
+      <!-- Mensaje final al encender las 6 luces -->
+      <div
+        id="treeCompleteBox"
+        class="hidden opacity-0 translate-y-3 transition-all duration-700 mt-5 text-center space-y-3 max-w-lg"
+      >
+        <p class="font-serif italic text-base sm:text-lg text-dorado-300">
+          «Gracias por darle tanta luz a este año con tu sola presencia, mi niña hermosa ❤️🎄.»
+        </p>
+        <a
+          href="/dia/21"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold border border-rosepastel-300/30 transition shadow"
+        >
+          Volver al Día 21 para responder →
+        </a>
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_KEY = 'ninoska_day21_lit_lights';
+  const nodes = Array.from(document.querySelectorAll('.tree-light-node')) as SVGGElement[];
+  const countEl = document.getElementById('litLightsCount');
+  const topStar = document.getElementById('treeTopStar');
+  const msgTitle = document.getElementById('lightMessageTitle');
+  const msgText = document.getElementById('lightMessageText');
+  const completeBox = document.getElementById('treeCompleteBox');
+
+  function loadLit(): string[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLit(list: string[]) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  const litSet = new Set<string>(loadLit());
+
+  function lightUpNode(node: SVGGElement) {
+    const color = node.getAttribute('data-light-color') || '#FDE68A';
+    const halo = node.querySelector('.light-halo');
+    const bulb = node.querySelector('.light-bulb');
+    if (halo) halo.setAttribute('opacity', '0.75');
+    if (bulb) {
+      bulb.setAttribute('fill', color);
+      bulb.setAttribute('stroke', '#FFFBEB');
+    }
+  }
+
+  function showNodeMessage(node: SVGGElement) {
+    const title = node.getAttribute('data-light-title') || '';
+    const message = node.getAttribute('data-light-message') || '';
+    if (msgTitle) msgTitle.textContent = `✦ ${title}`;
+    if (msgText) msgText.textContent = message;
+  }
+
+  function checkCompletion(justFinished = false) {
+    if (countEl) countEl.textContent = String(litSet.size);
+    if (litSet.size >= nodes.length) {
+      if (topStar) {
+        topStar.setAttribute('opacity', '1');
+        topStar.setAttribute('filter', 'url(#bulbGlow)');
+      }
+      if (completeBox) {
+        completeBox.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          completeBox.classList.remove('opacity-0', 'translate-y-3');
+        });
+      }
+      if (justFinished) {
+        confetti({
+          particleCount: 75,
+          spread: 75,
+          origin: { y: 0.55 },
+          colors: ['#FDE68A', '#F9A8D4', '#881337']
+        });
+      }
+    }
+  }
+
+  nodes.forEach((node) => {
+    const id = node.getAttribute('data-light-id') || '';
+    if (litSet.has(id)) {
+      lightUpNode(node);
+    }
+
+    const activate = () => {
+      const wasNew = !litSet.has(id);
+      lightUpNode(node);
+      showNodeMessage(node);
+      if (wasNew) {
+        litSet.add(id);
+        saveLit(Array.from(litSet));
+        checkCompletion(litSet.size === nodes.length);
+      }
+    };
+
+    node.addEventListener('click', activate);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  checkCompletion(false);
+</script>

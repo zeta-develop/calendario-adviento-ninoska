@@ -1,0 +1,294 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const quickSuggestions = [
+  'Paz en mi casa y tranquilidad en mi corazón ✨',
+  'Que todo lo bonito que viene nos encuentre juntos ❤️',
+  'Salud, alegría y sueños cumplidos para el año nuevo 🌷'
+];
+---
+
+<Layout title="Tu farolito de Nochebuena | Día 23 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-y-auto bg-[#0D0714] text-cream-50 select-none">
+    <div
+      class="pointer-events-none fixed inset-0"
+      style="background: radial-gradient(circle at 50% 28%, rgba(136, 19, 55, 0.28) 0%, rgba(28, 12, 38, 0.6) 48%, rgba(8, 5, 14, 0.98) 100%);"
+    ></div>
+
+    <!-- Cielo nocturno con estrellas y farolitos flotantes -->
+    <canvas id="lanternSkyCanvas" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
+
+    <!-- Barra superior -->
+    <header class="relative z-30 w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+      <a
+        href="/dia/23"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span>Volver al Día 23</span>
+      </a>
+
+      <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] sm:text-xs font-semibold text-dorado-300 backdrop-blur-md">
+        🏮 Víspera de Nochebuena
+      </span>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="relative z-20 w-full max-w-xl mx-auto px-5 py-6 flex-grow flex flex-col items-center justify-center">
+      <!-- Estado inicial: escribir deseo y soltar farolito -->
+      <section id="lanternComposeStage" class="w-full rounded-3xl bg-[#1A0D20]/85 border border-dorado-300/40 p-6 sm:p-8 shadow-2xl backdrop-blur-md text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-dorado-300/25 to-rosepastel-400/25 border border-dorado-300/50 flex items-center justify-center text-3xl shadow-inner">
+          🏮
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cream-50 mb-2">
+          Suelta tu farolito de Navidad
+        </h1>
+        <p class="font-serif text-sm sm:text-base text-rosepastel-100/90 leading-relaxed mb-5">
+          Antes de que llegue la medianoche de mañana, guarda aquí un deseo silencioso para tu corazón y suéltalo hacia el cielo ✨.
+        </p>
+
+        <!-- Sugerencias rápidas -->
+        <div class="flex flex-wrap justify-center gap-2 mb-4">
+          {quickSuggestions.map((item) => (
+            <button
+              type="button"
+              class="wish-chip text-[11px] sm:text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-cream-100 transition cursor-pointer"
+              data-wish={item}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <form id="lanternWishForm" class="space-y-4">
+          <textarea
+            id="lanternWishInput"
+            rows="3"
+            placeholder="Escribe tu deseo de víspera aquí..."
+            required
+            class="w-full text-sm p-3.5 rounded-2xl border border-white/20 bg-black/35 text-cream-50 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-dorado-300"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-vino-800 to-rosepastel-500 hover:from-vino-700 hover:to-rosepastel-400 text-cream-50 text-sm font-semibold shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>Soltar farolito al cielo</span>
+            <span>🏮✨</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Estado final: farolito elevado -->
+      <section
+        id="lanternReleasedStage"
+        class="hidden opacity-0 translate-y-4 transition-all duration-700 w-full rounded-3xl bg-[#1A0D20]/88 border border-dorado-300/55 p-6 sm:p-8 shadow-2xl backdrop-blur-md text-center"
+      >
+        <div class="text-4xl mb-3 animate-bounce">🏮</div>
+        <span class="text-[11px] uppercase tracking-widest text-dorado-300 font-semibold block mb-2">
+          Tu farolito ya va subiendo
+        </span>
+        <p id="releasedWishDisplay" class="font-serif italic text-lg sm:text-xl text-cream-50 leading-relaxed mb-5 bg-black/25 rounded-2xl p-4 border border-white/10"></p>
+        <p class="font-serif text-sm sm:text-base text-rosepastel-200/95 leading-relaxed mb-6">
+          Que cada cosa buena que guardaste en ese deseo te alcance con paz y alegría en esta Navidad, mi princesita ❤️.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="editLanternWishBtn"
+            type="button"
+            class="text-xs text-dorado-300 hover:underline cursor-pointer"
+          >
+            ✏️ Cambiar mi deseo
+          </button>
+          <a
+            href="/dia/23"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold transition shadow"
+          >
+            Volver al Día 23 para responder →
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const STORAGE_KEY = 'ninoska_day23_lantern_wish';
+  const composeStage = document.getElementById('lanternComposeStage');
+  const releasedStage = document.getElementById('lanternReleasedStage');
+  const wishForm = document.getElementById('lanternWishForm') as HTMLFormElement | null;
+  const wishInput = document.getElementById('lanternWishInput') as HTMLTextAreaElement | null;
+  const wishDisplay = document.getElementById('releasedWishDisplay');
+  const editBtn = document.getElementById('editLanternWishBtn');
+
+  document.querySelectorAll('.wish-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-wish') || '';
+      if (wishInput) {
+        wishInput.value = val;
+        wishInput.focus();
+      }
+    });
+  });
+
+  function showReleased(wish: string, celebrate = true) {
+    if (wishDisplay) wishDisplay.textContent = `«${wish}»`;
+    composeStage?.classList.add('hidden');
+    releasedStage?.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      releasedStage?.classList.remove('opacity-0', 'translate-y-4');
+    });
+    if (celebrate) {
+      spawnHeroLantern();
+      confetti({
+        particleCount: 65,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#FDE68A', '#FB7185', '#FFFFFF']
+      });
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && saved.trim()) {
+      showReleased(saved.trim(), false);
+    }
+  } catch {}
+
+  wishForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const wish = wishInput?.value.trim() || '';
+    if (!wish) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, wish);
+    } catch {}
+    showReleased(wish, true);
+  });
+
+  editBtn?.addEventListener('click', () => {
+    if (wishInput) {
+      try {
+        wishInput.value = localStorage.getItem(STORAGE_KEY) || '';
+      } catch {}
+    }
+    releasedStage?.classList.add('hidden', 'opacity-0', 'translate-y-4');
+    composeStage?.classList.remove('hidden');
+  });
+
+  // Canvas de cielo estrellado y farolitos flotantes
+  const canvas = document.getElementById('lanternSkyCanvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d') || null;
+
+  interface Lantern {
+    x: number;
+    y: number;
+    scale: number;
+    speed: number;
+    sway: number;
+    phase: number;
+    alpha: number;
+  }
+
+  const lanterns: Lantern[] = [];
+  const stars: { x: number; y: number; r: number; phase: number }[] = [];
+
+  function spawnHeroLantern() {
+    if (!canvas) return;
+    lanterns.push({
+      x: canvas.width * 0.5,
+      y: canvas.height * 0.72,
+      scale: 1.5,
+      speed: 1.15,
+      sway: 14,
+      phase: 0,
+      alpha: 1
+    });
+  }
+
+  if (canvas && ctx) {
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 65; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random() * 0.85,
+        r: 0.7 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    for (let i = 0; i < 12; i++) {
+      lanterns.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        scale: 0.55 + Math.random() * 0.75,
+        speed: 0.35 + Math.random() * 0.45,
+        sway: 8 + Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.45 + Math.random() * 0.45
+      });
+    }
+
+    const tick = (now: number) => {
+      const t = now / 1000;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of stars) {
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.7 + s.phase));
+        ctx.fillStyle = `rgba(255, 253, 240, ${a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const l of lanterns) {
+        l.y -= l.speed;
+        const dx = Math.sin(t * 0.8 + l.phase) * l.sway;
+        if (l.y < -60) {
+          l.y = canvas.height + 40;
+          l.x = Math.random() * canvas.width;
+          l.scale = 0.55 + Math.random() * 0.75;
+          l.alpha = 0.45 + Math.random() * 0.45;
+        }
+
+        const px = l.x + dx;
+        const py = l.y;
+        const w = 18 * l.scale;
+        const h = 24 * l.scale;
+
+        const glow = ctx.createRadialGradient(px, py, 2, px, py, w * 2.1);
+        glow.addColorStop(0, `rgba(253, 224, 71, ${(l.alpha * 0.55).toFixed(2)})`);
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(px, py, w * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(251, 146, 60, ${l.alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.roundRect(px - w * 0.5, py - h * 0.5, w, h, 4);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(254, 240, 138, ${l.alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py + h * 0.25, w * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>

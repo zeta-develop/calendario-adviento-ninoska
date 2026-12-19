@@ -273,43 +273,63 @@ export const defaultAdventDays = [
   },
   {
     day_number: 20,
-    title: "Pequeñas aventuras por disfrutar",
-    subtitle: "Planes bonitos para la vida",
+    title: "Así de cerca se siente bien",
+    subtitle: "Un momento que vale oro",
     type: "photo",
-    content: "• Una tarde de fotos improvisadas bajo el sol.\n• Ver una película vieja con mantas y palomitas.\n• Caminar descalza por la orilla sintiendo la brisa.\n• Probar ese postre que siempre has querido.",
-    image_url: "/images/honey/IMG_20261010_172223.jpg",
-    extra_data: { caption: "La vida está en los pequeños planes" },
-    question_prompt: "¿Cuál de esos planes harías sin pensarlo dos veces este fin de semana?"
+    content: "Hay abrazos que no necesitan explicación. Solo pasas los brazos, apoyas la mejilla y por unos segundos todo lo que pesa afuera deja de hacer ruido.\n\nMe encanta esta foto porque se nota sin esfuerzo lo bonito que se siente estar así de cerquita de ti. No quiero correr ni adelantarme a nada, mi niña hermosa; solo quiero seguir cuidando estos ratitos contigo donde una sonrisa tuya me arregla el día entero ❤️.",
+    image_url: "/images/honey/IMG_20261218_140600.jpg",
+    extra_data: {
+      polaroid: true,
+      caption: "Cuando abrazarte hace que todo lo demás sobre ✨"
+    },
+    question_prompt: "Cuando me abrazas, ¿qué es eso que sientes por dentro sin necesidad de decirlo? 🤍"
   },
   {
     day_number: 21,
-    title: "El susurro del atardecer",
-    subtitle: "Momentos que marcan la memoria",
-    type: "photo",
-    content: "Hay instantes que no necesitan palabras, solo el sonido suave del entorno y la tranquilidad de haber vivido algo auténtico, limpio y genuino.",
-    image_url: "/images/honey/IMG_20261010_172231.jpg",
-    extra_data: { caption: "Ternura y autenticidad en cada recuerdo" },
-    question_prompt: "¿Qué sensación te transmite escuchar el sonido del mar de noche?"
+    title: "Lo que agradezco de ti",
+    subtitle: "Un arbolito encendido con cariño",
+    type: "letter",
+    content: "Ya casi llegamos al final de este calendario, y antes de que diciembre se nos escape, quise encender algo bonito pensando en todo lo que te agradezco.\n\nNo siempre nos detenemos a dar las gracias por las cosas simples: por el tiempo compartido, por la calma que dejas cuando platicamos y por cada sonrisa sincera que me regalas. Toca abajo para ir encendiendo cada lucecita una por una ✨🎄.",
+    image_url: null,
+    extra_data: {
+      seal: "🎄",
+      note_title: "Tu detalle de hoy 🎄",
+      note_text: "Encendí un arbolito con seis cositas que agradezco muchísimo de ti:",
+      note_url: "/arbol",
+      note_cta: "Encender las luces 🎄"
+    },
+    question_prompt: "Pensando en este año que ya casi cierra, ¿qué momento o regalo sencillo de la vida agradeces más hoy? ✨"
   },
   {
     day_number: 22,
-    title: "Carta de agradecimiento",
-    subtitle: "Gracias por existir",
-    type: "photo",
-    content: "Gracias por tu tiempo, por tus palabras y por cada risa compartida. Llegar a conocerte ha sido de las experiencias más bonitas y significativas. Gracias por ser tal y como eres, con esa luz tan tuya.",
-    image_url: "/images/honey/IMG_20261017_185956.jpg",
-    extra_data: { caption: "Agradecer por haber coincidido en este camino" },
-    question_prompt: "¿Qué es lo que más agradeces tú de todo lo que has vivido este año?"
+    title: "Una canción para guardarla contigo",
+    subtitle: "Alma — 3AM",
+    type: "music",
+    content: "«Contigo encontré la calma… solo en tu mirada puedo ver nacer el alba.»\n\nEscucha esta canción tranquila hoy, mi niña hermosa. Me gusta muchísimo porque habla justo de esa calma bonita que llega cuando encuentras a alguien que te cambia el rumbo sin ruido y hace que todo se sienta en paz.\n\nHay una parte que dice que quiere caminar contigo en el mismo sendero y hacerte feliz… y así de simple lo siento yo también: contigo estoy mejor, y lo único que quiero es seguir cuidando tu sonrisa bonito cada día ❤️.",
+    image_url: "/images/honey/IMG_20261017_190343_988.jpg",
+    extra_data: {
+      song_title: "Alma — 3AM",
+      youtube_url: "https://www.youtube.com/watch?v=s21TuGnO5lM",
+      caption: "Contigo encontré la calma ✨"
+    },
+    question_prompt: "Al escuchar «Alma», ¿qué verso sentiste más bonito o más cercano a lo que sientes? 🎧"
   },
   {
     day_number: 23,
-    title: "Un deseo para esta Navidad",
-    subtitle: "Desde el fondo del corazón",
-    type: "photo",
-    content: "Deseo que en tu hogar nunca falte la paz, que tus ojos sigan brillando con ilusión, y que encuentres siempre serenidad en cada paso que des. Te mereces toda la felicidad del mundo.",
-    image_url: "/images/honey/IMG_20261017_190246.jpg",
-    extra_data: { caption: "Deseos sinceros de paz y alegría" },
-    question_prompt: "¿Cuál es tu mayor anhelo o deseo silencioso al brindar a medianoche en Navidad?"
+    title: "A un día de Nochebuena",
+    subtitle: "Para tu corazón en esta víspera",
+    type: "letter",
+    content: "Mañana ya es 24, y antes de que empiecen las carreras, el ruido y los abrazos de Nochebuena, quería apartar este pedacito de noche solo para ti.\n\nMi deseo más sincero para ti en estas fiestas no es nada material: es que en tu casa nunca falte la paz, que tu corazón descanse tranquilo y que nunca olvides lo especial que eres para mí. Sea lo que sea que venga después, me alegra muchísimo estar cerrando este año teniéndote cerca, mi princesita ❤️✨.",
+    image_url: "/images/honey/IMG_20261010_172223.jpg",
+    extra_data: {
+      seal: "🎄",
+      caption: "Cerrando el año cerquita de ti ✨",
+      note_title: "Tu detalle de víspera 🏮",
+      note_text: "Preparé un cielo tranquilo para que sueltes un farolito con tu deseo de Navidad:",
+      note_url: "/vispera",
+      note_cta: "Soltar mi farolito 🏮"
+    },
+    question_prompt: "Ahora que mañana ya es Nochebuena, ¿qué es lo que más ilusión te da sentir o vivir en estas fiestas? 🎄✨"
   },
   {
     day_number: 24,
