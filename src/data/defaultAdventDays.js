@@ -269,7 +269,7 @@ export const defaultAdventDays = [
       note_url: "/detalles",
       note_cta: "Descubrir las 5 tarjetas ✨"
     },
-    question_prompt: "De todo lo bonito que guardas en tu corazón, ¿qué es lo que más te hace sentir amada y en calma? ❤️"
+    question_prompt: "Entre empezar algo bonito en enero, escaparnos a conocer pueblitos y animarte con tu propio proyecto… ¿cuál de esas cosas te da más ilusión intentar primero conmigo a tu lado?"
   },
   {
     day_number: 20,
