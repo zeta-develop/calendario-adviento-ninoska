@@ -7,10 +7,14 @@
 
 export const ADVENT_YEAR = 2026;
 export const TOTAL_DAYS = 24;
-export const BLOCKED_DAYS = [];
+export const BLOCKED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+
+export function isDayBlocked(dayNum) {
+  return BLOCKED_DAYS.includes(Number(dayNum));
+}
 
 export function isDateUnlockedForDay(dayNum, now = new Date()) {
-  if (BLOCKED_DAYS.includes(dayNum)) return false;
+  if (isDayBlocked(dayNum)) return false;
   const year = now.getFullYear();
   const month = now.getMonth(); // 11 = Diciembre (0-indexed)
   const date = now.getDate();
@@ -31,20 +35,24 @@ export function getFirstMissingPreviousDay(dayNum, answeredDays = []) {
 }
 
 export function getDayUnlockState(dayNum, answeredDays = [], openedDays = [], now = new Date(), demoMode = false) {
-  const dateUnlocked = demoMode || isDateUnlockedForDay(dayNum, now);
+  const isBlocked = !demoMode && isDayBlocked(dayNum);
+  const dateUnlocked = demoMode || (!isBlocked && isDateUnlockedForDay(dayNum, now));
   const firstMissingDay = demoMode ? null : getFirstMissingPreviousDay(dayNum, answeredDays);
   const prevAnswered = firstMissingDay === null;
   const isAnswered = answeredDays.includes(dayNum);
   const isOpened = isAnswered || openedDays.includes(dayNum);
-  const isUnlocked = demoMode || (dateUnlocked && prevAnswered);
+  const isUnlocked = demoMode || (!isBlocked && dateUnlocked && prevAnswered);
 
   let lockReason = 'unlocked';
-  if (!isUnlocked) {
+  if (isBlocked) {
+    lockReason = 'blocked';
+  } else if (!isUnlocked) {
     lockReason = !dateUnlocked ? 'date' : 'previous_question';
   }
 
   return {
     dayNum,
+    isBlocked,
     dateUnlocked,
     prevAnswered,
     firstMissingDay,

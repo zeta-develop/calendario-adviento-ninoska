@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PasswordModal from '../../components/PasswordModal.astro';
-import { getFirstMissingPreviousDay, TOTAL_DAYS } from '../../lib/advent.js';
+import { getFirstMissingPreviousDay, isDayBlocked, TOTAL_DAYS } from '../../lib/advent.js';
 import {
   getAdventDayByNumber,
   getAnsweredDayNumbers,
@@ -21,6 +21,7 @@ if (!day) {
 }
 
 const isDemoMode = isDemoAuthenticated(Astro.cookies);
+const isBlockedDay = !isDemoMode && isDayBlocked(dayNum);
 const answeredDays = await getAnsweredDayNumbers();
 const firstMissingDay = getFirstMissingPreviousDay(dayNum, answeredDays);
 const prevAnswered = isDemoMode || firstMissingDay === null;
@@ -55,7 +56,7 @@ const canRenderPreviewGate = prevAnswered || previewBypassPrev;
 const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible_excerpt : '';
 ---
 
-<Layout title={(prevAnswered && !(previewCode && !isDemoMode)) ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
+<Layout title={(prevAnswered && !isBlockedDay && !(previewCode && !isDemoMode)) ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
   <PasswordModal />
 
   <div class="requires-calendar-auth w-full max-w-2xl mx-auto px-4 py-8 sm:py-12 flex-grow flex flex-col">
@@ -88,7 +89,43 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
       </div>
     </nav>
 
-    {!canRenderPreviewGate ? (
+    {isBlockedDay ? (
+      <!-- Vista bloqueada desde servidor sin contraseña -->
+      <section
+        id="lockedBlockedView"
+        class="bg-cream-50/95 border border-rosepastel-200 rounded-3xl shadow-romantic p-8 sm:p-10 text-center my-auto"
+      >
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-rosepastel-100 flex items-center justify-center text-3xl shadow-inner">
+          🔒
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dorado-300/30 text-vino-800 text-xs font-semibold uppercase tracking-wider mb-3">
+          <span>Día {dayNum}</span>
+          <span>•</span>
+          <span>Diciembre</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-vino-800 mb-3">
+          Este día está bloqueado
+        </h1>
+        <p class="text-sm sm:text-base text-[#5A3840] max-w-md mx-auto leading-relaxed mb-7">
+          Este recuerdo no está disponible por ahora. Puedes volver al calendario para ver el día de hoy o el día 24 con contraseña.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="/dia/20"
+            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-sm font-semibold transition shadow-md"
+          >
+            Ir al Día 20 →
+          </a>
+          <a
+            href="/"
+            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-rosepastel-100/80 hover:bg-rosepastel-200 text-vino-800 text-sm font-semibold transition"
+          >
+            Volver al calendario
+          </a>
+        </div>
+      </section>
+    ) : !canRenderPreviewGate ? (
       <!-- Vista bloqueada desde servidor si falta responder un día anterior -->
       <section
         id="lockedPrevView"

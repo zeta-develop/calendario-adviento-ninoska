@@ -1,6 +1,6 @@
 ---
 // CalendarGrid.astro
-import { TOTAL_DAYS } from '../lib/advent.js';
+import { BLOCKED_DAYS, TOTAL_DAYS } from '../lib/advent.js';
 import { getAllAdventDays, getAnsweredDayNumbers } from '../lib/adventServer.js';
 import { isDemoAuthenticated } from '../lib/demoAuth.js';
 
@@ -32,11 +32,15 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
     data-answered-days={JSON.stringify(answeredDays)}
     data-demo-mode={String(isDemoMode)}
   >
-    {days.map((day) => (
+    {days.map((day) => {
+      const ssrBlocked = !isDemoMode && BLOCKED_DAYS.includes(day.day_number);
+      const ssrHideTitle = ssrBlocked || (!isDemoMode && Boolean(day.extra_data?.preview_code));
+      return (
       <a
         href={`/dia/${day.day_number}`}
-        class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
+        class={`advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden ${ssrBlocked ? 'opacity-60 cursor-not-allowed' : ''}`}
         data-day={day.day_number}
+        data-blocked={String(ssrBlocked)}
         data-has-preview-code={String(Boolean(day.extra_data?.preview_code))}
         data-preview-bypass-prev={String(Boolean(day.extra_data?.preview_code && day.extra_data?.preview_bypass_prev))}
       >
@@ -44,7 +48,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
         <div class="w-full flex justify-between items-center text-xs">
           <span class="text-dorado-500 text-sm">✨</span>
           <span class="card-status-badge text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
-            Dic
+            {ssrBlocked ? 'Cerrado' : 'Dic'}
           </span>
         </div>
 
@@ -54,14 +58,14 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
             {day.day_number}
           </span>
           <span class="card-title text-[11px] font-serif italic text-vino-800/75 text-center line-clamp-1 max-w-[95%] mt-1">
-            {day.title}
+            {ssrHideTitle ? '•••' : day.title}
           </span>
         </div>
 
         <!-- Indicador inferior (Candado / Abrir / Respondida) -->
         <div class="w-full flex justify-center items-center h-5">
           <span class="card-icon text-[11px] text-neutral-500 font-medium text-center truncate">
-            🔒
+            {ssrBlocked ? '🔒 Bloqueado' : '🔒'}
           </span>
         </div>
 
@@ -70,7 +74,8 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
           ❤️
         </div>
       </a>
-    ))}
+      );
+    })}
   </div>
 
   <!-- Notificación flotante elegante para días bloqueados -->
@@ -155,8 +160,10 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
 
       card.classList.remove(
         'pulse-available',
+        'opacity-60',
         'opacity-65',
         'cursor-not-allowed',
+        'bg-white/70',
         'bg-white/75',
         'bg-white/95',
         'bg-rosepastel-50/90',
@@ -164,7 +171,13 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
       );
       if (openedTag) openedTag.classList.add('hidden');
 
-      if (state.isAnswered) {
+      if (state.isBlocked) {
+        card.classList.add('opacity-60', 'cursor-not-allowed', 'bg-white/70');
+        card.setAttribute('aria-disabled', 'true');
+        if (iconEl) iconEl.textContent = '🔒 Bloqueado';
+        if (badgeEl) badgeEl.textContent = 'Cerrado';
+        if (titleEl) titleEl.textContent = '•••';
+      } else if (state.isAnswered) {
         card.classList.add('bg-rosepastel-50/90', 'border-rosepastel-300');
         card.setAttribute('aria-disabled', 'false');
         if (iconEl) iconEl.textContent = '✓ Respondida';
@@ -205,7 +218,15 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
       const hasPreviewCode = card.getAttribute('data-has-preview-code') === 'true';
       const allowPreviewBypassPrev = card.getAttribute('data-preview-bypass-prev') === 'true';
       const state = getDayUnlockState(dayNum, answeredDays, [], new Date(), isDemoMode);
-      const canPreviewWithCode = !state.isUnlocked && hasPreviewCode && ((state.lockReason === 'date' && state.prevAnswered) || allowPreviewBypassPrev);
+      const canPreviewWithCode = !state.isBlocked && !state.isUnlocked && hasPreviewCode && ((state.lockReason === 'date' && state.prevAnswered) || allowPreviewBypassPrev);
+
+      if (state.isBlocked) {
+        e.preventDefault();
+        card.classList.add('animate-shake');
+        setTimeout(() => card.classList.remove('animate-shake'), 450);
+        showLockToast('🔒 Este día está bloqueado.');
+        return;
+      }
 
       if (!state.isUnlocked && !canPreviewWithCode) {
         e.preventDefault();
