@@ -11,7 +11,7 @@ const chapters = [
   {
     id: 0,
     start: 0,
-    end: 18,
+    end: 22,
     date: '1 ago → 24 dic 2026',
     label: 'Prólogo',
     title: 'Para Ninoska — Nuestra historia',
@@ -19,12 +19,14 @@ const chapters = [
     isPrologue: true,
     accent: 'from-[#2A0E20] via-[#130715] to-[#08040C]',
     photos: [],
-    bubbles: []
+    bubbles: [],
+    reflectionAt: 10,
+    reflection: 'Preparé esto despacio para que veas lo bonito que ha sido caminar contigo estos meses... sin prisas, solo el corazón hablando. ❤️'
   },
   {
     id: 1,
-    start: 18,
-    end: 42,
+    start: 22,
+    end: 52,
     date: '1 de agosto de 2026',
     label: 'Cap. 1',
     title: 'El sticker robado',
@@ -36,35 +38,61 @@ const chapters = [
     bubbles: [
       { at: 2, who: 'zeta', text: 'Mi sticker… ratera 😅' },
       { at: 6, who: 'ninoska', text: 'Jaja… Me gustó. Quiero más, mándalos' },
-      { at: 11, who: 'zeta', text: 'No puedo… tengo stickers que ajaaa y se pueden enviar por error' },
-      { at: 16, who: 'ninoska', text: 'Sí puedes, solo trata de no mandar los otros y ya' }
-    ]
+      { at: 10.5, who: 'zeta', text: 'No puedo… tengo stickers que ajaaa y se pueden enviar por error' },
+      { at: 15, who: 'ninoska', text: 'Sí puedes, solo trata de no mandar los otros y ya' }
+    ],
+    reflectionAt: 19.5,
+    reflection: 'Quién diría que por una simple broma ibas a terminar quedándote en todos mis días... desde ahí ya tenía algo bonito cada vez que me escribías. ✨'
   },
   {
     id: 2,
-    start: 42,
-    end: 66,
-    date: '8 de agosto de 2026',
+    start: 52,
+    end: 82,
+    date: '5 de agosto de 2026',
     label: 'Cap. 2',
+    title: 'Tu coquita y el Monster',
+    subtitle: 'De nuestros gustos simples salieron las pláticas más largas.',
+    accent: 'from-[#2B1328] via-[#160A1A] to-[#09040E]',
+    photos: [
+      { src: '/images/honey/9ee3ca855f934ec6b2b8a168d0519dec.webp', caption: 'Así de fácil empezó a gustarme platicar contigo ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: 'Cada quien con sus vicios… a poco no tienes uno tú?' },
+      { at: 6, who: 'ninoska', text: 'Sii tengo la coquita' },
+      { at: 10, who: 'zeta', text: 'Peor que el Monster es eso 😂😂😂' },
+      { at: 14, who: 'ninoska', text: 'Naaa… mejor me llevas un Monster para probarlo 🫠' },
+      { at: 18, who: 'zeta', text: 'El mejor es el blanco porque no lleva azúcar' }
+    ],
+    reflectionAt: 22,
+    reflection: 'Me encantaba descubrir esas cositas tuyas sin forzar nada... contigo hasta hablar de un antojo o una bebida se sentía como mi parte favorita del día. 🥹'
+  },
+  {
+    id: 3,
+    start: 82,
+    end: 112,
+    date: '8 de agosto de 2026',
+    label: 'Cap. 3',
     title: 'El pequeño secreto',
     subtitle: 'Dos fechas para celebrar la suerte de que existas.',
     accent: 'from-[#281326] via-[#150A17] to-[#08040C]',
     photos: [
-      { src: '/images/honey/9ee3ca855f934ec6b2b8a168d0519dec.webp', caption: 'Un secreto guardado con cariño ✨' }
+      { src: '/images/honey/IMG-20261104-WA0057.jpg', caption: 'Un secreto guardado con cariño ✨' }
     ],
     bubbles: [
       { at: 2, who: 'ninoska', text: 'Entonces nací el 6 de agosto… pero legalmente estoy el 6 de diciembre jaja' },
       { at: 7, who: 'zeta', text: 'El diablo, premio doble 😂 Doble regalo y doble festejo' },
       { at: 12, who: 'zeta', text: 'Lo bueno es que la próxima no es esperar 365 días' },
-      { at: 17, who: 'ninoska', text: 'Pero plis no lo cuentes porque es un pequeño secreto' }
-    ]
+      { at: 16.5, who: 'ninoska', text: 'Pero plis no lo cuentes porque es un pequeño secreto' }
+    ],
+    reflectionAt: 20.5,
+    reflection: 'Guardé ese secreto como quien guarda algo que aprecia de verdad... y en el fondo solo quería que llegara diciembre para poder celebrarte como mereces, mi niña. ❤️'
   },
   {
-    id: 3,
-    start: 66,
-    end: 90,
+    id: 4,
+    start: 112,
+    end: 142,
     date: '14 de septiembre de 2026',
-    label: 'Cap. 3',
+    label: 'Cap. 4',
     title: 'Invadir tu galería… y mi corazón',
     subtitle: 'Entre 9,526 mensajes en septiembre, este fue de mis favoritos.',
     accent: 'from-[#311323] via-[#170916] to-[#09040C]',
@@ -76,35 +104,40 @@ const chapters = [
       { at: 6, who: 'ninoska', text: 'No me gusta invadir galerías ajenas 🤣' },
       { at: 10.5, who: 'zeta', text: 'No importa, a mí que invadas hasta mi corazón si gustas 🫣❤️' },
       { at: 15, who: 'ninoska', text: 'Necioo jaja' },
-      { at: 18.5, who: 'zeta', text: 'Para mi fondo de pantalla siiiiiii' }
-    ]
+      { at: 18, who: 'zeta', text: 'Para mi fondo de pantalla siiiiiii' }
+    ],
+    reflectionAt: 21.5,
+    reflection: 'Lo decía jugando... pero era completamente en serio. Sin darme cuenta ya te habías ganado un lugar enorme en mi corazón, y no lo cambiaría por nada. 🙈'
   },
   {
-    id: 4,
-    start: 90,
-    end: 116,
+    id: 5,
+    start: 142,
+    end: 172,
     date: '24 de septiembre de 2026',
-    label: 'Cap. 4',
+    label: 'Cap. 5',
     title: 'Nuestra salida en Poneloya',
     subtitle: 'La noche después de nuestra primera salida juntos.',
     accent: 'from-[#331322] via-[#170914] to-[#09040C]',
     photos: [
       { src: '/images/honey/IMG_20260924_170008.jpg', caption: '24 de septiembre • Poneloya' },
+      { src: '/images/honey/IMG_20260924_174530.jpg', caption: 'La tarde bajando despacito contigo' },
       { src: '/images/honey/IMG_20260924_174712.jpg', caption: 'El cielo de la costa y tu sonrisa ✨' }
     ],
     bubbles: [
       { at: 2, who: 'zeta', text: 'Por cierto, muchas gracias por la salida de hoy 🫶🫶🫣' },
-      { at: 7, who: 'ninoska', text: 'De nada 🙃… ya no dirás que soy mentirosa 😅🤭' },
-      { at: 12, who: 'zeta', text: 'No te mentiré, sí me sentí nervioso 😅' },
-      { at: 17, who: 'zeta', text: 'La verdad me gustó tenerte al lado mío y verte cada segundo que te distraías 🫣' }
-    ]
+      { at: 6.5, who: 'ninoska', text: 'De nada 🙃… ya no dirás que soy mentirosa 😅🤭' },
+      { at: 11, who: 'zeta', text: 'No te mentiré, sí me sentí nervioso 😅' },
+      { at: 15.5, who: 'zeta', text: 'La verdad me gustó tenerte al lado mío y verte cada segundo que te distraías 🫣' }
+    ],
+    reflectionAt: 20.5,
+    reflection: 'Me acuerdo de los nervios bonitos que sentí ese día... de solo querer mirar tu sonrisa de cerquita y desear que esa tarde nunca se terminara. ❤️'
   },
   {
-    id: 5,
-    start: 116,
-    end: 144,
+    id: 6,
+    start: 172,
+    end: 204,
     date: '27 sep — 10 oct de 2026',
-    label: 'Cap. 5',
+    label: 'Cap. 6',
     title: '86,400 besos pendientes',
     subtitle: 'Cuando hasta los besos empezaron a tener interés y plazo.',
     accent: 'from-[#361620] via-[#1A0B14] to-[#0A040C]',
@@ -112,42 +145,47 @@ const chapters = [
       { src: '/images/honey/IMG-20260930-WA0075.jpg', caption: 'Cuando sobraban ganas de abrazarte' },
       { src: '/images/honey/IMG_20261010_172127.jpg', caption: '10 de octubre • Un segundo en cámara lenta' },
       { src: '/images/honey/IMG_20261010_172204.jpg', caption: 'Contigo aprendí a querer bonito ❤️' },
+      { src: '/images/honey/IMG_20261010_172223.jpg', caption: 'Atardecer que se me quedó grabado' },
       { src: '/images/honey/IMG_20261010_172234.jpg', caption: 'Donde sobran todas las palabras' }
     ],
     bubbles: [
       { at: 2, who: 'zeta', text: 'Fueron como 20 besos al 20% de interés por segundo… y ya pasó un día completo. Son 86,400 besos los que me debes 😤' },
-      { at: 7.5, who: 'ninoska', text: 'El niño se siente robado ahora… Juelaa, necioo' },
-      { at: 12, who: 'ninoska', text: '¿Cuándo finaliza el plazo señor? 🫡' },
-      { at: 16, who: 'zeta', text: 'Tú pon el plazo final 🙃 como fecha de compromiso' },
-      { at: 20, who: 'ninoska', text: 'Ohhh si a mí no me cobran no pago 🫠😅' },
-      { at: 24, who: 'zeta', text: 'A pues sigue subiendo el monto 🫢' }
-    ]
+      { at: 7, who: 'ninoska', text: 'El niño se siente robado ahora… Juelaa, necioo' },
+      { at: 11, who: 'ninoska', text: '¿Cuándo finaliza el plazo señor? 🫡' },
+      { at: 15, who: 'zeta', text: 'Tú pon el plazo final 🙃 como fecha de compromiso' },
+      { at: 19, who: 'ninoska', text: 'Ohhh si a mí no me cobran no pago 🫠😅' },
+      { at: 22.5, who: 'zeta', text: 'A pues sigue subiendo el monto 🫢' }
+    ],
+    reflectionAt: 25.5,
+    reflection: 'No había deuda real, obvio... solo excusas bonitas para verte sonreír, seguir molestándote con cariño y tener otro motivo más para estar cerca de ti. ✨'
   },
   {
-    id: 6,
-    start: 144,
-    end: 168,
+    id: 7,
+    start: 204,
+    end: 234,
     date: '1 de diciembre de 2026',
-    label: 'Cap. 6',
+    label: 'Cap. 7',
     title: 'Hasta en mis sueños',
     subtitle: 'Cuando ya te habías quedado a vivir en mis pensamientos.',
     accent: 'from-[#381326] via-[#1A0918] to-[#09040D]',
     photos: [
-      { src: '/images/honey/IMG_20261017_190343_988.jpg', caption: 'Cerquita de ti ✨' }
+      { src: '/images/honey/IMG_20261017_190246.jpg', caption: 'Cerquita de ti ✨' }
     ],
     bubbles: [
       { at: 2, who: 'zeta', text: 'Yo feliz hablando contigo 😅' },
       { at: 5.5, who: 'zeta', text: 'Volví a soñar contigo 😅' },
-      { at: 10, who: 'ninoska', text: 'Ooii tendré que cobrarte por eso 😂 Con razón no me duermo bien' },
-      { at: 15.5, who: 'zeta', text: 'Sí, yo pago… tú que te gusta estar en mi cabeza 😘❤️' }
-    ]
+      { at: 9.5, who: 'ninoska', text: 'Ooii tendré que cobrarte por eso 😂 Con razón no me duermo bien' },
+      { at: 14.5, who: 'zeta', text: 'Sí, yo pago… tú que te gusta estar en mi cabeza 😘❤️' }
+    ],
+    reflectionAt: 19,
+    reflection: 'Es increíble cómo alguien puede meterse tan bonito en tu mente... te pienso al despertar, a mitad del día y hasta cuando cierro los ojos por las noches. 🥹'
   },
   {
-    id: 7,
-    start: 168,
-    end: 196,
+    id: 8,
+    start: 234,
+    end: 268,
     date: '6 de diciembre de 2026',
-    label: 'Cap. 7',
+    label: 'Cap. 8',
     title: 'Tu domingo de cumpleaños',
     subtitle: 'Arcos, risas tímidas, batidos de pitaya y la paz de tenerte cerca.',
     accent: 'from-[#3A1624] via-[#1A0B16] to-[#09040C]',
@@ -156,21 +194,25 @@ const chapters = [
       { src: '/images/cumple/02-beso-almuerzo.jpg', caption: '13:19 • Tu mano en mi mejilla' },
       { src: '/images/cumple/03-arcos.jpg', caption: '16:24 • Bajo los arcos' },
       { src: '/images/cumple/04-risa-timida.jpg', caption: '16:45 • Esa risa tuya que te da pena' },
+      { src: '/images/cumple/05-mirada-juntos.jpg', caption: '16:45 • Mirarte cerquita y sin prisa' },
+      { src: '/images/cumple/06-cerca-de-ti.jpg', caption: '16:45 • Un beso chiquito en medio del ruido' },
       { src: '/images/cumple/07-pitaya.jpg', caption: '16:47 • Batidos de pitaya' },
       { src: '/images/cumple/08-beso-pitaya.jpg', caption: '16:48 • El mejor cierre del domingo' }
     ],
     bubbles: [
       { at: 2, who: 'zeta', text: 'Feliz cumpleaños a la princesita más bella que mis ojos han tenido el privilegio de contemplar ❤️' },
-      { at: 9.5, who: 'zeta', text: 'Amé cada segundo a tu lado, cada sonrisa, cada momento y cada instante que pude compartir contigo.' },
-      { at: 17, who: 'ninoska', text: 'Gracias amor… y amé un montón, mil gracias por todo ❤️❤️❤️❤️' }
-    ]
+      { at: 9, who: 'zeta', text: 'Amé cada segundo a tu lado, cada sonrisa, cada momento y cada instante que pude compartir contigo.' },
+      { at: 16, who: 'ninoska', text: 'Gracias amor… y amé un montón, mil gracias por todo ❤️❤️❤️❤️' }
+    ],
+    reflectionAt: 22,
+    reflection: 'Verte feliz ese domingo me llenó el alma entera... si pudiera pedir un deseo bonito, sería regalarte mil tardes así de tranquilas, llenas de risas tuyas y calma. ❤️'
   },
   {
-    id: 8,
-    start: 196,
-    end: 222,
+    id: 9,
+    start: 268,
+    end: 300,
     date: '10 — 12 de diciembre de 2026',
-    label: 'Cap. 8',
+    label: 'Cap. 9',
     title: 'Un universo en tus manos',
     subtitle: 'Aunque me digas cursi mil veces, contigo me sale natural.',
     accent: 'from-[#1F1233] via-[#120A22] to-[#06030C]',
@@ -181,14 +223,58 @@ const chapters = [
       { at: 2, who: 'zeta', text: 'Con tal de verte yo muevo hasta el mundo entero 🥹' },
       { at: 6.5, who: 'zeta', text: 'Es más, soy capaz de crear hasta un universo y regalártelo en tus manos 🥹' },
       { at: 11, who: 'ninoska', text: 'Awww como que andamos muy cursiiii' },
-      { at: 16, who: 'ninoska', text: 'Ya entré al universo, lo vi de nuevo y había sorpresa 😳❤️ Gracias por todo lo lindo que sos 🫶' },
-      { at: 21, who: 'zeta', text: 'Es solo para ti… lo lindo' }
-    ]
+      { at: 15.5, who: 'ninoska', text: 'Ya entré al universo, lo vi de nuevo y había sorpresa 😳❤️ Gracias por todo lo lindo que sos 🫶' },
+      { at: 20.5, who: 'zeta', text: 'Es solo para ti… lo lindo' }
+    ],
+    reflectionAt: 24,
+    reflection: 'Lo mejor que he hecho es verte sonreír con un detalle hecho solo para ti... contigo sí me nace ser así de cursi, sin pena y con todo el corazón. ✨'
   },
   {
-    id: 9,
-    start: 222,
-    end: 250,
+    id: 10,
+    start: 300,
+    end: 330,
+    date: '12 de diciembre de 2026',
+    label: 'Cap. 10',
+    title: 'Solo quería verte y abrazarte',
+    subtitle: 'Cuando las ganas de verte ya no necesitaban excusas.',
+    accent: 'from-[#2A1128] via-[#140818] to-[#07030C]',
+    photos: [
+      { src: '/images/honey/IMG_20261017_190343_988.jpg', caption: 'Contigo basta un abrazo para estar bien ❤️' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: 'Tú sabes que siempre quiero que estés conmigo, ¿verdad?' },
+      { at: 6.5, who: 'zeta', text: 'Así que si puedes llegar yo feliz de verte y abrazarte ❤️' },
+      { at: 11.5, who: 'ninoska', text: '😅😅😅' },
+      { at: 14.5, who: 'zeta', text: 'Naaa tú llega como quieras mor ❤️ tú te ves hermosa siempre' }
+    ],
+    reflectionAt: 19,
+    reflection: 'No necesito un lugar lujoso ni grandes planes... con poder verte un ratito, abrazarte fuerte y escuchar cómo te fue en el día, ya tengo todo lo que quiero. ❤️'
+  },
+  {
+    id: 11,
+    start: 330,
+    end: 362,
+    date: '15 de diciembre de 2026',
+    label: 'Cap. 11',
+    title: 'El día que viste el calendario',
+    subtitle: 'Cambiar lo melancólico por algo cálido solo para verte sonreír.',
+    accent: 'from-[#321226] via-[#160817] to-[#08030C]',
+    photos: [
+      { src: '/images/honey/IMG_20261017_190357_286.jpg', caption: 'Cada detalle lleva un pedacito de mí ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'ninoska', text: 'Ohhh lo mire poquito… y eso fue muy bonito ❤️❤️❤️' },
+      { at: 6.5, who: 'zeta', text: 'Quería que se mirara bonita 😅 porque se miraba melancólica' },
+      { at: 11.5, who: 'ninoska', text: 'Siii y ahora se ve bien cursiiii amooo' },
+      { at: 16, who: 'zeta', text: '😅😅❤️❤️ sabía que te iba a gustar mi princesita ☺️' }
+    ],
+    reflectionAt: 20.5,
+    reflection: 'Cada página y cada palabra de este calendario llevan un pedacito sincero de lo que siento por ti... saber que te sacó una sonrisa ya valió todo el desvelo. 🥹'
+  },
+  {
+    id: 12,
+    start: 362,
+    end: 396,
     date: '18 — 24 de diciembre',
     label: 'Epílogo',
     title: 'Feliz Nochebuena, mi princesita',
@@ -196,27 +282,27 @@ const chapters = [
     isEpilogue: true,
     accent: 'from-[#3B1322] via-[#1B0A16] to-[#08030A]',
     photos: [
-      { src: '/images/honey/IMG_20261218_140600.jpg', caption: '18 de diciembre • Así de cerca se siente bien' },
-      { src: '/images/honey/IMG_20261017_190357_286.jpg', caption: 'Gracias por ser mi historia favorita ❤️🎄' }
+      { src: '/images/honey/IMG_20261218_140600.jpg', caption: '18 de diciembre • Así de cerca se siente bien' }
     ],
     bubbles: [
       { at: 2, who: 'zeta', text: 'Muchas gracias por el día de hoy, mi niña ❤️' },
-      { at: 7, who: 'zeta', text: 'Aunque haya sido poquito tiempo, amé cada segundo a tu lado, cada sonrisa, cada mirada y cada instante.' },
-      { at: 14, who: 'zeta', text: 'Hoy me quedo con la felicidad de haberte tenido cerquita ❤️' },
-      { at: 19.5, who: 'note', text: '22,413 mensajes, un universo y un diciembre que no voy a olvidar.' },
-      { at: 23.5, who: 'note', text: 'Feliz Nochebuena, Ninoska… gracias por existir en mi vida ❤️🎄' }
-    ]
+      { at: 6.5, who: 'zeta', text: 'Aunque haya sido poquito tiempo, amé cada segundo a tu lado, cada sonrisa, cada mirada y cada instante.' },
+      { at: 13.5, who: 'zeta', text: 'Hoy me quedo con la felicidad de haberte tenido cerquita ❤️' },
+      { at: 19, who: 'note', text: '22,413 mensajes, un universo y un diciembre que no voy a olvidar.' }
+    ],
+    reflectionAt: 23.5,
+    reflection: 'Feliz Nochebuena, mi princesita... si me preguntas qué deseo esta Navidad, no pido nada grande: solo seguir cuidándote bonito y seguir haciendo historia contigo. Te quiero más de lo que cabe en mil palabras. ❤️🎄'
   }
 ];
 
-const TOTAL_DURATION = 250;
+const TOTAL_DURATION = 396;
 const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p) => p.src))));
 ---
 
 <Layout title="Nuestra historia | Día 24 — Nochebuena" hideFooter={true}>
   <PasswordModal />
 
-  <!-- Precarga inmediata de las 19 fotos -->
+  <!-- Precarga inmediata de las 25 fotos -->
   <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
   {allPhotoUrls.map((src) => (
@@ -288,7 +374,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
 
       <div class="flex items-center gap-2">
         <span id="topChapterPill" class="px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] font-semibold text-dorado-300 backdrop-blur-md">
-          🎬 4:10 • Nochebuena
+          🎬 6:36 • Nochebuena
         </span>
         <button
           id="toggleYtDrawerBtn"
@@ -354,7 +440,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-cream-100/80 mb-7">
         <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">💬 22,413 mensajes</span>
         <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">📅 145 días</span>
-        <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">⏱ 4:10 min</span>
+        <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">⏱ 6:36 min</span>
       </div>
 
       <!-- Selector de banda sonora -->
@@ -398,7 +484,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       class="hidden opacity-0 scale-[1.02] relative z-20 flex-grow min-h-0 w-full max-w-5xl mx-auto px-4 py-1.5 sm:py-3 flex flex-col items-center justify-center transition-all duration-700 ease-out overflow-hidden"
     >
       <!-- Vista PRÓLOGO (Capítulo 0) -->
-      <div id="prologueView" class="hidden w-full max-w-2xl text-center space-y-6 my-auto">
+      <div id="prologueView" class="hidden w-full max-w-2xl text-center space-y-4 sm:space-y-6 my-auto">
         <span id="prologueDate" class="prologue-item inline-block px-4 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-xs sm:text-sm text-dorado-300 font-semibold tracking-widest uppercase">
           1 ago → 24 dic 2026
         </span>
@@ -423,9 +509,14 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
             <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Sonrisas</span>
           </div>
         </div>
+
+        <div id="prologueReflection" class="opacity-0 pointer-events-none max-w-lg mx-auto rounded-2xl bg-gradient-to-br from-[#3D1628]/85 via-[#250E1E]/88 to-[#160918]/88 border border-dorado-300/50 px-5 py-4 shadow-[0_8px_28px_rgba(253,230,138,0.14)] backdrop-blur-md">
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-dorado-300 mb-1.5">✍ Para ti, de corazón</span>
+          <p id="prologueReflectionText" class="font-serif italic text-sm sm:text-base text-cream-50/95 leading-relaxed"></p>
+        </div>
       </div>
 
-      <!-- Vista CAPÍTULOS 1–9 -->
+      <!-- Vista CAPÍTULOS 1–12 -->
       <div id="sceneView" class="hidden w-full h-full min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center content-center">
         <!-- Columna de foto fija con doble buffer (sin movimiento) -->
         <div class="lg:col-span-6 flex flex-col items-center justify-center shrink-0">
@@ -546,7 +637,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
               ⏭
             </button>
             <span id="timeDisplay" class="font-mono text-[11px] text-cream-100/80 ml-1">
-              0:00 / 4:10
+              0:00 / 6:36
             </span>
           </div>
 
@@ -773,6 +864,15 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   #historiaRoot .typing-dot:nth-child(2) { animation-delay: 0.16s; }
   #historiaRoot .typing-dot:nth-child(3) { animation-delay: 0.32s; }
 
+  /* Entrada de la nota cursi de cierre de cada capítulo */
+  @keyframes historiaReflectionIn {
+    0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); filter: blur(4px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  }
+  #historiaRoot .reflection-in {
+    animation: historiaReflectionIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
   /* Entrada de botones del epílogo */
   #historiaRoot #epilogueActions.actions-enter {
     animation: historiaCopyReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -798,7 +898,8 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     #historiaRoot #scenePolaroidFrame.polaroid-fade-in,
     #historiaRoot .bubble-in-left,
     #historiaRoot .bubble-in-right,
-    #historiaRoot .bubble-in-note {
+    #historiaRoot .bubble-in-note,
+    #historiaRoot .reflection-in {
       filter: none !important;
       transform: none !important;
       animation-duration: 0.35s !important;
@@ -827,6 +928,8 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     isEpilogue?: boolean;
     photos: PhotoItem[];
     bubbles: BubbleItem[];
+    reflectionAt?: number;
+    reflection?: string;
   }
 
   const payloadEl = document.getElementById('historiaPayload');
@@ -837,7 +940,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     YOUTUBE_TRACKS: TrackItem[];
   };
   const chapters = parsedPayload.chapters || [];
-  const TOTAL_DURATION = parsedPayload.TOTAL_DURATION || 250;
+  const TOTAL_DURATION = parsedPayload.TOTAL_DURATION || 396;
   const allPhotoUrls = parsedPayload.allPhotoUrls || [];
   const youtubeTracks = parsedPayload.YOUTUBE_TRACKS || [
     { id: 'lF3bG6UsJno', title: 'Ni mil palabras — Piter-G', short: 'Ni mil palabras' },
@@ -871,6 +974,8 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   const topChapterPill = document.getElementById('topChapterPill');
 
   const prologueView = document.getElementById('prologueView');
+  const prologueReflection = document.getElementById('prologueReflection');
+  const prologueReflectionText = document.getElementById('prologueReflectionText');
   const counterMsgs = document.getElementById('counterMsgs');
   const counterDays = document.getElementById('counterDays');
 
@@ -926,6 +1031,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   let activePhotoKey = '';
   let renderedBubbleCount = -1;
   let activeTypingKey = '';
+  let activeReflectionKey = '';
   let celebrationFired = false;
   let photoSlotToggle = false;
   let backdropSlotToggle = false;
@@ -1317,6 +1423,17 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     `;
   }
 
+  function renderReflectionHTML(text: string) {
+    return `
+      <div id="activeReflectionCard" class="reflection-in pt-1">
+        <div class="rounded-2xl bg-gradient-to-br from-[#3D1628]/90 via-[#250E1E]/92 to-[#160918]/92 border border-dorado-300/55 px-4 py-3.5 shadow-[0_8px_28px_rgba(253,230,138,0.16)] backdrop-blur-md">
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-dorado-300 mb-1.5">✍ Para ti, de corazón</span>
+          <p class="font-serif italic text-sm sm:text-base text-cream-50/95 leading-relaxed">${text}</p>
+        </div>
+      </div>
+    `;
+  }
+
   function fireCelebration() {
     if (celebrationFired) return;
     celebrationFired = true;
@@ -1346,6 +1463,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       activeChapterId = ch.id;
       renderedBubbleCount = -1;
       activeTypingKey = '';
+      activeReflectionKey = '';
       activePhotoKey = '';
 
       if (topChapterPill) topChapterPill.textContent = `${ch.label} • ${ch.date}`;
@@ -1364,6 +1482,11 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
         prologueView?.classList.remove('hidden');
         sceneView?.classList.add('hidden');
         epilogueHalo?.classList.remove('is-on');
+        if (prologueReflection) {
+          prologueReflection.classList.add('opacity-0', 'pointer-events-none');
+          prologueReflection.classList.remove('reflection-in');
+        }
+        if (prologueReflectionText) prologueReflectionText.textContent = ch.reflection || '';
         swapBackdropPhoto('');
         triggerAnimRestart(prologueView, 'prologue-enter');
       } else {
@@ -1396,10 +1519,22 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       const eased = 1 - Math.pow(1 - p, 3);
       if (counterMsgs) counterMsgs.textContent = Math.round(eased * 22413).toLocaleString('es-ES');
       if (counterDays) counterDays.textContent = String(Math.round(eased * 145));
+      if (prologueReflection && ch.reflection && typeof ch.reflectionAt === 'number') {
+        const key = `${ch.id}-refl`;
+        if (localSec >= ch.reflectionAt && activeReflectionKey !== key) {
+          activeReflectionKey = key;
+          prologueReflection.classList.remove('opacity-0', 'pointer-events-none');
+          triggerAnimRestart(prologueReflection, 'reflection-in');
+        } else if (localSec < ch.reflectionAt && activeReflectionKey === key) {
+          activeReflectionKey = '';
+          prologueReflection.classList.add('opacity-0', 'pointer-events-none');
+          prologueReflection.classList.remove('reflection-in');
+        }
+      }
       return;
     }
 
-    // Foto activa con doble buffer real, Ken Burns rotativo y progreso de foto
+    // Foto activa fija con doble buffer real y progreso de foto
     if (ch.photos && ch.photos.length > 0) {
       const beatDur = chDur / ch.photos.length;
       const pIdx = Math.min(ch.photos.length - 1, Math.floor(localSec / beatDur));
@@ -1442,6 +1577,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
         const jumpedBackOrReset = visible.length < renderedBubbleCount || renderedBubbleCount === -1;
         if (jumpedBackOrReset) {
           sceneBubblesWrap.innerHTML = visible.map(renderBubbleHTML).join('');
+          activeReflectionKey = '';
         } else if (visible.length > renderedBubbleCount) {
           prevTyping?.remove();
           for (let i = renderedBubbleCount; i < visible.length; i++) {
@@ -1466,9 +1602,25 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
           resetMessagesCardScroll();
         }
       }
+
+      // Nota cursi de cierre escrita en primera persona al terminar los mensajes del capítulo
+      if (ch.reflection && typeof ch.reflectionAt === 'number') {
+        const reflKey = `${ch.id}-refl`;
+        if (localSec >= ch.reflectionAt && activeReflectionKey !== reflKey) {
+          document.getElementById('activeTypingBubble')?.remove();
+          document.getElementById('activeReflectionCard')?.remove();
+          sceneBubblesWrap.insertAdjacentHTML('beforeend', renderReflectionHTML(ch.reflection));
+          activeReflectionKey = reflKey;
+          scrollMessagesCardToBottom(true);
+          burstTriggerFn?.(0.35);
+        } else if (localSec < ch.reflectionAt && activeReflectionKey === reflKey) {
+          document.getElementById('activeReflectionCard')?.remove();
+          activeReflectionKey = '';
+        }
+      }
     }
 
-    if (ch.isEpilogue && localSec >= 22 && epilogueActions?.classList.contains('hidden')) {
+    if (ch.isEpilogue && localSec >= 24.5 && epilogueActions?.classList.contains('hidden')) {
       epilogueActions.classList.remove('hidden');
       triggerAnimRestart(epilogueActions, 'actions-enter');
     }
