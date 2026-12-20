@@ -192,17 +192,49 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     <link rel="preload" as="image" href={src} />
   ))}
 
-  <div class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-hidden bg-[#0B0510] text-cream-50 select-none">
+  <div id="historiaRoot" class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-hidden bg-[#0B0510] text-cream-50 select-none">
     <!-- Fondo degradado dinámico por capítulo -->
     <div id="chapterBgGrad" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2A0E20] via-[#130715] to-[#08040C] transition-all duration-1000"></div>
 
-    <!-- Fondo desenfocado con la foto activa -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
-      <img id="backdropBlurImg" src="/images/honey/IMG_20261218_140600.jpg" alt="" class="w-full h-full object-cover blur-3xl scale-125 transition-opacity duration-1000 opacity-0" />
+    <!-- Fondo desenfocado doble buffer para fundido cruzado real -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
+      <img id="backdropBlurA" alt="" class="absolute inset-0 w-full h-full object-cover blur-3xl scale-125 transition-opacity duration-[1200ms] ease-in-out opacity-0" />
+      <img id="backdropBlurB" alt="" class="absolute inset-0 w-full h-full object-cover blur-3xl scale-125 transition-opacity duration-[1200ms] ease-in-out opacity-0" />
     </div>
 
-    <!-- Canvas de estrellas y nieve sutil (30 FPS) -->
+    <!-- Aura cálida respirando detrás de la escena -->
+    <div id="cinemaAura" class="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-1000 cinema-aura"></div>
+
+    <!-- Destello sutil cinematográfico (light leak dorado/rosado) en cambios de capítulo y foto -->
+    <div id="lightSweep" class="pointer-events-none fixed inset-0 z-[24] overflow-hidden opacity-0" aria-hidden="true">
+      <div id="lightSweepBeam" class="absolute -inset-y-1/4 -left-1/2 w-[55%] bg-gradient-to-r from-transparent via-[#FDE68A]/30 via-55% to-transparent blur-2xl"></div>
+    </div>
+
+    <!-- Velo sutil de transición entre capítulos -->
+    <div id="transitionVeil" class="pointer-events-none fixed inset-0 z-[21] bg-[radial-gradient(circle_at_center,rgba(253,230,138,0.14),rgba(19,7,21,0.55))] opacity-0 transition-opacity duration-500" aria-hidden="true"></div>
+
+    <!-- Canvas de estrellas, nieve y chispas en transiciones (30 FPS) -->
     <canvas id="cinemaParticlesCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+
+    <!-- Intertítulo cinematográfico breve entre capítulos -->
+    <div
+      id="chapterInterlude"
+      class="pointer-events-none fixed inset-0 z-[25] flex items-center justify-center px-6 opacity-0 invisible"
+      aria-hidden="true"
+    >
+      <div class="absolute inset-0 bg-[#0B0510]/70 backdrop-blur-md"></div>
+      <div id="interludeCard" class="relative z-10 text-center max-w-xl space-y-3">
+        <span
+          id="interludeLabel"
+          class="inline-block px-3.5 py-1 rounded-full bg-dorado-300/15 border border-dorado-300/45 text-[11px] font-semibold uppercase tracking-[0.26em] text-dorado-300"
+        ></span>
+        <div class="flex items-center justify-center gap-3 py-0.5">
+          <span id="interludeLine" class="block h-px w-24 sm:w-36 bg-gradient-to-r from-transparent via-dorado-300 to-transparent origin-center"></span>
+        </div>
+        <h3 id="interludeTitle" class="font-serif text-3xl sm:text-5xl font-bold text-cream-50 tracking-tight leading-tight drop-shadow-[0_6px_28px_rgba(253,230,138,0.22)]"></h3>
+        <p id="interludeDate" class="font-serif italic text-sm sm:text-lg text-rosepastel-200/90"></p>
+      </div>
+    </div>
 
     <!-- Audio ambiental opcional (piano navideño del proyecto) -->
     <audio id="pianoAudio" loop preload="none">
@@ -264,7 +296,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     <!-- PANTALLA DE INICIO (Cortina) -->
     <section
       id="introStage"
-      class="relative z-30 flex-grow flex flex-col items-center justify-center px-5 text-center transition-opacity duration-700"
+      class="relative z-30 flex-grow flex flex-col items-center justify-center px-5 text-center transition-all duration-700 ease-out"
     >
       <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-xs font-semibold uppercase tracking-widest mb-5 backdrop-blur-sm">
         <span>🎄</span>
@@ -322,30 +354,30 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     <!-- ESCENARIO PRINCIPAL DE LA PELÍCULA -->
     <main
       id="movieStage"
-      class="hidden opacity-0 relative z-20 flex-grow w-full max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-col items-center justify-center transition-opacity duration-700 overflow-y-auto"
+      class="hidden opacity-0 scale-[1.02] relative z-20 flex-grow w-full max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-col items-center justify-center transition-all duration-700 ease-out overflow-y-auto"
     >
       <!-- Vista PRÓLOGO (Capítulo 0) -->
       <div id="prologueView" class="hidden w-full max-w-2xl text-center space-y-6 my-auto">
-        <span id="prologueDate" class="inline-block px-4 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-xs sm:text-sm text-dorado-300 font-semibold tracking-widest uppercase">
+        <span id="prologueDate" class="prologue-item inline-block px-4 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-xs sm:text-sm text-dorado-300 font-semibold tracking-widest uppercase">
           1 ago → 24 dic 2026
         </span>
-        <h2 class="font-serif text-4xl sm:text-6xl font-bold text-cream-50 leading-tight">
+        <h2 class="prologue-item font-serif text-4xl sm:text-6xl font-bold text-cream-50 leading-tight drop-shadow-[0_4px_24px_rgba(253,230,138,0.18)]" style="--delay: 110ms;">
           Para Ninoska
         </h2>
-        <p class="font-serif italic text-lg sm:text-2xl text-rosepastel-200 max-w-lg mx-auto">
+        <p class="prologue-item font-serif italic text-lg sm:text-2xl text-rosepastel-200 max-w-lg mx-auto" style="--delay: 240ms;">
           «Todo empezó con una conversación cualquiera… y terminó siendo mi historia favorita.»
         </p>
 
         <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-md mx-auto">
-          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div class="prologue-item prologue-stat rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm" style="--delay: 360ms;">
             <span id="counterMsgs" class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">0</span>
             <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Mensajes</span>
           </div>
-          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div class="prologue-item prologue-stat rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm" style="--delay: 480ms;">
             <span id="counterDays" class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">0</span>
             <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Días</span>
           </div>
-          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div class="prologue-item prologue-stat rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm" style="--delay: 600ms;">
             <span class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">∞</span>
             <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Sonrisas</span>
           </div>
@@ -354,27 +386,41 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
 
       <!-- Vista CAPÍTULOS 1–8 -->
       <div id="sceneView" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center my-auto">
-        <!-- Columna de foto con efecto Ken Burns -->
+        <!-- Columna de foto con doble buffer y efecto Ken Burns -->
         <div class="lg:col-span-6 flex flex-col items-center justify-center">
-          <figure class="relative w-full max-w-sm lg:max-w-md bg-white/95 p-2.5 sm:p-3 pb-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-dorado-300/50">
-            <div class="relative w-full h-[32dvh] sm:h-[38dvh] lg:h-[52dvh] bg-[#160A15] rounded-xl overflow-hidden flex items-center justify-center">
-              <img
-                id="scenePhotoImg"
-                src=""
-                alt=""
-                class="max-h-full max-w-full w-auto h-auto object-contain ken-burns-a transition-opacity duration-500"
-              />
-            </div>
-            <figcaption id="scenePhotoCaption" class="text-center font-handwriting text-lg sm:text-xl text-vino-800 pt-2.5 px-2 leading-snug"></figcaption>
-          </figure>
+          <div id="polaroidShell" class="relative w-full max-w-sm lg:max-w-md">
+            <!-- Aura cálida especial del epílogo -->
+            <div id="epilogueHalo" class="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-dorado-300/30 via-rosepastel-400/25 to-dorado-300/20 blur-2xl opacity-0 transition-opacity duration-1000"></div>
+            <figure id="scenePolaroidFrame" class="relative w-full bg-white/95 p-2.5 sm:p-3 pb-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-dorado-300/50 transition-shadow duration-700">
+              <div class="relative w-full h-[32dvh] sm:h-[38dvh] lg:h-[52dvh] bg-[#160A15] rounded-xl overflow-hidden flex items-center justify-center">
+                <img
+                  id="scenePhotoA"
+                  alt=""
+                  class="scene-photo-layer opacity-0"
+                />
+                <img
+                  id="scenePhotoB"
+                  alt=""
+                  class="scene-photo-layer opacity-0"
+                />
+                <!-- Brillo sutil de paso entre fotos -->
+                <div id="photoFlashSheen" class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-[#FFF7ED]/25 to-transparent opacity-0"></div>
+                <!-- Barra sutil de duración de foto (visible solo cuando hay >1 foto en el capítulo) -->
+                <div id="photoBeatTrack" class="hidden pointer-events-none absolute bottom-0 inset-x-0 h-[3px] bg-black/35">
+                  <div id="photoBeatFill" class="h-full bg-gradient-to-r from-rosepastel-300 via-dorado-300 to-white/90" style="width: 0%;"></div>
+                </div>
+              </div>
+              <figcaption id="scenePhotoCaption" class="text-center font-handwriting text-lg sm:text-xl text-vino-800 pt-2.5 px-2 leading-snug"></figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Columna de narrativa y burbujas reales -->
         <div class="lg:col-span-6 flex flex-col justify-center space-y-4 px-1">
-          <div class="text-center lg:text-left">
-            <span id="sceneDateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-[11px] font-semibold uppercase tracking-widest mb-2"></span>
-            <h2 id="sceneTitle" class="font-serif text-2xl sm:text-4xl font-bold text-cream-50 leading-tight"></h2>
-            <p id="sceneSubtitle" class="font-serif italic text-sm sm:text-lg text-rosepastel-200/90 mt-1 leading-snug"></p>
+          <div id="sceneHeaderWrap" class="text-center lg:text-left">
+            <span id="sceneDateBadge" class="scene-copy-item inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-[11px] font-semibold uppercase tracking-widest mb-2" style="--delay: 0ms;"></span>
+            <h2 id="sceneTitle" class="scene-copy-item font-serif text-2xl sm:text-4xl font-bold text-cream-50 leading-tight" style="--delay: 100ms;"></h2>
+            <p id="sceneSubtitle" class="scene-copy-item font-serif italic text-sm sm:text-lg text-rosepastel-200/90 mt-1 leading-snug" style="--delay: 200ms;"></p>
           </div>
 
           <div id="sceneBubblesWrap" class="space-y-2.5 min-h-[120px] sm:min-h-[160px] flex flex-col justify-center"></div>
@@ -477,27 +523,257 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   </div>
 </Layout>
 
-<style>
-  @keyframes kenBurnsA {
-    0% { transform: scale(1.0) translate(0, 0); }
-    100% { transform: scale(1.07) translate(-0.8%, -0.8%); }
+<style is:global>
+  /* Aura respirando de fondo */
+  #historiaRoot .cinema-aura {
+    background:
+      radial-gradient(circle at 22% 28%, rgba(205, 86, 106, 0.22), transparent 46%),
+      radial-gradient(circle at 78% 72%, rgba(253, 230, 138, 0.14), transparent 48%);
+    animation: historiaAuraPulse 8s ease-in-out infinite alternate;
   }
-  @keyframes kenBurnsB {
-    0% { transform: scale(1.07) translate(0.8%, -0.4%); }
-    100% { transform: scale(1.0) translate(-0.4%, 0.6%); }
+  @keyframes historiaAuraPulse {
+    0% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.45; }
+    100% { transform: scale(1.08) translate3d(0, -1.5%, 0); opacity: 0.78; }
   }
-  .ken-burns-a {
-    animation: kenBurnsA 9s ease-in-out forwards;
+
+  /* Destello diagonal cinematográfico (light leak) */
+  @keyframes historiaLightSweepFull {
+    0% { transform: translate3d(-45%, 0, 0) skewX(-20deg); opacity: 0; }
+    30% { opacity: 0.9; }
+    100% { transform: translate3d(320%, 0, 0) skewX(-20deg); opacity: 0; }
   }
-  .ken-burns-b {
-    animation: kenBurnsB 9s ease-in-out forwards;
+  @keyframes historiaLightSweepSoft {
+    0% { transform: translate3d(-45%, 0, 0) skewX(-20deg); opacity: 0; }
+    35% { opacity: 0.45; }
+    100% { transform: translate3d(320%, 0, 0) skewX(-20deg); opacity: 0; }
   }
-  @keyframes bubbleIn {
-    0% { opacity: 0; transform: translateY(10px) scale(0.97); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+  #historiaRoot #lightSweep.sweep-full {
+    opacity: 1;
   }
-  .bubble-anim {
-    animation: bubbleIn 0.45s ease-out forwards;
+  #historiaRoot #lightSweep.sweep-full #lightSweepBeam {
+    animation: historiaLightSweepFull 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot #lightSweep.sweep-soft {
+    opacity: 1;
+  }
+  #historiaRoot #lightSweep.sweep-soft #lightSweepBeam {
+    animation: historiaLightSweepSoft 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Intertítulo de capítulo */
+  @keyframes historiaInterludeBackdrop {
+    0% { opacity: 0; visibility: visible; }
+    18% { opacity: 1; visibility: visible; }
+    68% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  @keyframes historiaInterludeCard {
+    0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.95); filter: blur(6px); }
+    24% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    68% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.015); filter: blur(0); }
+    100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(1.03); filter: blur(5px); }
+  }
+  @keyframes historiaInterludeLine {
+    0% { transform: scaleX(0); opacity: 0; }
+    30% { transform: scaleX(1); opacity: 1; }
+    72% { transform: scaleX(1); opacity: 0.9; }
+    100% { transform: scaleX(1.35); opacity: 0; }
+  }
+  #historiaRoot #chapterInterlude.is-active {
+    animation: historiaInterludeBackdrop 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot #chapterInterlude.is-active #interludeCard {
+    animation: historiaInterludeCard 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot #chapterInterlude.is-active #interludeLine {
+    animation: historiaInterludeLine 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Doble buffer de fotos (cero pantallazo negro, preserve object-contain) */
+  #historiaRoot .scene-photo-layer {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity, filter;
+    filter: blur(0px);
+  }
+  #historiaRoot .scene-photo-layer.is-exiting {
+    opacity: 0 !important;
+    filter: blur(5px);
+  }
+  #historiaRoot .scene-photo-layer.is-active {
+    opacity: 1;
+    filter: blur(0px);
+  }
+
+  /* Destello sutil sobre el marco de la foto */
+  @keyframes historiaPhotoSheen {
+    0% { opacity: 0; transform: translate3d(-30%, 0, 0); }
+    35% { opacity: 0.8; }
+    100% { opacity: 0; transform: translate3d(30%, 0, 0); }
+  }
+  #historiaRoot #photoFlashSheen.is-flashing {
+    animation: historiaPhotoSheen 0.85s ease-out forwards;
+  }
+
+  /* 4 variantes Ken Burns rotativas */
+  @keyframes kenBurnsZoomIn {
+    0% { transform: scale(1.0) translate3d(0, 0, 0); }
+    100% { transform: scale(1.075) translate3d(-0.6%, -0.6%, 0); }
+  }
+  @keyframes kenBurnsZoomOut {
+    0% { transform: scale(1.08) translate3d(0.6%, -0.4%, 0); }
+    100% { transform: scale(1.0) translate3d(-0.4%, 0.4%, 0); }
+  }
+  @keyframes kenBurnsPanLeft {
+    0% { transform: scale(1.05) translate3d(1.4%, 0, 0); }
+    100% { transform: scale(1.06) translate3d(-1.4%, -0.4%, 0); }
+  }
+  @keyframes kenBurnsPanRight {
+    0% { transform: scale(1.05) translate3d(-1.4%, 0.3%, 0); }
+    100% { transform: scale(1.06) translate3d(1.4%, -0.3%, 0); }
+  }
+  #historiaRoot .kb-0 { animation: kenBurnsZoomIn 10s ease-in-out forwards; }
+  #historiaRoot .kb-1 { animation: kenBurnsZoomOut 10s ease-in-out forwards; }
+  #historiaRoot .kb-2 { animation: kenBurnsPanLeft 10s ease-in-out forwards; }
+  #historiaRoot .kb-3 { animation: kenBurnsPanRight 10s ease-in-out forwards; }
+
+  /* Entrada escalonada de la Polaroid por capítulo */
+  @keyframes historiaPolaroidEnterLeft {
+    0% { opacity: 0; transform: translate3d(-22px, 18px, 0) rotate(-3deg) scale(0.94); filter: blur(4px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-0.6deg) scale(1); filter: blur(0); }
+  }
+  @keyframes historiaPolaroidEnterRight {
+    0% { opacity: 0; transform: translate3d(22px, 18px, 0) rotate(3deg) scale(0.94); filter: blur(4px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0.6deg) scale(1); filter: blur(0); }
+  }
+  #historiaRoot #scenePolaroidFrame.polaroid-enter-a {
+    animation: historiaPolaroidEnterLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot #scenePolaroidFrame.polaroid-enter-b {
+    animation: historiaPolaroidEnterRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Resplandor especial del epílogo */
+  @keyframes historiaHaloPulse {
+    0% { opacity: 0.55; transform: scale(0.98); }
+    100% { opacity: 0.95; transform: scale(1.03); }
+  }
+  #historiaRoot #epilogueHalo.is-on {
+    opacity: 1;
+    animation: historiaHaloPulse 3.6s ease-in-out infinite alternate;
+  }
+
+  /* Pie de foto suave */
+  @keyframes historiaCaptionIn {
+    0% { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+  #historiaRoot #scenePhotoCaption.caption-enter {
+    animation: historiaCaptionIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Entrada escalonada de textos (prólogo y cabecera de capítulo) */
+  @keyframes historiaCopyReveal {
+    0% { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(5px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+  #historiaRoot .scene-copy-enter .scene-copy-item {
+    opacity: 0;
+    animation: historiaCopyReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards;
+  }
+  #historiaRoot .prologue-enter .prologue-item {
+    opacity: 0;
+    animation: historiaCopyReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards;
+  }
+  #historiaRoot .prologue-stat {
+    transition: transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+  }
+  #historiaRoot .prologue-enter .prologue-stat {
+    box-shadow: 0 0 28px rgba(253, 230, 138, 0.08);
+  }
+
+  /* Burbujas direccionales reales y notas */
+  @keyframes historiaBubbleLeft {
+    0% { opacity: 0; transform: translate3d(-18px, 12px, 0) scale(0.94); filter: blur(3px); }
+    65% { opacity: 1; transform: translate3d(2px, -1px, 0) scale(1.01); filter: blur(0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  }
+  @keyframes historiaBubbleRight {
+    0% { opacity: 0; transform: translate3d(18px, 12px, 0) scale(0.94); filter: blur(3px); }
+    65% { opacity: 1; transform: translate3d(-2px, -1px, 0) scale(1.01); filter: blur(0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  }
+  @keyframes historiaBubbleNote {
+    0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); filter: blur(4px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  }
+  #historiaRoot .bubble-in-left {
+    animation: historiaBubbleLeft 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot .bubble-in-right {
+    animation: historiaBubbleRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #historiaRoot .bubble-in-note {
+    animation: historiaBubbleNote 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Indicador de "escribiendo..." animado */
+  @keyframes historiaTypingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  #historiaRoot .typing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    animation: historiaTypingBounce 1s ease-in-out infinite;
+  }
+  #historiaRoot .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+  #historiaRoot .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+  /* Entrada de botones del epílogo */
+  #historiaRoot #epilogueActions.actions-enter {
+    animation: historiaCopyReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Respeto a movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    #historiaRoot .cinema-aura,
+    #historiaRoot #lightSweep.sweep-full #lightSweepBeam,
+    #historiaRoot #lightSweep.sweep-soft #lightSweepBeam,
+    #historiaRoot #epilogueHalo.is-on,
+    #historiaRoot .kb-0,
+    #historiaRoot .kb-1,
+    #historiaRoot .kb-2,
+    #historiaRoot .kb-3,
+    #historiaRoot .typing-dot {
+      animation: none !important;
+    }
+    #historiaRoot .scene-photo-layer,
+    #historiaRoot #backdropBlurA,
+    #historiaRoot #backdropBlurB {
+      transition-duration: 0.35s !important;
+      filter: none !important;
+    }
+    #historiaRoot .scene-copy-enter .scene-copy-item,
+    #historiaRoot .prologue-enter .prologue-item,
+    #historiaRoot #scenePolaroidFrame.polaroid-enter-a,
+    #historiaRoot #scenePolaroidFrame.polaroid-enter-b,
+    #historiaRoot .bubble-in-left,
+    #historiaRoot .bubble-in-right,
+    #historiaRoot .bubble-in-note {
+      filter: none !important;
+      transform: none !important;
+      animation-duration: 0.35s !important;
+    }
   }
 </style>
 
@@ -546,8 +822,17 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   const startBtn = document.getElementById('startMovieBtn');
   const replayBtn = document.getElementById('replayMovieBtn');
 
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
   const chapterBgGrad = document.getElementById('chapterBgGrad');
-  const backdropBlurImg = document.getElementById('backdropBlurImg') as HTMLImageElement | null;
+  const backdropBlurA = document.getElementById('backdropBlurA') as HTMLImageElement | null;
+  const backdropBlurB = document.getElementById('backdropBlurB') as HTMLImageElement | null;
+  const lightSweep = document.getElementById('lightSweep');
+  const transitionVeil = document.getElementById('transitionVeil');
+  const chapterInterlude = document.getElementById('chapterInterlude');
+  const interludeLabel = document.getElementById('interludeLabel');
+  const interludeTitle = document.getElementById('interludeTitle');
+  const interludeDate = document.getElementById('interludeDate');
   const topChapterPill = document.getElementById('topChapterPill');
 
   const prologueView = document.getElementById('prologueView');
@@ -555,8 +840,15 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   const counterDays = document.getElementById('counterDays');
 
   const sceneView = document.getElementById('sceneView');
-  const scenePhotoImg = document.getElementById('scenePhotoImg') as HTMLImageElement | null;
+  const scenePolaroidFrame = document.getElementById('scenePolaroidFrame');
+  const epilogueHalo = document.getElementById('epilogueHalo');
+  const scenePhotoA = document.getElementById('scenePhotoA') as HTMLImageElement | null;
+  const scenePhotoB = document.getElementById('scenePhotoB') as HTMLImageElement | null;
+  const photoFlashSheen = document.getElementById('photoFlashSheen');
+  const photoBeatTrack = document.getElementById('photoBeatTrack');
+  const photoBeatFill = document.getElementById('photoBeatFill');
   const scenePhotoCaption = document.getElementById('scenePhotoCaption');
+  const sceneHeaderWrap = document.getElementById('sceneHeaderWrap');
   const sceneDateBadge = document.getElementById('sceneDateBadge');
   const sceneTitle = document.getElementById('sceneTitle');
   const sceneSubtitle = document.getElementById('sceneSubtitle');
@@ -587,10 +879,125 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   let started = false;
   let lastFrameMs = 0;
   let activeChapterId = -1;
+  let hasRenderedOnce = false;
   let activePhotoKey = '';
   let renderedBubbleCount = -1;
+  let activeTypingKey = '';
   let celebrationFired = false;
-  let kbToggle = false;
+  let kbIndex = 0;
+  let photoSlotToggle = false;
+  let backdropSlotToggle = false;
+  let activeBackdropSrc = '';
+  let interludeTimer: number | null = null;
+  let sweepTimer: number | null = null;
+  let veilTimer: number | null = null;
+  let sheenTimer: number | null = null;
+  let burstTriggerFn: ((intensity?: number) => void) | null = null;
+
+  const TYPING_LEAD_SEC = 1.05;
+
+  function triggerAnimRestart(el: HTMLElement | null, classNames: string | string[]) {
+    if (!el) return;
+    const list = Array.isArray(classNames) ? classNames : [classNames];
+    list.forEach((c) => el.classList.remove(c));
+    void el.offsetWidth;
+    list.forEach((c) => el.classList.add(c));
+  }
+
+  function triggerLightSweep(full: boolean) {
+    if (prefersReducedMotion || !lightSweep) return;
+    lightSweep.classList.remove('sweep-full', 'sweep-soft');
+    void lightSweep.offsetWidth;
+    lightSweep.classList.add(full ? 'sweep-full' : 'sweep-soft');
+    if (sweepTimer) window.clearTimeout(sweepTimer);
+    sweepTimer = window.setTimeout(() => {
+      lightSweep.classList.remove('sweep-full', 'sweep-soft');
+    }, full ? 1200 : 1000);
+  }
+
+  function triggerTransitionVeil() {
+    if (!transitionVeil) return;
+    transitionVeil.style.opacity = '1';
+    if (veilTimer) window.clearTimeout(veilTimer);
+    veilTimer = window.setTimeout(() => {
+      transitionVeil.style.opacity = '0';
+    }, 340);
+  }
+
+  function triggerPhotoSheen() {
+    if (prefersReducedMotion || !photoFlashSheen) return;
+    triggerAnimRestart(photoFlashSheen, 'is-flashing');
+    if (sheenTimer) window.clearTimeout(sheenTimer);
+    sheenTimer = window.setTimeout(() => {
+      photoFlashSheen.classList.remove('is-flashing');
+    }, 900);
+  }
+
+  function showChapterInterlude(ch: ChapterItem) {
+    if (!chapterInterlude || ch.isPrologue) return;
+    if (interludeLabel) interludeLabel.textContent = ch.isEpilogue ? '✨ Epílogo' : ch.label;
+    if (interludeTitle) interludeTitle.textContent = ch.title;
+    if (interludeDate) interludeDate.textContent = ch.date;
+
+    chapterInterlude.classList.remove('is-active');
+    void chapterInterlude.offsetWidth;
+    chapterInterlude.classList.add('is-active');
+
+    if (interludeTimer) window.clearTimeout(interludeTimer);
+    interludeTimer = window.setTimeout(() => {
+      chapterInterlude.classList.remove('is-active');
+    }, 1350);
+  }
+
+  function swapBackdropPhoto(src: string) {
+    if (!backdropBlurA || !backdropBlurB) return;
+    if (!src) {
+      backdropBlurA.style.opacity = '0';
+      backdropBlurB.style.opacity = '0';
+      activeBackdropSrc = '';
+      return;
+    }
+    if (src === activeBackdropSrc) return;
+    activeBackdropSrc = src;
+    backdropSlotToggle = !backdropSlotToggle;
+    const incoming = backdropSlotToggle ? backdropBlurA : backdropBlurB;
+    const outgoing = backdropSlotToggle ? backdropBlurB : backdropBlurA;
+    incoming.src = src;
+    requestAnimationFrame(() => {
+      incoming.style.opacity = '1';
+      outgoing.style.opacity = '0';
+    });
+  }
+
+  function swapForegroundPhoto(src: string, caption: string) {
+    if (!scenePhotoA || !scenePhotoB) return;
+    photoSlotToggle = !photoSlotToggle;
+    const incoming = photoSlotToggle ? scenePhotoA : scenePhotoB;
+    const outgoing = photoSlotToggle ? scenePhotoB : scenePhotoA;
+
+    const kbClass = `kb-${kbIndex % 4}`;
+    kbIndex += 1;
+
+    incoming.src = src;
+    incoming.alt = caption;
+    incoming.classList.remove('is-exiting', 'is-active', 'kb-0', 'kb-1', 'kb-2', 'kb-3');
+    void incoming.offsetWidth;
+    incoming.classList.add(kbClass);
+
+    requestAnimationFrame(() => {
+      incoming.classList.add('is-active');
+      incoming.style.zIndex = '2';
+      outgoing.style.zIndex = '1';
+      outgoing.classList.remove('is-active');
+      outgoing.classList.add('is-exiting');
+    });
+
+    if (scenePhotoCaption) {
+      scenePhotoCaption.textContent = caption;
+      triggerAnimRestart(scenePhotoCaption, 'caption-enter');
+    }
+    triggerPhotoSheen();
+  }
 
   function formatTime(sec: number) {
     const s = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
@@ -700,7 +1107,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   function renderBubbleHTML(b: BubbleItem) {
     if (b.who === 'ninoska') {
       return `
-        <div class="bubble-anim flex justify-start">
+        <div class="bubble-in-left flex justify-start">
           <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white/95 text-[#3D2329] px-4 py-2.5 shadow-lg border border-rosepastel-200/80">
             <span class="block text-[10px] font-semibold uppercase tracking-wider text-rosepastel-500 mb-0.5">Ninoska</span>
             <p class="font-serif text-sm sm:text-base leading-snug">${b.text}</p>
@@ -710,7 +1117,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     }
     if (b.who === 'zeta') {
       return `
-        <div class="bubble-anim flex justify-end">
+        <div class="bubble-in-right flex justify-end">
           <div class="max-w-[88%] rounded-2xl rounded-br-sm bg-gradient-to-br from-vino-700 to-vino-900 text-cream-50 px-4 py-2.5 shadow-lg border border-dorado-300/35">
             <span class="block text-[10px] font-semibold uppercase tracking-wider text-dorado-300/90 mb-0.5 text-right">Yo</span>
             <p class="font-serif text-sm sm:text-base leading-snug">${b.text}</p>
@@ -719,9 +1126,34 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       `;
     }
     return `
-      <div class="bubble-anim flex justify-center lg:justify-start">
+      <div class="bubble-in-note flex justify-center lg:justify-start">
         <div class="max-w-[95%] rounded-2xl bg-dorado-300/15 text-dorado-300 px-4 py-2 border border-dorado-300/35 backdrop-blur-sm">
           <p class="font-serif italic text-sm sm:text-base leading-snug text-center lg:text-left">${b.text}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTypingHTML(who: string) {
+    if (who === 'ninoska') {
+      return `
+        <div id="activeTypingBubble" class="bubble-in-left flex justify-start">
+          <div class="rounded-2xl rounded-bl-sm bg-white/90 px-4 py-3 shadow-md border border-rosepastel-200/80 flex items-center gap-1.5">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-rosepastel-500 mr-1">Ninoska</span>
+            <span class="typing-dot bg-rosepastel-500"></span>
+            <span class="typing-dot bg-rosepastel-500"></span>
+            <span class="typing-dot bg-rosepastel-500"></span>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div id="activeTypingBubble" class="bubble-in-right flex justify-end">
+        <div class="rounded-2xl rounded-br-sm bg-gradient-to-br from-vino-700/95 to-vino-900/95 px-4 py-3 shadow-md border border-dorado-300/35 flex items-center gap-1.5">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-dorado-300/90 mr-1">Yo</span>
+          <span class="typing-dot bg-dorado-300"></span>
+          <span class="typing-dot bg-dorado-300"></span>
+          <span class="typing-dot bg-dorado-300"></span>
         </div>
       </div>
     `;
@@ -730,6 +1162,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   function fireCelebration() {
     if (celebrationFired) return;
     celebrationFired = true;
+    burstTriggerFn?.(1.6);
     confetti({
       particleCount: 95,
       spread: 80,
@@ -750,8 +1183,11 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     const chDur = ch.end - ch.start;
 
     if (ch.id !== activeChapterId) {
+      const isInitialPrologue = !hasRenderedOnce && ch.id === 0;
+      hasRenderedOnce = true;
       activeChapterId = ch.id;
       renderedBubbleCount = -1;
+      activeTypingKey = '';
       activePhotoKey = '';
 
       if (topChapterPill) topChapterPill.textContent = `${ch.label} • ${ch.date}`;
@@ -760,10 +1196,18 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
         chapterBgGrad.className = `pointer-events-none absolute inset-0 bg-gradient-to-b ${ch.accent} transition-all duration-1000`;
       }
 
+      if (!isInitialPrologue) {
+        triggerLightSweep(true);
+        triggerTransitionVeil();
+        burstTriggerFn?.(ch.isEpilogue ? 1.3 : 0.9);
+      }
+
       if (ch.isPrologue) {
         prologueView?.classList.remove('hidden');
         sceneView?.classList.add('hidden');
-        if (backdropBlurImg) backdropBlurImg.style.opacity = '0';
+        epilogueHalo?.classList.remove('is-on');
+        swapBackdropPhoto('');
+        triggerAnimRestart(prologueView, 'prologue-enter');
       } else {
         prologueView?.classList.add('hidden');
         sceneView?.classList.remove('hidden');
@@ -771,7 +1215,22 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
         if (sceneTitle) sceneTitle.textContent = ch.title;
         if (sceneSubtitle) sceneSubtitle.textContent = ch.subtitle;
         if (sceneBubblesWrap) sceneBubblesWrap.innerHTML = '';
-        if (epilogueActions) epilogueActions.classList.add('hidden');
+        if (epilogueActions) {
+          epilogueActions.classList.add('hidden');
+          epilogueActions.classList.remove('actions-enter');
+        }
+        if (ch.isEpilogue) {
+          epilogueHalo?.classList.add('is-on');
+        } else {
+          epilogueHalo?.classList.remove('is-on');
+        }
+        if (clamped < TOTAL_DURATION) {
+          showChapterInterlude(ch);
+        }
+        triggerAnimRestart(sceneHeaderWrap, 'scene-copy-enter');
+        scenePolaroidFrame?.classList.remove('polaroid-enter-a', 'polaroid-enter-b');
+        void scenePolaroidFrame?.offsetWidth;
+        scenePolaroidFrame?.classList.add(ch.id % 2 === 1 ? 'polaroid-enter-a' : 'polaroid-enter-b');
       }
     }
 
@@ -783,56 +1242,80 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       return;
     }
 
-    // Foto activa con cambio suave y efecto Ken Burns
-    if (ch.photos && ch.photos.length > 0 && scenePhotoImg) {
+    // Foto activa con doble buffer real, Ken Burns rotativo y progreso de foto
+    if (ch.photos && ch.photos.length > 0) {
       const beatDur = chDur / ch.photos.length;
       const pIdx = Math.min(ch.photos.length - 1, Math.floor(localSec / beatDur));
       const photo = ch.photos[pIdx];
       const key = `${ch.id}-${pIdx}`;
+      if (ch.photos.length > 1) {
+        photoBeatTrack?.classList.remove('hidden');
+        const beatPct = Math.min(100, Math.max(0, ((localSec - pIdx * beatDur) / beatDur) * 100));
+        if (photoBeatFill) photoBeatFill.style.width = `${beatPct.toFixed(1)}%`;
+      } else {
+        photoBeatTrack?.classList.add('hidden');
+      }
       if (key !== activePhotoKey) {
+        const isFirstPhotoOfChapter = activePhotoKey === '';
         activePhotoKey = key;
-        kbToggle = !kbToggle;
-        scenePhotoImg.style.opacity = '0';
-        window.setTimeout(() => {
-          scenePhotoImg.src = photo.src;
-          scenePhotoImg.alt = photo.caption;
-          scenePhotoImg.classList.remove('ken-burns-a', 'ken-burns-b');
-          void scenePhotoImg.offsetWidth;
-          scenePhotoImg.classList.add(kbToggle ? 'ken-burns-a' : 'ken-burns-b');
-          scenePhotoImg.style.opacity = '1';
-        }, 140);
-        if (scenePhotoCaption) scenePhotoCaption.textContent = photo.caption;
-        if (backdropBlurImg) {
-          backdropBlurImg.src = photo.src;
-          backdropBlurImg.style.opacity = '1';
+        swapForegroundPhoto(photo.src, photo.caption);
+        swapBackdropPhoto(photo.src);
+        if (!isFirstPhotoOfChapter) {
+          triggerLightSweep(false);
+          burstTriggerFn?.(0.45);
         }
       }
     }
 
-    // Burbujas animadas progresivas
+    // Burbujas animadas progresivas + indicador de "escribiendo..."
     if (sceneBubblesWrap && ch.bubbles) {
       const visible = ch.bubbles.filter((b) => localSec >= b.at);
-      if (visible.length !== renderedBubbleCount) {
+      const nextBubble = ch.bubbles[visible.length];
+      let nextTypingKey = '';
+      if (nextBubble && (nextBubble.who === 'ninoska' || nextBubble.who === 'zeta')) {
+        const prevAt = visible.length > 0 ? visible[visible.length - 1].at : 0;
+        const dynamicLead = Math.min(TYPING_LEAD_SEC, Math.max(0.45, (nextBubble.at - prevAt) * 0.45));
+        if (localSec >= nextBubble.at - dynamicLead && localSec < nextBubble.at) {
+          nextTypingKey = `${ch.id}-${visible.length}`;
+        }
+      }
+
+      if (visible.length !== renderedBubbleCount || nextTypingKey !== activeTypingKey) {
+        const prevTyping = document.getElementById('activeTypingBubble');
         if (visible.length < renderedBubbleCount || renderedBubbleCount === -1) {
           sceneBubblesWrap.innerHTML = visible.map(renderBubbleHTML).join('');
-        } else {
+        } else if (visible.length > renderedBubbleCount) {
+          prevTyping?.remove();
           for (let i = renderedBubbleCount; i < visible.length; i++) {
             sceneBubblesWrap.insertAdjacentHTML('beforeend', renderBubbleHTML(visible[i]));
           }
+        } else if (!nextTypingKey && prevTyping) {
+          prevTyping.remove();
         }
+
+        if (nextTypingKey && nextTypingKey !== activeTypingKey && nextBubble) {
+          document.getElementById('activeTypingBubble')?.remove();
+          sceneBubblesWrap.insertAdjacentHTML('beforeend', renderTypingHTML(nextBubble.who));
+        }
+
         renderedBubbleCount = visible.length;
+        activeTypingKey = nextTypingKey;
       }
     }
 
-    if (ch.isEpilogue && localSec >= 12) {
-      epilogueActions?.classList.remove('hidden');
+    if (ch.isEpilogue && localSec >= 12 && epilogueActions?.classList.contains('hidden')) {
+      epilogueActions.classList.remove('hidden');
+      triggerAnimRestart(epilogueActions, 'actions-enter');
     }
 
     if (clamped >= TOTAL_DURATION) {
       isPlaying = false;
       if (playPauseBtn) playPauseBtn.textContent = '↻';
       fireCelebration();
-      epilogueActions?.classList.remove('hidden');
+      if (epilogueActions?.classList.contains('hidden')) {
+        epilogueActions.classList.remove('hidden');
+        triggerAnimRestart(epilogueActions, 'actions-enter');
+      }
     }
   }
 
@@ -850,6 +1333,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     elapsedSec = 0;
     celebrationFired = false;
     activeChapterId = -1;
+    hasRenderedOnce = false;
     isPlaying = true;
     if (playPauseBtn) playPauseBtn.textContent = '⏸';
     ytCommand('seekTo', [0, true]);
@@ -875,20 +1359,23 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     lastFrameMs = performance.now();
     celebrationFired = false;
 
-    introStage?.classList.add('opacity-0', 'pointer-events-none');
+    triggerLightSweep(true);
+    burstTriggerFn?.(1.1);
+
+    introStage?.classList.add('opacity-0', 'pointer-events-none', '-translate-y-3', 'scale-[0.98]');
     window.setTimeout(() => {
       introStage?.classList.add('hidden');
       movieStage?.classList.remove('hidden');
       movieControls?.classList.remove('hidden');
       requestAnimationFrame(() => {
-        movieStage?.classList.remove('opacity-0');
+        movieStage?.classList.remove('opacity-0', 'scale-[1.02]');
       });
-    }, 350);
+      renderAt(0);
+    }, 380);
 
     if (soundMode === 'youtube') {
       setYtDockVisible(true);
     }
-    renderAt(0);
     syncAudioPlayback();
   });
 
@@ -931,7 +1418,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     }
   });
 
-  // Canvas de estrellas y nieve sutil a 30 FPS
+  // Canvas de estrellas, nieve sutil y chispas de transición a 30 FPS
   const canvas = document.getElementById('cinemaParticlesCanvas') as HTMLCanvasElement | null;
   const ctx = canvas?.getContext('2d') || null;
   if (canvas && ctx) {
@@ -954,25 +1441,85 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       phase: Math.random() * Math.PI * 2
     }));
 
+    interface BurstSpark {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      r: number;
+      life: number;
+      maxLife: number;
+      gold: boolean;
+    }
+    const bursts: BurstSpark[] = [];
+    let speedBoost = 0;
+
+    burstTriggerFn = (intensity = 1) => {
+      if (prefersReducedMotion) return;
+      speedBoost = Math.min(2.2, speedBoost + intensity * 1.15);
+      const n = Math.round((window.innerWidth < 768 ? 14 : 24) * intensity);
+      const cx = w * 0.5;
+      const cy = h * 0.46;
+      for (let i = 0; i < n; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * (3.8 * intensity);
+        bursts.push({
+          x: cx + (Math.random() - 0.5) * w * 0.32,
+          y: cy + (Math.random() - 0.5) * h * 0.24,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 0.6,
+          r: 1.4 + Math.random() * 2.8,
+          life: 0,
+          maxLife: 0.8 + Math.random() * 0.9,
+          gold: i % 3 !== 0
+        });
+      }
+      if (bursts.length > 110) bursts.splice(0, bursts.length - 110);
+    };
+
     let lastDraw = 0;
     const draw = (now: number) => {
       requestAnimationFrame(draw);
       if (now - lastDraw < 33) return;
+      const dt = lastDraw ? Math.min(0.1, (now - lastDraw) / 1000) : 0.033;
       lastDraw = now;
       const t = now / 1000;
+      speedBoost = Math.max(0, speedBoost - dt * 1.4);
+
       ctx.clearRect(0, 0, w, h);
       for (const p of pts) {
-        p.y += p.vy;
+        p.y += p.vy * (1 + speedBoost);
         if (p.y > h + 6) {
           p.y = -6;
           p.x = Math.random() * w;
         }
         const a = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.phase));
         ctx.fillStyle = p.gold
-          ? `rgba(253, 230, 138, ${a.toFixed(2)})`
+          ? `rgba(253, 230, 138, ${Math.min(1, a + speedBoost * 0.12).toFixed(2)})`
           : `rgba(255, 253, 245, ${(a * 0.7).toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(p.x + Math.sin(t * 0.6 + p.phase) * 0.5, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const s = bursts[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy *= 0.96;
+        const p = s.life / s.maxLife;
+        const alpha = (1 - p) * 0.85;
+        ctx.fillStyle = s.gold
+          ? `rgba(253, 230, 138, ${alpha.toFixed(2)})`
+          : `rgba(249, 168, 212, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * (1 - p * 0.45), 0, Math.PI * 2);
         ctx.fill();
       }
     };
