@@ -1,0 +1,549 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+---
+
+<Layout title="Mi voz y tu última nota | Día 24 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div
+    id="ultimaNotaRoot"
+    translate="no"
+    class="notranslate requires-calendar-auth min-h-dvh w-full flex flex-col relative overflow-x-hidden bg-[#160B10] text-[#FBF4E8]"
+  >
+    <!-- Fondo nocturno cálido -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(128,42,67,0.38)_0%,_rgba(30,13,20,0.94)_58%,_#11070B_100%)]"></div>
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-[#D4AF37]/10 blur-[120px]"></div>
+      <div class="absolute bottom-0 right-1/4 w-[380px] h-[380px] rounded-full bg-[#C96B84]/10 blur-[110px]"></div>
+    </div>
+
+    <!-- Barra superior -->
+    <header class="relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
+      <a
+        href="/dia/24"
+        class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs sm:text-sm font-medium text-[#F8EBD4] backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span class="hidden sm:inline">Volver al Día 24</span>
+        <span class="sm:hidden">Día 24</span>
+      </a>
+
+      <span class="px-3.5 py-1.5 rounded-full bg-[#2B121C]/75 border border-[#E6C875]/35 text-[11px] sm:text-xs font-serif tracking-wide text-[#F5D98B] backdrop-blur-md">
+        Nochebuena • Para guardar
+      </span>
+
+      <a
+        href="/historia"
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs text-[#F8EBD4] backdrop-blur-md transition"
+      >
+        <span>🎬</span>
+        <span class="hidden sm:inline">Historia</span>
+      </a>
+    </header>
+
+    <main class="relative z-10 flex-grow w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+      <!-- Encabezado -->
+      <div class="text-center max-w-xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6C875]/15 border border-[#E6C875]/40 text-[#F3D587] text-[11px] font-semibold uppercase tracking-[0.2em] mb-3">
+          <span>🎙️</span>
+          <span>Cierre de Nochebuena</span>
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFF6E5] leading-tight">
+          Mi voz… y tu última nota
+        </h1>
+        <p class="mt-2 font-serif italic text-base sm:text-lg text-[#EAD4BC]/85 leading-relaxed">
+          Un rinconcito tranquilo para escucharme de viva voz y, si te nace, dejarme unas palabras antes de cerrar diciembre.
+        </p>
+      </div>
+
+      <!-- SECCIÓN 1: REPRODUCTOR DE AUDIO CON VINILO (#2) -->
+      <section class="relative rounded-3xl p-[1px] bg-gradient-to-br from-[#E6C875]/55 via-[#8E324D]/35 to-[#E6C875]/35 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+        <div class="rounded-[23px] bg-gradient-to-b from-[#2B101A]/95 to-[#1B0910]/95 backdrop-blur-md p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row items-center gap-7 sm:gap-9">
+            <!-- Disco de vinilo + brazo -->
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 shrink-0 flex items-center justify-center">
+              <!-- Halo pulsante cuando reproduce -->
+              <div
+                id="vinylHalo"
+                class="absolute inset-0 rounded-full bg-[#E6C875]/10 blur-xl opacity-0 transition-opacity duration-500"
+              ></div>
+
+              <!-- Disco -->
+              <div
+                id="vinylDisc"
+                class="vinyl-disc relative w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-[#E6C875]/30 shadow-[0_14px_34px_rgba(0,0,0,0.65)] flex items-center justify-center"
+              >
+                <div class="absolute inset-3 rounded-full border border-white/5"></div>
+                <div class="absolute inset-6 rounded-full border border-white/5"></div>
+                <div class="absolute inset-9 rounded-full border border-white/5"></div>
+                <div class="absolute inset-12 rounded-full border border-white/5"></div>
+
+                <!-- Etiqueta central -->
+                <div class="relative w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-br from-[#7B2841] to-[#3B1020] border-2 border-[#E6C875]/70 flex flex-col items-center justify-center text-center shadow-inner">
+                  <span class="font-serif text-[10px] tracking-widest uppercase text-[#F3D587]">Para</span>
+                  <span class="font-handwriting text-lg leading-none text-[#FFF6E5]">Ninoska</span>
+                  <span class="absolute w-2.5 h-2.5 rounded-full bg-[#160B10] border border-[#E6C875]/50"></span>
+                </div>
+              </div>
+
+              <!-- Brazo / aguja del tocadiscos -->
+              <div id="vinylArm" class="vinyl-arm pointer-events-none" aria-hidden="true">
+                <div class="vinyl-arm-pivot"></div>
+                <div class="vinyl-arm-rod"></div>
+                <div class="vinyl-arm-head"></div>
+              </div>
+            </div>
+
+            <!-- Controles y subtítulo emocional -->
+            <div class="w-full flex-1 text-center md:text-left space-y-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[#E9C974] font-semibold">
+                  Audio para ti
+                </span>
+                <h2 class="mt-1 font-serif text-2xl sm:text-[1.7rem] font-bold text-[#FFF6E5]">
+                  Una nota en mi voz
+                </h2>
+                <p id="audioSubtitle" class="mt-1.5 text-sm text-[#EAD4BC]/80 leading-relaxed">
+                  Ponte los audífonos o bájale al ruido de afuera… esto te lo quería decir yo mismo, sin filtros.
+                </p>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div class="space-y-1.5">
+                <div
+                  id="audioSeekTrack"
+                  class="relative h-2 w-full rounded-full bg-white/10 overflow-hidden cursor-pointer border border-[#E6C875]/20"
+                  role="slider"
+                  aria-label="Progreso del audio"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  tabindex="0"
+                >
+                  <div
+                    id="audioSeekFill"
+                    class="h-full w-0 rounded-full bg-gradient-to-r from-[#C9A455] via-[#F2DC9B] to-[#E6C875] transition-[width] duration-150"
+                  ></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-[#EAD4BC]/65 font-mono">
+                  <span id="audioCurrentTime">0:00</span>
+                  <span id="audioDuration">--:--</span>
+                </div>
+              </div>
+
+              <!-- Botones de reproducción -->
+              <div class="flex items-center justify-center md:justify-start gap-3 pt-1">
+                <button
+                  id="audioRewindBtn"
+                  type="button"
+                  class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs font-semibold text-[#F8EBD4] transition cursor-pointer"
+                  title="Retroceder 10 segundos"
+                >
+                  -10
+                </button>
+                <button
+                  id="audioPlayBtn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#E6C875] via-[#F2DC9B] to-[#D9B154] text-[#35111D] font-semibold text-sm shadow-[0_10px_28px_rgba(230,200,117,0.28)] hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                >
+                  <span id="audioPlayIcon">▶</span>
+                  <span id="audioPlayText">Escuchar audio</span>
+                </button>
+                <button
+                  id="audioForwardBtn"
+                  type="button"
+                  class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs font-semibold text-[#F8EBD4] transition cursor-pointer"
+                  title="Adelantar 10 segundos"
+                >
+                  +10
+                </button>
+              </div>
+
+              <!-- Aviso discreto si el archivo aún no está subido -->
+              <div
+                id="audioMissingBanner"
+                class="hidden rounded-2xl border border-[#E6C875]/30 bg-white/5 px-4 py-3 text-xs text-[#F3DFC4]/85 leading-relaxed"
+              >
+                Este audio se está terminando de guardar para ti. Vuelve en un momentito 🎙️
+              </div>
+
+              <audio id="voiceAudio" preload="metadata">
+                <source src="/audio/nochebuena.mp3" type="audio/mpeg" />
+                <source src="/audio/nochebuena.m4a" type="audio/mp4" />
+                <source src="/audio/nochebuena.ogg" type="audio/ogg" />
+              </audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: BUZÓN FINAL MINIMALISTA (#5) -->
+      <section class="relative rounded-3xl p-[1px] bg-gradient-to-br from-[#C96B84]/45 via-[#E6C875]/30 to-[#8E324D]/40 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <div class="rounded-[23px] bg-gradient-to-b from-[#2A101A]/95 to-[#1B0910]/95 backdrop-blur-md p-6 sm:p-8">
+          <div class="text-center max-w-lg mx-auto mb-6">
+            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-[#E9C974] font-semibold">
+              <span>✉️</span>
+              <span>Opcional • Buzón final</span>
+            </span>
+            <h2 class="mt-1.5 font-serif text-2xl sm:text-3xl font-bold text-[#FFF6E5]">
+              Tu última nota para mí
+            </h2>
+            <p class="mt-2 font-serif italic text-sm sm:text-base text-[#EAD4BC]/85 leading-relaxed">
+              No hace falta escribir mucho ni responder nada en especial. Si después de ver el cuento y nuestra historia te nace dejarme unas últimas palabras, las voy a guardar con mucho cariño.
+            </p>
+          </div>
+
+          <!-- Formulario -->
+          <form id="finalNoteForm" class="max-w-xl mx-auto space-y-4">
+            <div class="relative">
+              <textarea
+                id="finalNoteInput"
+                rows="5"
+                maxlength="2000"
+                placeholder="Escribe aquí lo que te nazca decirme… (solo si quieres)"
+                class="w-full rounded-2xl border border-[#E6C875]/30 bg-[#14080D]/80 px-4 py-3.5 font-serif text-base sm:text-lg text-[#FFF6E5] placeholder:text-[#EAD4BC]/35 focus:outline-none focus:ring-2 focus:ring-[#E6C875]/55 focus:border-[#E6C875]/60 resize-y leading-relaxed"
+              ></textarea>
+              <span
+                id="finalNoteCount"
+                class="absolute bottom-3 right-3.5 text-[11px] text-[#EAD4BC]/45 font-mono pointer-events-none"
+              >
+                0 / 2000
+              </span>
+            </div>
+
+            <p id="finalNoteError" class="hidden text-center text-xs text-rose-300 font-medium"></p>
+
+            <div class="flex justify-center">
+              <button
+                id="finalNoteSubmitBtn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E6C875] via-[#F2DC9B] to-[#D9B154] text-[#35111D] font-semibold text-sm sm:text-base shadow-[0_10px_28px_rgba(230,200,117,0.26)] hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-50"
+              >
+                <span>Dejar mi nota</span>
+                <span>💌</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmación al enviar -->
+          <div id="finalNoteSuccess" class="hidden max-w-md mx-auto text-center py-4 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#E6C875]/15 border border-[#E6C875]/50 flex items-center justify-center text-xl">
+              💌
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#FFF6E5]">
+              Nota guardada
+            </h3>
+            <p id="finalNoteSuccessMsg" class="font-serif italic text-base text-[#EAD4BC]/88 leading-relaxed">
+              Gracias por dejarme tus palabras… las guardo con todo mi cariño ❤️.
+            </p>
+            <button
+              id="writeAnotherNoteBtn"
+              type="button"
+              class="text-xs text-[#E9C974] underline underline-offset-4 hover:text-[#FFF6E5] transition cursor-pointer"
+            >
+              Escribir otra nota
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acceso rápido al resto del Día 24 -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pb-4">
+        <a
+          href="/cuento"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/8 hover:bg-white/14 border border-[#E6C875]/25 text-xs text-[#F8EBD4] transition"
+        >
+          <span>📖</span>
+          <span>Volver al cuento</span>
+        </a>
+        <a
+          href="/historia"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/8 hover:bg-white/14 border border-[#E6C875]/25 text-xs text-[#F8EBD4] transition"
+        >
+          <span>🎬</span>
+          <span>Ver nuestra historia</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="relative z-10 pb-5 text-center text-[11px] text-[#EAD4BC]/45 font-serif italic">
+      Feliz Nochebuena, Ninoska ✨
+    </footer>
+  </div>
+
+  <style>
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #161215 0px,
+          #161215 2px,
+          #21181C 3px,
+          #120E10 4.5px
+        );
+      animation: vinylSpin 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.is-playing {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-arm {
+      position: absolute;
+      top: 10px;
+      right: 4px;
+      width: 44px;
+      height: 112px;
+      transform-origin: 28px 12px;
+      transform: rotate(-18deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vinyl-arm.is-playing {
+      transform: rotate(12deg);
+    }
+
+    .vinyl-arm-pivot {
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #F2DC9B 0%, #9E7C31 70%, #4A3815 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .vinyl-arm-rod {
+      position: absolute;
+      top: 18px;
+      right: 14px;
+      width: 3px;
+      height: 78px;
+      background: linear-gradient(180deg, #E6C875, #9E8342);
+      border-radius: 9999px;
+      transform: rotate(10deg);
+      transform-origin: top center;
+    }
+
+    .vinyl-arm-head {
+      position: absolute;
+      bottom: 8px;
+      right: 22px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #F5D98B, #7B2841);
+      transform: rotate(16deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl-disc {
+        animation: none !important;
+      }
+      .vinyl-arm {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    // --- Reproductor de voz ---
+    const audio = document.getElementById('voiceAudio') as HTMLAudioElement | null;
+    const playBtn = document.getElementById('audioPlayBtn') as HTMLButtonElement | null;
+    const playIcon = document.getElementById('audioPlayIcon');
+    const playText = document.getElementById('audioPlayText');
+    const rewindBtn = document.getElementById('audioRewindBtn');
+    const forwardBtn = document.getElementById('audioForwardBtn');
+    const seekTrack = document.getElementById('audioSeekTrack');
+    const seekFill = document.getElementById('audioSeekFill');
+    const currentTimeEl = document.getElementById('audioCurrentTime');
+    const durationEl = document.getElementById('audioDuration');
+    const missingBanner = document.getElementById('audioMissingBanner');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const vinylArm = document.getElementById('vinylArm');
+    const vinylHalo = document.getElementById('vinylHalo');
+
+    let audioAvailable = true;
+
+    function formatTime(sec: number): string {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function setPlayingVisual(playing: boolean) {
+      vinylDisc?.classList.toggle('is-playing', playing);
+      vinylArm?.classList.toggle('is-playing', playing);
+      if (vinylHalo) vinylHalo.style.opacity = playing ? '1' : '0';
+      if (playIcon) playIcon.textContent = playing ? '⏸' : '▶';
+      if (playText) playText.textContent = playing ? 'Pausar audio' : 'Escuchar audio';
+    }
+
+    function markAudioUnavailable() {
+      audioAvailable = false;
+      setPlayingVisual(false);
+      missingBanner?.classList.remove('hidden');
+      if (playBtn) playBtn.disabled = true;
+      if (playText) playText.textContent = 'Audio en camino';
+    }
+
+    // Verificar si alguna de las rutas de audio existe
+    (async () => {
+      const candidates = ['/audio/nochebuena.mp3', '/audio/nochebuena.m4a', '/audio/nochebuena.ogg'];
+      let found = false;
+      for (const src of candidates) {
+        try {
+          const res = await fetch(src, { method: 'HEAD' });
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && !ct.includes('text/html')) {
+            found = true;
+            break;
+          }
+        } catch {}
+      }
+      if (!found) {
+        markAudioUnavailable();
+      }
+    })();
+
+    audio?.addEventListener('loadedmetadata', () => {
+      if (durationEl) durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio?.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      if (seekFill) seekFill.style.width = `${pct}%`;
+      if (seekTrack) seekTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio?.addEventListener('play', () => setPlayingVisual(true));
+    audio?.addEventListener('pause', () => setPlayingVisual(false));
+    audio?.addEventListener('ended', () => setPlayingVisual(false));
+
+    playBtn?.addEventListener('click', () => {
+      if (!audio || !audioAvailable) return;
+      if (audio.paused) {
+        audio.play().catch(() => markAudioUnavailable());
+      } else {
+        audio.pause();
+      }
+    });
+
+    rewindBtn?.addEventListener('click', () => {
+      if (!audio || !audioAvailable) return;
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+
+    forwardBtn?.addEventListener('click', () => {
+      if (!audio || !audioAvailable || !Number.isFinite(audio.duration)) return;
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+    });
+
+    seekTrack?.addEventListener('click', (e) => {
+      if (!audio || !audioAvailable || !Number.isFinite(audio.duration)) return;
+      const rect = seekTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    // --- Buzón final ---
+    const form = document.getElementById('finalNoteForm') as HTMLFormElement | null;
+    const input = document.getElementById('finalNoteInput') as HTMLTextAreaElement | null;
+    const countEl = document.getElementById('finalNoteCount');
+    const errorEl = document.getElementById('finalNoteError');
+    const submitBtn = document.getElementById('finalNoteSubmitBtn') as HTMLButtonElement | null;
+    const successBox = document.getElementById('finalNoteSuccess');
+    const successMsg = document.getElementById('finalNoteSuccessMsg');
+    const writeAnotherBtn = document.getElementById('writeAnotherNoteBtn');
+
+    const LOCAL_KEY = 'advent_final_note_sent';
+
+    input?.addEventListener('input', () => {
+      if (countEl) countEl.textContent = `${input.value.length} / 2000`;
+      errorEl?.classList.add('hidden');
+    });
+
+    if (localStorage.getItem(LOCAL_KEY) === 'true') {
+      form?.classList.add('hidden');
+      successBox?.classList.remove('hidden');
+    }
+
+    writeAnotherBtn?.addEventListener('click', () => {
+      successBox?.classList.add('hidden');
+      form?.classList.remove('hidden');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      if (countEl) countEl.textContent = '0 / 2000';
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        if (errorEl) {
+          errorEl.textContent = 'Escribe unas palabritas antes de enviarla.';
+          errorEl.classList.remove('hidden');
+        }
+        input.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Guardando...';
+      }
+      errorEl?.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/final-note', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            note_text: text,
+            device_info: navigator.userAgent.slice(0, 240)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'No se pudo guardar tu nota.');
+        }
+        if (data.demo && successMsg) {
+          successMsg.textContent = data.message;
+        } else {
+          localStorage.setItem(LOCAL_KEY, 'true');
+        }
+        form.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+      } catch (err: any) {
+        if (errorEl) {
+          errorEl.textContent = err?.message || 'Error de conexión. Inténtalo de nuevo.';
+          errorEl.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Dejar mi nota</span><span>💌</span>';
+        }
+      }
+    });
+  </script>
+</Layout>

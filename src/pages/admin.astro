@@ -8,6 +8,7 @@ const isAuthed = isAdminAuthenticated(Astro.cookies);
 
 let responses: any[] = [];
 let wishes: any[] = [];
+let finalNotes: any[] = [];
 let answeredCount = 0;
 let answeredDaysSet = new Set<number>();
 let dbError = null;
@@ -33,6 +34,16 @@ if (isAuthed && sql) {
       `;
     } catch {
       wishes = [];
+    }
+
+    try {
+      finalNotes = await sql`
+        SELECT id, note_text, device_info, created_at
+        FROM advent_final_notes
+        ORDER BY created_at DESC;
+      `;
+    } catch {
+      finalNotes = [];
     }
   } catch (err: any) {
     console.error('Error fetching admin data:', err);
@@ -170,6 +181,34 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
             );
           })}
         </div>
+      </div>
+
+      <!-- Buzón Final del Día 24 (/ultima-nota) -->
+      <div class="bg-white/90 border border-dorado-300/80 rounded-3xl p-6 shadow-romantic mb-8">
+        <h2 class="text-xl font-serif font-bold text-vino-800 mb-4 flex items-center gap-2">
+          <span>✉️</span>
+          <span>Buzón Final (Día 24 — /ultima-nota)</span>
+        </h2>
+
+        {finalNotes.length === 0 ? (
+          <p class="text-sm text-neutral-500 italic">
+            Aún no ha dejado su última nota en el buzón del Día 24.
+          </p>
+        ) : (
+          <div class="space-y-4">
+            {finalNotes.map((n) => (
+              <div class="p-5 rounded-2xl border border-dorado-300/70 bg-gradient-to-br from-cream-50 to-rosepastel-50/50 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 border-b border-rosepastel-100 pb-2">
+                  <span class="font-semibold text-vino-800">Nota final #{n.id}</span>
+                  <span>
+                    {new Date(n.created_at).toLocaleString('es-NI', { dateStyle: 'medium', timeStyle: 'short' })}
+                  </span>
+                </div>
+                <p class="font-serif text-base sm:text-lg text-[#3D2329] leading-relaxed whitespace-pre-line">{n.note_text}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <!-- Formulario de Deseos del Día 15 (/sobre) -->

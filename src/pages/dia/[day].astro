@@ -439,6 +439,32 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
             </div>
           )}
 
+          {dayNum === 24 && (
+            <div class="mb-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <a
+                href="/cuento"
+                class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/90 hover:bg-white border border-dorado-300/70 text-xs sm:text-sm font-semibold text-vino-800 shadow-sm transition hover:-translate-y-0.5"
+              >
+                <span>📖</span>
+                <span>1. Nuestro cuento</span>
+              </a>
+              <a
+                href="/historia"
+                class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/90 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-semibold text-vino-800 shadow-sm transition hover:-translate-y-0.5"
+              >
+                <span>🎬</span>
+                <span>2. Nuestra historia</span>
+              </a>
+              <a
+                href="/ultima-nota"
+                class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/90 hover:bg-white border border-rosepastel-200 text-xs sm:text-sm font-semibold text-vino-800 shadow-sm transition hover:-translate-y-0.5"
+              >
+                <span>🎙️</span>
+                <span>3. Mi voz y tu nota</span>
+              </a>
+            </div>
+          )}
+
           <!-- PREGUNTA DEL DÍA (OBLIGATORIA PARA DESBLOQUEAR EL SIGUIENTE DÍA) -->
           <section class="bg-rosepastel-50/90 border border-rosepastel-200 rounded-2xl p-5 sm:p-6 mb-7">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
