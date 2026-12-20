@@ -1,0 +1,983 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const YOUTUBE_ID = 'lF3bG6UsJno'; // Piter-G | Ni mil palabras (Prod. por Piter-G)
+
+const chapters = [
+  {
+    id: 0,
+    start: 0,
+    end: 20,
+    date: '1 ago → 24 dic 2026',
+    label: 'Prólogo',
+    title: 'Para Ninoska — Nuestra historia',
+    subtitle: 'Lo que comenzó como un saludo cualquiera terminó convirtiéndose en mi capítulo favorito.',
+    isPrologue: true,
+    accent: 'from-[#2A0E20] via-[#130715] to-[#08040C]',
+    photos: [],
+    bubbles: []
+  },
+  {
+    id: 1,
+    start: 20,
+    end: 46,
+    date: '1 de agosto de 2026',
+    label: 'Cap. 1',
+    title: 'El primer capítulo',
+    subtitle: 'Entre stickers robados, anime y una sonrisa que se quedó.',
+    accent: 'from-[#2B1224] via-[#160A19] to-[#09040E]',
+    photos: [
+      { src: '/images/honey/c8fb1a88d0a24ed7ab3f89d554cc50de.webp', caption: 'Cómo empezó todo ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'ninoska', text: 'Me gustó. Quiero más, mándalos 😂' },
+      { at: 6, who: 'zeta', text: 'Mi sticker… ratera 😅' },
+      { at: 10, who: 'ninoska', text: 'Yo soy de la coquita… y también miro anime' },
+      { at: 14, who: 'zeta', text: 'Amo el Monster blanco… y cuando se toman de la mano me emociono 🙈' },
+      { at: 19, who: 'ninoska', text: 'Buen detective… pero malo para enamorar 😂' }
+    ]
+  },
+  {
+    id: 2,
+    start: 46,
+    end: 70,
+    date: '8 de agosto de 2026',
+    label: 'Cap. 2',
+    title: 'El pequeño secreto',
+    subtitle: 'Dos fechas para celebrar la suerte de que existas.',
+    accent: 'from-[#281326] via-[#150A17] to-[#08040C]',
+    photos: [
+      { src: '/images/honey/IMG-20260909-WA0050.jpg', caption: 'Un secreto guardado con cariño ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: '¿A poco es tu cumpleaños y no me dijiste?' },
+      { at: 7, who: 'ninoska', text: 'Nací el 6 de agosto… pero legalmente estoy el 6 de diciembre jaja' },
+      { at: 12, who: 'zeta', text: 'Premio doble: doble festejo y doble regalo 😂' },
+      { at: 17, who: 'ninoska', text: 'Pero no lo cuentes… es un pequeño secreto' }
+    ]
+  },
+  {
+    id: 3,
+    start: 70,
+    end: 96,
+    date: '29 ago — Septiembre',
+    label: 'Cap. 3',
+    title: 'Cuando empezó a ser verdad',
+    subtitle: '9,526 mensajes en septiembre… y ya no había vuelta atrás.',
+    accent: 'from-[#331322] via-[#170914] to-[#09040C]',
+    photos: [
+      { src: '/images/honey/IMG_20260924_170008.jpg', caption: 'Poneloya, 24 de septiembre' },
+      { src: '/images/honey/IMG_20260924_174712.jpg', caption: 'El cielo de la costa y tu sonrisa ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: 'Porque sí me gustas 🫢' },
+      { at: 7, who: 'zeta', text: 'Me debes un beso en el cachete 🫢' },
+      { at: 13, who: 'zeta', text: 'Hermosa… quedas totalmente perdonada por linda 🥰' },
+      { at: 19, who: 'note', text: '9,526 mensajes en un solo mes ✨' }
+    ]
+  },
+  {
+    id: 4,
+    start: 96,
+    end: 124,
+    date: 'Septiembre — Octubre',
+    label: 'Cap. 4',
+    title: 'Nuestro primer beso y los atardeceres',
+    subtitle: 'La foto que quedó pendiente junto a la moto y tardes donde el mundo se calló.',
+    accent: 'from-[#361620] via-[#1A0B14] to-[#0A040C]',
+    photos: [
+      { src: '/images/honey/IMG-20260930-WA0075.jpg', caption: 'La promesa antes de subir a la moto' },
+      { src: '/images/honey/IMG_20261010_172127.jpg', caption: '10 de octubre • Un segundo en cámara lenta' },
+      { src: '/images/honey/IMG_20261010_172234.jpg', caption: 'Donde sobran todas las palabras' },
+      { src: '/images/honey/IMG_20261017_190343_988.jpg', caption: '17 de octubre • Cerquita de ti ✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'note', text: 'La cámara no alcanzó a capturar aquel primer beso…' },
+      { at: 9, who: 'note', text: 'Pero desde entonces cada atardecer contigo se quedó guardado en mí.' },
+      { at: 18, who: 'note', text: 'Bastaba estar cerca para que todo afuera dejara de importar ❤️' }
+    ]
+  },
+  {
+    id: 5,
+    start: 124,
+    end: 150,
+    date: '5 de noviembre de 2026',
+    label: 'Cap. 5',
+    title: 'Cuando lo dijimos sin miedo',
+    subtitle: 'Ese día las palabras dejaron de esconderse.',
+    accent: 'from-[#381326] via-[#1A0918] to-[#09040D]',
+    photos: [
+      { src: '/images/honey/IMG_20261010_172204.jpg', caption: 'Contigo aprendí a querer bonito ❤️' }
+    ],
+    bubbles: [
+      { at: 2, who: 'ninoska', text: 'Y x cierto sí me gustas un montón… y creo q llegué a sentir más q solo eso…' },
+      { at: 10, who: 'ninoska', text: 'Cuídate ranita 🙃' },
+      { at: 16, who: 'zeta', text: 'No olvides que te amo…' }
+    ]
+  },
+  {
+    id: 6,
+    start: 150,
+    end: 176,
+    date: '6 de diciembre de 2026',
+    label: 'Cap. 6',
+    title: 'Tu domingo de cumpleaños',
+    subtitle: 'Arcos, risas tímidas, batidos de pitaya y la paz de tenerte cerca.',
+    accent: 'from-[#3A1624] via-[#1A0B16] to-[#09040C]',
+    photos: [
+      { src: '/images/cumple/01-almuerzo.jpg', caption: '13:18 • La primera sonrisa' },
+      { src: '/images/cumple/02-beso-almuerzo.jpg', caption: '13:19 • Tu mano en mi mejilla' },
+      { src: '/images/cumple/03-arcos.jpg', caption: '16:24 • Bajo los arcos' },
+      { src: '/images/cumple/04-risa-timida.jpg', caption: '16:45 • Esa risa tuya que te da pena' },
+      { src: '/images/cumple/07-pitaya.jpg', caption: '16:47 • Batidos de pitaya' },
+      { src: '/images/cumple/08-beso-pitaya.jpg', caption: '16:48 • El mejor cierre del domingo' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: 'Feliz cumpleaños a la princesita más bella que mis ojos han tenido el privilegio de contemplar ❤️' },
+      { at: 14, who: 'note', text: 'Un domingo sencillo que se quedó a vivir en mí para siempre ✨' }
+    ]
+  },
+  {
+    id: 7,
+    start: 176,
+    end: 202,
+    date: '10 — 14 de diciembre',
+    label: 'Cap. 7',
+    title: 'Un universo y un eclipse',
+    subtitle: 'Aunque me digas cursi mil veces, contigo me sale natural.',
+    accent: 'from-[#1F1233] via-[#120A22] to-[#06030C]',
+    photos: [
+      { src: '/images/cumple/universo-tierra.jpg', caption: 'Mi lugar favorito del cosmos 🌍✨' }
+    ],
+    bubbles: [
+      { at: 2, who: 'zeta', text: 'Soy capaz de crear hasta un universo y regalártelo en tus manos 🥹' },
+      { at: 7, who: 'ninoska', text: 'Awww como que andamos muy cursiiii' },
+      { at: 12, who: 'ninoska', text: 'Gracias x todo lo lindo q sos 🫶' },
+      { at: 17, who: 'zeta', text: 'El sol y la luna… cuando pueden verse aunque sea unos segundos, a eso le llamamos eclipse' }
+    ]
+  },
+  {
+    id: 8,
+    start: 202,
+    end: 225,
+    date: '18 — 24 de diciembre',
+    label: 'Epílogo',
+    title: 'Feliz Nochebuena, mi princesita',
+    subtitle: 'De aquel primer sticker hasta este abrazo en diciembre, cada día valió la pena.',
+    isEpilogue: true,
+    accent: 'from-[#3B1322] via-[#1B0A16] to-[#08030A]',
+    photos: [
+      { src: '/images/honey/IMG_20261218_140600.jpg', caption: '18 de diciembre • Así de cerca se siente bien' },
+      { src: '/images/honey/IMG_20261017_190357_286.jpg', caption: 'Gracias por ser mi historia favorita ❤️🎄' }
+    ],
+    bubbles: [
+      { at: 2, who: 'note', text: '22,413 mensajes. Cientos de risas. Un diciembre que no voy a olvidar.' },
+      { at: 10, who: 'zeta', text: 'Feliz Nochebuena y Feliz Navidad, Ninoska… gracias por existir en mi vida ❤️🎄' }
+    ]
+  }
+];
+
+const TOTAL_DURATION = 225;
+const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p) => p.src))));
+---
+
+<Layout title="Nuestra historia | Día 24 — Nochebuena" hideFooter={true}>
+  <PasswordModal />
+
+  <!-- Precarga inmediata de las 18 fotos -->
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  {allPhotoUrls.map((src) => (
+    <link rel="preload" as="image" href={src} />
+  ))}
+
+  <div class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-hidden bg-[#0B0510] text-cream-50 select-none">
+    <!-- Fondo degradado dinámico por capítulo -->
+    <div id="chapterBgGrad" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2A0E20] via-[#130715] to-[#08040C] transition-all duration-1000"></div>
+
+    <!-- Fondo desenfocado con la foto activa -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
+      <img id="backdropBlurImg" src="/images/honey/IMG_20261218_140600.jpg" alt="" class="w-full h-full object-cover blur-3xl scale-125 transition-opacity duration-1000 opacity-0" />
+    </div>
+
+    <!-- Canvas de estrellas y nieve sutil (30 FPS) -->
+    <canvas id="cinemaParticlesCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+
+    <!-- Audio ambiental opcional (piano navideño del proyecto) -->
+    <audio id="pianoAudio" loop preload="none">
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c0cf60b769.mp3?filename=christmas-piano-126884.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- Barra superior -->
+    <header class="relative z-30 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+      <a
+        href="/dia/24"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-cream-50 backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span class="hidden sm:inline">Volver al Día 24</span>
+        <span class="sm:hidden">Día 24</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <span id="topChapterPill" class="px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-[11px] font-semibold text-dorado-300 backdrop-blur-md">
+          🎬 3:45 • Nochebuena
+        </span>
+        <button
+          id="toggleYtDrawerBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium text-cream-100 backdrop-blur-md transition cursor-pointer"
+          title="Mostrar u ocultar reproductor de YouTube"
+        >
+          <span id="audioTopIcon">🎧</span>
+          <span id="audioTopLabel" class="hidden sm:inline">Ni mil palabras</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Reproductor discreto de YouTube (activado desde botón o visible si se abre) -->
+    <div
+      id="ytPlayerDock"
+      class="fixed top-14 right-3 sm:right-4 z-40 w-[230px] sm:w-[290px] rounded-2xl overflow-hidden border border-dorado-300/45 bg-black/90 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-[-8px]"
+    >
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#1B0B1A] text-[11px] text-dorado-300">
+        <span class="truncate">🎧 Ni mil palabras — Piter-G</span>
+        <button id="hideYtDockBtn" type="button" class="text-cream-100/70 hover:text-white cursor-pointer ml-2">✕</button>
+      </div>
+      <div class="aspect-video w-full">
+        <iframe
+          id="storyYoutubeIframe"
+          src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0&playsinline=1&enablejsapi=1&loop=1&playlist=${YOUTUBE_ID}`}
+          title="Ni mil palabras — Piter-G"
+          loading="eager"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          class="w-full h-full border-0"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE INICIO (Cortina) -->
+    <section
+      id="introStage"
+      class="relative z-30 flex-grow flex flex-col items-center justify-center px-5 text-center transition-opacity duration-700"
+    >
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-xs font-semibold uppercase tracking-widest mb-5 backdrop-blur-sm">
+        <span>🎄</span>
+        <span>Día 24 • Nochebuena</span>
+      </span>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold text-cream-50 tracking-tight leading-tight max-w-2xl mb-3 drop-shadow">
+        Nuestra historia
+      </h1>
+      <p class="font-serif italic text-lg sm:text-2xl text-rosepastel-200 max-w-xl mb-6 leading-relaxed">
+        Del 1 de agosto al 24 de diciembre • Para ti, Ninoska
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-cream-100/80 mb-7">
+        <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">💬 22,413 mensajes</span>
+        <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">📅 145 días</span>
+        <span class="px-3 py-1 rounded-full bg-white/8 border border-white/10">⏱ 3:45 min</span>
+      </div>
+
+      <!-- Selector de banda sonora -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
+        <button
+          type="button"
+          class="sound-pick-btn active px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-dorado-300/25 border-dorado-300 text-dorado-300"
+          data-sound="youtube"
+        >
+          🎧 Ni mil palabras — Piter-G
+        </button>
+        <button
+          type="button"
+          class="sound-pick-btn px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 border-white/20 text-cream-100/80 hover:bg-white/10"
+          data-sound="piano"
+        >
+          🎹 Piano navideño
+        </button>
+        <button
+          type="button"
+          class="sound-pick-btn px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 border-white/20 text-cream-100/80 hover:bg-white/10"
+          data-sound="mute"
+        >
+          🔇 En silencio
+        </button>
+      </div>
+
+      <button
+        id="startMovieBtn"
+        type="button"
+        class="group px-8 py-4 rounded-2xl bg-gradient-to-r from-vino-800 via-rosepastel-500 to-vino-800 hover:brightness-110 text-cream-50 font-serif text-xl sm:text-2xl font-bold shadow-[0_0_35px_rgba(205,86,106,0.45)] border border-dorado-300/50 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-3 cursor-pointer"
+      >
+        <span class="text-xl group-hover:scale-110 transition-transform">▶</span>
+        <span>Comenzar nuestra historia</span>
+      </button>
+    </section>
+
+    <!-- ESCENARIO PRINCIPAL DE LA PELÍCULA -->
+    <main
+      id="movieStage"
+      class="hidden opacity-0 relative z-20 flex-grow w-full max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-col items-center justify-center transition-opacity duration-700 overflow-y-auto"
+    >
+      <!-- Vista PRÓLOGO (Capítulo 0) -->
+      <div id="prologueView" class="hidden w-full max-w-2xl text-center space-y-6 my-auto">
+        <span id="prologueDate" class="inline-block px-4 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-xs sm:text-sm text-dorado-300 font-semibold tracking-widest uppercase">
+          1 ago → 24 dic 2026
+        </span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-bold text-cream-50 leading-tight">
+          Para Ninoska
+        </h2>
+        <p class="font-serif italic text-lg sm:text-2xl text-rosepastel-200 max-w-lg mx-auto">
+          «Todo empezó con una conversación cualquiera… y terminó siendo mi historia favorita.»
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-md mx-auto">
+          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+            <span id="counterMsgs" class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">0</span>
+            <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Mensajes</span>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+            <span id="counterDays" class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">0</span>
+            <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Días</span>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-dorado-300/30 p-3.5 sm:p-4 backdrop-blur-sm">
+            <span class="block font-serif text-2xl sm:text-3xl font-bold text-dorado-300">∞</span>
+            <span class="text-[11px] text-cream-100/75 uppercase tracking-wider">Sonrisas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista CAPÍTULOS 1–8 -->
+      <div id="sceneView" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center my-auto">
+        <!-- Columna de foto con efecto Ken Burns -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center">
+          <figure class="relative w-full max-w-sm lg:max-w-md bg-white/95 p-2.5 sm:p-3 pb-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-dorado-300/50">
+            <div class="relative w-full h-[32dvh] sm:h-[38dvh] lg:h-[52dvh] bg-[#160A15] rounded-xl overflow-hidden flex items-center justify-center">
+              <img
+                id="scenePhotoImg"
+                src=""
+                alt=""
+                class="max-h-full max-w-full w-auto h-auto object-contain ken-burns-a transition-opacity duration-500"
+              />
+            </div>
+            <figcaption id="scenePhotoCaption" class="text-center font-handwriting text-lg sm:text-xl text-vino-800 pt-2.5 px-2 leading-snug"></figcaption>
+          </figure>
+        </div>
+
+        <!-- Columna de narrativa y burbujas reales -->
+        <div class="lg:col-span-6 flex flex-col justify-center space-y-4 px-1">
+          <div class="text-center lg:text-left">
+            <span id="sceneDateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-[11px] font-semibold uppercase tracking-widest mb-2"></span>
+            <h2 id="sceneTitle" class="font-serif text-2xl sm:text-4xl font-bold text-cream-50 leading-tight"></h2>
+            <p id="sceneSubtitle" class="font-serif italic text-sm sm:text-lg text-rosepastel-200/90 mt-1 leading-snug"></p>
+          </div>
+
+          <div id="sceneBubblesWrap" class="space-y-2.5 min-h-[120px] sm:min-h-[160px] flex flex-col justify-center"></div>
+
+          <!-- Botones del epílogo al final -->
+          <div id="epilogueActions" class="hidden pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <button
+              id="replayMovieBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-dorado-300/20 hover:bg-dorado-300/30 border border-dorado-300/60 text-dorado-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              ↻ Ver de nuevo
+            </button>
+            <a
+              href="/dia/24"
+              class="px-5 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-cream-50 text-xs sm:text-sm font-semibold border border-rosepastel-300/30 transition shadow"
+            >
+              Volver al Día 24 para responder →
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- CONTROLES INFERIORES -->
+    <footer
+      id="movieControls"
+      class="hidden relative z-30 w-full max-w-4xl mx-auto px-4 pb-4 pt-2"
+    >
+      <div class="rounded-2xl bg-[#160A19]/88 border border-white/15 backdrop-blur-md px-4 py-3 shadow-2xl space-y-2.5">
+        <!-- Barra de progreso clicable con marcas de capítulos -->
+        <div
+          id="timelineTrack"
+          class="relative w-full h-2.5 rounded-full bg-white/15 cursor-pointer group"
+          role="slider"
+          aria-label="Progreso de la historia"
+          aria-valuemin="0"
+          aria-valuemax={TOTAL_DURATION}
+          aria-valuenow="0"
+          tabindex="0"
+        >
+          <div id="timelineFill" class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-rosepastel-400 via-dorado-300 to-rosepastel-300 transition-[width] duration-100" style="width: 0%;"></div>
+          {chapters.map((ch) => (
+            ch.id > 0 && (
+              <span
+                class="pointer-events-none absolute top-0 bottom-0 w-px bg-black/55"
+                style={`left: ${(ch.start / TOTAL_DURATION) * 100}%`}
+              ></span>
+            )
+          ))}
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <button
+              id="prevChapterBtn"
+              type="button"
+              class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-cream-50 flex items-center justify-center transition cursor-pointer"
+              title="Capítulo anterior"
+            >
+              ⏮
+            </button>
+            <button
+              id="playPauseBtn"
+              type="button"
+              class="w-9 h-9 rounded-full bg-vino-800 hover:bg-vino-700 border border-dorado-300/50 text-cream-50 flex items-center justify-center transition shadow cursor-pointer"
+              title="Reproducir o pausar"
+            >
+              ⏸
+            </button>
+            <button
+              id="nextChapterBtn"
+              type="button"
+              class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-cream-50 flex items-center justify-center transition cursor-pointer"
+              title="Siguiente capítulo"
+            >
+              ⏭
+            </button>
+            <span id="timeDisplay" class="font-mono text-[11px] text-cream-100/80 ml-1">
+              0:00 / 3:45
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="bottomChapterLabel" class="hidden sm:inline text-[11px] text-dorado-300/90 font-medium truncate max-w-[200px]">
+              Prólogo
+            </span>
+            <button
+              id="cycleAudioBtn"
+              type="button"
+              class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] text-cream-100 transition cursor-pointer"
+              title="Cambiar audio"
+            >
+              🎧 YouTube
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  @keyframes kenBurnsA {
+    0% { transform: scale(1.0) translate(0, 0); }
+    100% { transform: scale(1.07) translate(-0.8%, -0.8%); }
+  }
+  @keyframes kenBurnsB {
+    0% { transform: scale(1.07) translate(0.8%, -0.4%); }
+    100% { transform: scale(1.0) translate(-0.4%, 0.6%); }
+  }
+  .ken-burns-a {
+    animation: kenBurnsA 9s ease-in-out forwards;
+  }
+  .ken-burns-b {
+    animation: kenBurnsB 9s ease-in-out forwards;
+  }
+  @keyframes bubbleIn {
+    0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble-anim {
+    animation: bubbleIn 0.45s ease-out forwards;
+  }
+</style>
+
+<script id="historiaPayload" type="application/json" set:html={JSON.stringify({ chapters, TOTAL_DURATION, allPhotoUrls })}></script>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  interface PhotoItem { src: string; caption: string; }
+  interface BubbleItem { at: number; who: string; text: string; }
+  interface ChapterItem {
+    id: number;
+    start: number;
+    end: number;
+    date: string;
+    label: string;
+    title: string;
+    subtitle: string;
+    accent: string;
+    isPrologue?: boolean;
+    isEpilogue?: boolean;
+    photos: PhotoItem[];
+    bubbles: BubbleItem[];
+  }
+
+  const payloadEl = document.getElementById('historiaPayload');
+  const parsedPayload = JSON.parse(payloadEl?.textContent || '{}') as {
+    chapters: ChapterItem[];
+    TOTAL_DURATION: number;
+    allPhotoUrls: string[];
+  };
+  const chapters = parsedPayload.chapters || [];
+  const TOTAL_DURATION = parsedPayload.TOTAL_DURATION || 225;
+  const allPhotoUrls = parsedPayload.allPhotoUrls || [];
+
+  // Precarga silenciosa en memoria
+  allPhotoUrls.forEach((url) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+  });
+
+  const introStage = document.getElementById('introStage');
+  const movieStage = document.getElementById('movieStage');
+  const movieControls = document.getElementById('movieControls');
+  const startBtn = document.getElementById('startMovieBtn');
+  const replayBtn = document.getElementById('replayMovieBtn');
+
+  const chapterBgGrad = document.getElementById('chapterBgGrad');
+  const backdropBlurImg = document.getElementById('backdropBlurImg') as HTMLImageElement | null;
+  const topChapterPill = document.getElementById('topChapterPill');
+
+  const prologueView = document.getElementById('prologueView');
+  const counterMsgs = document.getElementById('counterMsgs');
+  const counterDays = document.getElementById('counterDays');
+
+  const sceneView = document.getElementById('sceneView');
+  const scenePhotoImg = document.getElementById('scenePhotoImg') as HTMLImageElement | null;
+  const scenePhotoCaption = document.getElementById('scenePhotoCaption');
+  const sceneDateBadge = document.getElementById('sceneDateBadge');
+  const sceneTitle = document.getElementById('sceneTitle');
+  const sceneSubtitle = document.getElementById('sceneSubtitle');
+  const sceneBubblesWrap = document.getElementById('sceneBubblesWrap');
+  const epilogueActions = document.getElementById('epilogueActions');
+
+  const timelineTrack = document.getElementById('timelineTrack');
+  const timelineFill = document.getElementById('timelineFill');
+  const timeDisplay = document.getElementById('timeDisplay');
+  const bottomChapterLabel = document.getElementById('bottomChapterLabel');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const prevChapterBtn = document.getElementById('prevChapterBtn');
+  const nextChapterBtn = document.getElementById('nextChapterBtn');
+
+  const pianoAudio = document.getElementById('pianoAudio') as HTMLAudioElement | null;
+  const ytIframe = document.getElementById('storyYoutubeIframe') as HTMLIFrameElement | null;
+  const ytDock = document.getElementById('ytPlayerDock');
+  const toggleYtDrawerBtn = document.getElementById('toggleYtDrawerBtn');
+  const hideYtDockBtn = document.getElementById('hideYtDockBtn');
+  const cycleAudioBtn = document.getElementById('cycleAudioBtn');
+  const audioTopIcon = document.getElementById('audioTopIcon');
+  const audioTopLabel = document.getElementById('audioTopLabel');
+
+  let soundMode = 'youtube'; // 'youtube' | 'piano' | 'mute'
+  let ytDockOpen = false;
+  let elapsedSec = 0;
+  let isPlaying = false;
+  let started = false;
+  let lastFrameMs = 0;
+  let activeChapterId = -1;
+  let activePhotoKey = '';
+  let renderedBubbleCount = -1;
+  let celebrationFired = false;
+  let kbToggle = false;
+
+  function formatTime(sec: number) {
+    const s = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? '0' : ''}${r}`;
+  }
+
+  function ytCommand(func: string, args: unknown[] = []) {
+    if (!ytIframe || !ytIframe.contentWindow) return;
+    try {
+      ytIframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func, args }),
+        '*'
+      );
+    } catch {}
+  }
+
+  function setYtDockVisible(open: boolean) {
+    ytDockOpen = open;
+    if (!ytDock) return;
+    if (open) {
+      ytDock.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-8px]');
+      ytDock.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      ytDock.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-8px]');
+      ytDock.classList.remove('opacity-100', 'translate-y-0');
+    }
+  }
+
+  function applySoundUI() {
+    document.querySelectorAll('.sound-pick-btn').forEach((btn) => {
+      const m = btn.getAttribute('data-sound');
+      if (m === soundMode) {
+        btn.className = 'sound-pick-btn active px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-dorado-300/25 border-dorado-300 text-dorado-300';
+      } else {
+        btn.className = 'sound-pick-btn px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 border-white/20 text-cream-100/80 hover:bg-white/10';
+      }
+    });
+
+    if (soundMode === 'youtube') {
+      if (cycleAudioBtn) cycleAudioBtn.textContent = '🎧 YouTube';
+      if (audioTopIcon) audioTopIcon.textContent = '🎧';
+      if (audioTopLabel) audioTopLabel.textContent = 'Ni mil palabras';
+    } else if (soundMode === 'piano') {
+      if (cycleAudioBtn) cycleAudioBtn.textContent = '🎹 Piano';
+      if (audioTopIcon) audioTopIcon.textContent = '🎹';
+      if (audioTopLabel) audioTopLabel.textContent = 'Piano suave';
+    } else {
+      if (cycleAudioBtn) cycleAudioBtn.textContent = '🔇 Silencio';
+      if (audioTopIcon) audioTopIcon.textContent = '🔇';
+      if (audioTopLabel) audioTopLabel.textContent = 'Silencio';
+    }
+  }
+
+  function syncAudioPlayback() {
+    if (!started || !isPlaying) {
+      pianoAudio?.pause();
+      ytCommand('pauseVideo');
+      return;
+    }
+
+    if (soundMode === 'youtube') {
+      pianoAudio?.pause();
+      ytCommand('playVideo');
+    } else if (soundMode === 'piano') {
+      ytCommand('pauseVideo');
+      if (pianoAudio) {
+        pianoAudio.volume = 0.28;
+        pianoAudio.play().catch(() => {});
+      }
+    } else {
+      pianoAudio?.pause();
+      ytCommand('pauseVideo');
+    }
+  }
+
+  document.querySelectorAll('.sound-pick-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundMode = btn.getAttribute('data-sound') || 'youtube';
+      applySoundUI();
+    });
+  });
+
+  toggleYtDrawerBtn?.addEventListener('click', () => {
+    setYtDockVisible(!ytDockOpen);
+  });
+
+  hideYtDockBtn?.addEventListener('click', () => {
+    setYtDockVisible(false);
+  });
+
+  cycleAudioBtn?.addEventListener('click', () => {
+    soundMode = soundMode === 'youtube' ? 'piano' : (soundMode === 'piano' ? 'mute' : 'youtube');
+    applySoundUI();
+    setYtDockVisible(soundMode === 'youtube');
+    syncAudioPlayback();
+  });
+
+  function getChapterAt(sec: number): ChapterItem {
+    for (let i = chapters.length - 1; i >= 0; i--) {
+      if (sec >= chapters[i].start) return chapters[i];
+    }
+    return chapters[0];
+  }
+
+  function renderBubbleHTML(b: BubbleItem) {
+    if (b.who === 'ninoska') {
+      return `
+        <div class="bubble-anim flex justify-start">
+          <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white/95 text-[#3D2329] px-4 py-2.5 shadow-lg border border-rosepastel-200/80">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-rosepastel-500 mb-0.5">Ninoska</span>
+            <p class="font-serif text-sm sm:text-base leading-snug">${b.text}</p>
+          </div>
+        </div>
+      `;
+    }
+    if (b.who === 'zeta') {
+      return `
+        <div class="bubble-anim flex justify-end">
+          <div class="max-w-[88%] rounded-2xl rounded-br-sm bg-gradient-to-br from-vino-700 to-vino-900 text-cream-50 px-4 py-2.5 shadow-lg border border-dorado-300/35">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-dorado-300/90 mb-0.5 text-right">Yo</span>
+            <p class="font-serif text-sm sm:text-base leading-snug">${b.text}</p>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="bubble-anim flex justify-center lg:justify-start">
+        <div class="max-w-[95%] rounded-2xl bg-dorado-300/15 text-dorado-300 px-4 py-2 border border-dorado-300/35 backdrop-blur-sm">
+          <p class="font-serif italic text-sm sm:text-base leading-snug text-center lg:text-left">${b.text}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function fireCelebration() {
+    if (celebrationFired) return;
+    celebrationFired = true;
+    confetti({
+      particleCount: 95,
+      spread: 80,
+      origin: { y: 0.6 },
+      colors: ['#FDE68A', '#F9A8D4', '#881337', '#FFFFFF']
+    });
+  }
+
+  function renderAt(sec: number) {
+    const clamped = Math.max(0, Math.min(TOTAL_DURATION, sec));
+    const pct = (clamped / TOTAL_DURATION) * 100;
+    if (timelineFill) timelineFill.style.width = `${pct.toFixed(2)}%`;
+    if (timelineTrack) timelineTrack.setAttribute('aria-valuenow', String(Math.floor(clamped)));
+    if (timeDisplay) timeDisplay.textContent = `${formatTime(clamped)} / ${formatTime(TOTAL_DURATION)}`;
+
+    const ch = getChapterAt(clamped);
+    const localSec = clamped - ch.start;
+    const chDur = ch.end - ch.start;
+
+    if (ch.id !== activeChapterId) {
+      activeChapterId = ch.id;
+      renderedBubbleCount = -1;
+      activePhotoKey = '';
+
+      if (topChapterPill) topChapterPill.textContent = `${ch.label} • ${ch.date}`;
+      if (bottomChapterLabel) bottomChapterLabel.textContent = `${ch.label}: ${ch.title}`;
+      if (chapterBgGrad) {
+        chapterBgGrad.className = `pointer-events-none absolute inset-0 bg-gradient-to-b ${ch.accent} transition-all duration-1000`;
+      }
+
+      if (ch.isPrologue) {
+        prologueView?.classList.remove('hidden');
+        sceneView?.classList.add('hidden');
+        if (backdropBlurImg) backdropBlurImg.style.opacity = '0';
+      } else {
+        prologueView?.classList.add('hidden');
+        sceneView?.classList.remove('hidden');
+        if (sceneDateBadge) sceneDateBadge.textContent = `${ch.label} • ${ch.date}`;
+        if (sceneTitle) sceneTitle.textContent = ch.title;
+        if (sceneSubtitle) sceneSubtitle.textContent = ch.subtitle;
+        if (sceneBubblesWrap) sceneBubblesWrap.innerHTML = '';
+        if (epilogueActions) epilogueActions.classList.add('hidden');
+      }
+    }
+
+    if (ch.isPrologue) {
+      const p = Math.min(1, localSec / 10);
+      const eased = 1 - Math.pow(1 - p, 3);
+      if (counterMsgs) counterMsgs.textContent = Math.round(eased * 22413).toLocaleString('es-ES');
+      if (counterDays) counterDays.textContent = String(Math.round(eased * 145));
+      return;
+    }
+
+    // Foto activa con cambio suave y efecto Ken Burns
+    if (ch.photos && ch.photos.length > 0 && scenePhotoImg) {
+      const beatDur = chDur / ch.photos.length;
+      const pIdx = Math.min(ch.photos.length - 1, Math.floor(localSec / beatDur));
+      const photo = ch.photos[pIdx];
+      const key = `${ch.id}-${pIdx}`;
+      if (key !== activePhotoKey) {
+        activePhotoKey = key;
+        kbToggle = !kbToggle;
+        scenePhotoImg.style.opacity = '0';
+        window.setTimeout(() => {
+          scenePhotoImg.src = photo.src;
+          scenePhotoImg.alt = photo.caption;
+          scenePhotoImg.classList.remove('ken-burns-a', 'ken-burns-b');
+          void scenePhotoImg.offsetWidth;
+          scenePhotoImg.classList.add(kbToggle ? 'ken-burns-a' : 'ken-burns-b');
+          scenePhotoImg.style.opacity = '1';
+        }, 140);
+        if (scenePhotoCaption) scenePhotoCaption.textContent = photo.caption;
+        if (backdropBlurImg) {
+          backdropBlurImg.src = photo.src;
+          backdropBlurImg.style.opacity = '1';
+        }
+      }
+    }
+
+    // Burbujas animadas progresivas
+    if (sceneBubblesWrap && ch.bubbles) {
+      const visible = ch.bubbles.filter((b) => localSec >= b.at);
+      if (visible.length !== renderedBubbleCount) {
+        if (visible.length < renderedBubbleCount || renderedBubbleCount === -1) {
+          sceneBubblesWrap.innerHTML = visible.map(renderBubbleHTML).join('');
+        } else {
+          for (let i = renderedBubbleCount; i < visible.length; i++) {
+            sceneBubblesWrap.insertAdjacentHTML('beforeend', renderBubbleHTML(visible[i]));
+          }
+        }
+        renderedBubbleCount = visible.length;
+      }
+    }
+
+    if (ch.isEpilogue && localSec >= 12) {
+      epilogueActions?.classList.remove('hidden');
+    }
+
+    if (clamped >= TOTAL_DURATION) {
+      isPlaying = false;
+      if (playPauseBtn) playPauseBtn.textContent = '↻';
+      fireCelebration();
+      epilogueActions?.classList.remove('hidden');
+    }
+  }
+
+  function tick(now: number) {
+    if (started && isPlaying) {
+      const dt = Math.min(0.25, (now - lastFrameMs) / 1000);
+      elapsedSec = Math.min(TOTAL_DURATION, elapsedSec + dt);
+      renderAt(elapsedSec);
+    }
+    lastFrameMs = now;
+    requestAnimationFrame(tick);
+  }
+
+  function restartMovie() {
+    elapsedSec = 0;
+    celebrationFired = false;
+    activeChapterId = -1;
+    isPlaying = true;
+    if (playPauseBtn) playPauseBtn.textContent = '⏸';
+    ytCommand('seekTo', [0, true]);
+    if (pianoAudio) pianoAudio.currentTime = 0;
+    renderAt(0);
+    syncAudioPlayback();
+  }
+
+  function togglePlayPause() {
+    if (elapsedSec >= TOTAL_DURATION) {
+      restartMovie();
+      return;
+    }
+    isPlaying = !isPlaying;
+    if (playPauseBtn) playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+    syncAudioPlayback();
+  }
+
+  startBtn?.addEventListener('click', () => {
+    started = true;
+    isPlaying = true;
+    elapsedSec = 0;
+    lastFrameMs = performance.now();
+    celebrationFired = false;
+
+    introStage?.classList.add('opacity-0', 'pointer-events-none');
+    window.setTimeout(() => {
+      introStage?.classList.add('hidden');
+      movieStage?.classList.remove('hidden');
+      movieControls?.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        movieStage?.classList.remove('opacity-0');
+      });
+    }, 350);
+
+    if (soundMode === 'youtube') {
+      setYtDockVisible(true);
+    }
+    renderAt(0);
+    syncAudioPlayback();
+  });
+
+  replayBtn?.addEventListener('click', restartMovie);
+  playPauseBtn?.addEventListener('click', togglePlayPause);
+
+  prevChapterBtn?.addEventListener('click', () => {
+    const ch = getChapterAt(elapsedSec);
+    const prevIdx = Math.max(0, ch.id - 1);
+    elapsedSec = chapters[prevIdx].start;
+    activeChapterId = -1;
+    renderAt(elapsedSec);
+  });
+
+  nextChapterBtn?.addEventListener('click', () => {
+    const ch = getChapterAt(elapsedSec);
+    const nextIdx = Math.min(chapters.length - 1, ch.id + 1);
+    elapsedSec = chapters[nextIdx].start;
+    activeChapterId = -1;
+    renderAt(elapsedSec);
+  });
+
+  timelineTrack?.addEventListener('click', (e) => {
+    const rect = timelineTrack.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    elapsedSec = pct * TOTAL_DURATION;
+    activeChapterId = -1;
+    renderAt(elapsedSec);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!started) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      togglePlayPause();
+    } else if (e.code === 'ArrowRight') {
+      (nextChapterBtn as HTMLButtonElement | null)?.click();
+    } else if (e.code === 'ArrowLeft') {
+      (prevChapterBtn as HTMLButtonElement | null)?.click();
+    }
+  });
+
+  // Canvas de estrellas y nieve sutil a 30 FPS
+  const canvas = document.getElementById('cinemaParticlesCanvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d') || null;
+  if (canvas && ctx) {
+    let w = 0;
+    let h = 0;
+    const resize = () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const count = window.innerWidth < 768 ? 28 : 48;
+    const pts = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.7 + Math.random() * 1.8,
+      vy: 0.25 + Math.random() * 0.4,
+      gold: i % 3 === 0,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let lastDraw = 0;
+    const draw = (now: number) => {
+      requestAnimationFrame(draw);
+      if (now - lastDraw < 33) return;
+      lastDraw = now;
+      const t = now / 1000;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.y += p.vy;
+        if (p.y > h + 6) {
+          p.y = -6;
+          p.x = Math.random() * w;
+        }
+        const a = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.phase));
+        ctx.fillStyle = p.gold
+          ? `rgba(253, 230, 138, ${a.toFixed(2)})`
+          : `rgba(255, 253, 245, ${(a * 0.7).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x + Math.sin(t * 0.6 + p.phase) * 0.5, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(tick);
+</script>

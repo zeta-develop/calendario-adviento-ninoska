@@ -333,12 +333,20 @@ export const defaultAdventDays = [
   },
   {
     day_number: 24,
-    title: "Nochebuena: 24 pequeños detalles",
-    subtitle: "Un pequeño regalo para acompañar tus días",
+    title: "Nochebuena: nuestra historia",
+    subtitle: "Un video animado de agosto a diciembre",
     type: "photo",
-    content: "Llegamos al día 24. Espero que cada una de estas ventanitas haya sido un pequeño refugio de cariño y alegría en tus días de diciembre. Gracias por permitirme compartir este detalle contigo. ¡Feliz Nochebuena y muy Feliz Navidad, Ninoska! 🎄✨❤️",
+    content: "Llegamos al día 24, mi princesita. Más que escribirte otra carta larga, quise juntar toda nuestra historia en una pequeña película animada: desde aquel primer sticker en agosto hasta este abrazo en diciembre.\n\nGracias por cada risa, por cada conversación y por dejarme quererte bonito durante estos meses. ¡Feliz Nochebuena y muy Feliz Navidad, Ninoska! 🎄✨❤️",
     image_url: "/images/honey/IMG_20261017_190357_286.jpg",
-    extra_data: { final: true, seal: "N", caption: "El broche de oro para un diciembre inolvidable" },
-    question_prompt: "¿Qué tal fue tu experiencia descubriendo cada ventanita durante estos 24 días?"
+    extra_data: {
+      final: true,
+      seal: "N",
+      caption: "El broche de oro para un diciembre inolvidable",
+      note_title: "Tu regalo de Nochebuena 🎬",
+      note_text: "Preparé una animación de 3:45 min con nuestra historia real, fotos y «Ni mil palabras» de Piter-G:",
+      note_url: "/historia",
+      note_cta: "Ver nuestra historia 🎬"
+    },
+    question_prompt: "Después de ver nuestra historia resumida en estos minutos… ¿qué capítulo o recuerdo nuestro guardas con más cariño en el corazón? 🎄❤️"
   }
 ];
