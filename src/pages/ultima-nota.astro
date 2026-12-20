@@ -169,9 +169,7 @@ import PasswordModal from '../components/PasswordModal.astro';
               </div>
 
               <audio id="voiceAudio" preload="metadata">
-                <source src="/audio/nochebuena.mp3" type="audio/mpeg" />
                 <source src="/audio/nochebuena.m4a" type="audio/mp4" />
-                <source src="/audio/nochebuena.ogg" type="audio/ogg" />
               </audio>
             </div>
           </div>
@@ -401,21 +399,15 @@ import PasswordModal from '../components/PasswordModal.astro';
       if (playText) playText.textContent = 'Audio en camino';
     }
 
-    // Verificar si alguna de las rutas de audio existe
+    // Verificar que el archivo de audio exista
     (async () => {
-      const candidates = ['/audio/nochebuena.mp3', '/audio/nochebuena.m4a', '/audio/nochebuena.ogg'];
-      let found = false;
-      for (const src of candidates) {
-        try {
-          const res = await fetch(src, { method: 'HEAD' });
-          const ct = res.headers.get('content-type') || '';
-          if (res.ok && !ct.includes('text/html')) {
-            found = true;
-            break;
-          }
-        } catch {}
-      }
-      if (!found) {
+      try {
+        const res = await fetch('/audio/nochebuena.m4a', { method: 'HEAD' });
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || ct.includes('text/html')) {
+          markAudioUnavailable();
+        }
+      } catch {
         markAudioUnavailable();
       }
     })();
