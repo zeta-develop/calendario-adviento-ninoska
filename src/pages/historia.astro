@@ -381,7 +381,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     <!-- ESCENARIO PRINCIPAL DE LA PELÍCULA -->
     <main
       id="movieStage"
-      class="hidden opacity-0 scale-[1.02] relative z-20 flex-grow w-full max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-col items-center justify-center transition-all duration-700 ease-out overflow-y-auto"
+      class="hidden opacity-0 scale-[1.02] relative z-20 flex-grow min-h-0 w-full max-w-5xl mx-auto px-4 py-1.5 sm:py-3 flex flex-col items-center justify-center transition-all duration-700 ease-out overflow-hidden"
     >
       <!-- Vista PRÓLOGO (Capítulo 0) -->
       <div id="prologueView" class="hidden w-full max-w-2xl text-center space-y-6 my-auto">
@@ -412,14 +412,14 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       </div>
 
       <!-- Vista CAPÍTULOS 1–9 -->
-      <div id="sceneView" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center my-auto">
-        <!-- Columna de foto con doble buffer y efecto Ken Burns -->
-        <div class="lg:col-span-6 flex flex-col items-center justify-center">
-          <div id="polaroidShell" class="relative w-full max-w-sm lg:max-w-md">
+      <div id="sceneView" class="hidden w-full h-full min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center content-center">
+        <!-- Columna de foto fija con doble buffer (sin movimiento) -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center shrink-0">
+          <div id="polaroidShell" class="relative w-full max-w-[300px] sm:max-w-sm lg:max-w-md">
             <!-- Aura cálida especial del epílogo -->
             <div id="epilogueHalo" class="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-dorado-300/30 via-rosepastel-400/25 to-dorado-300/20 blur-2xl opacity-0 transition-opacity duration-1000"></div>
-            <figure id="scenePolaroidFrame" class="relative w-full bg-white/95 p-2.5 sm:p-3 pb-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-dorado-300/50 transition-shadow duration-700">
-              <div class="relative w-full h-[32dvh] sm:h-[38dvh] lg:h-[52dvh] bg-[#160A15] rounded-xl overflow-hidden flex items-center justify-center">
+            <figure id="scenePolaroidFrame" class="relative w-full bg-white/95 p-2 sm:p-3 pb-3 sm:pb-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-dorado-300/50 transition-shadow duration-700">
+              <div class="relative w-full h-[27dvh] sm:h-[34dvh] lg:h-[52dvh] bg-[#160A15] rounded-xl overflow-hidden flex items-center justify-center">
                 <img
                   id="scenePhotoA"
                   alt=""
@@ -437,23 +437,28 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
                   <div id="photoBeatFill" class="h-full bg-gradient-to-r from-rosepastel-300 via-dorado-300 to-white/90" style="width: 0%;"></div>
                 </div>
               </div>
-              <figcaption id="scenePhotoCaption" class="text-center font-handwriting text-lg sm:text-xl text-vino-800 pt-2.5 px-2 leading-snug"></figcaption>
+              <figcaption id="scenePhotoCaption" class="text-center font-handwriting text-base sm:text-xl text-vino-800 pt-1.5 sm:pt-2.5 px-2 leading-snug"></figcaption>
             </figure>
           </div>
         </div>
 
-        <!-- Columna de narrativa y burbujas reales -->
-        <div class="lg:col-span-6 flex flex-col justify-center space-y-4 px-1">
-          <div id="sceneHeaderWrap" class="text-center lg:text-left">
-            <span id="sceneDateBadge" class="scene-copy-item inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-[11px] font-semibold uppercase tracking-widest mb-2" style="--delay: 0ms;"></span>
-            <h2 id="sceneTitle" class="scene-copy-item font-serif text-2xl sm:text-4xl font-bold text-cream-50 leading-tight" style="--delay: 100ms;"></h2>
-            <p id="sceneSubtitle" class="scene-copy-item font-serif italic text-sm sm:text-lg text-rosepastel-200/90 mt-1 leading-snug" style="--delay: 200ms;"></p>
+        <!-- Columna de narrativa y tarjeta de mensajes con auto-scroll propio -->
+        <div class="lg:col-span-6 flex flex-col justify-center min-h-0 max-h-full w-full space-y-2.5 sm:space-y-3.5 px-1">
+          <div id="sceneHeaderWrap" class="text-center lg:text-left shrink-0">
+            <span id="sceneDateBadge" class="scene-copy-item inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-white/10 border border-dorado-300/40 text-dorado-300 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest mb-1.5" style="--delay: 0ms;"></span>
+            <h2 id="sceneTitle" class="scene-copy-item font-serif text-xl sm:text-4xl font-bold text-cream-50 leading-tight" style="--delay: 100ms;"></h2>
+            <p id="sceneSubtitle" class="scene-copy-item font-serif italic text-xs sm:text-lg text-rosepastel-200/90 mt-0.5 sm:mt-1 leading-snug" style="--delay: 200ms;"></p>
           </div>
 
-          <div id="sceneBubblesWrap" class="space-y-2.5 min-h-[120px] sm:min-h-[160px] flex flex-col justify-center"></div>
+          <div
+            id="sceneMessagesCard"
+            class="messages-scroll relative w-full min-h-[140px] h-[25dvh] sm:h-[30dvh] lg:h-[40dvh] rounded-2xl bg-[#160A19]/65 border border-white/12 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.35)] px-3 sm:px-4 py-3 overflow-y-auto overscroll-contain"
+          >
+            <div id="sceneBubblesWrap" class="space-y-2.5 flex flex-col justify-start pb-2"></div>
+          </div>
 
-          <!-- Botones del epílogo al final -->
-          <div id="epilogueActions" class="hidden pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <!-- Botones del epílogo al final (siempre visibles fuera del scroll) -->
+          <div id="epilogueActions" class="hidden shrink-0 pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
             <button
               id="replayMovieBtn"
               type="button"
@@ -616,7 +621,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     animation: historiaInterludeLine 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  /* Doble buffer de fotos (cero pantallazo negro, preserve object-contain) */
+  /* Doble buffer de fotos fijas (sin movimiento, solo fundido suave, object-contain) */
   #historiaRoot .scene-photo-layer {
     position: absolute;
     inset: 0;
@@ -626,65 +631,53 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     width: auto;
     height: auto;
     object-fit: contain;
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity, filter;
-    filter: blur(0px);
+    transition: opacity 0.75s ease-in-out;
+    will-change: opacity;
   }
   #historiaRoot .scene-photo-layer.is-exiting {
     opacity: 0 !important;
-    filter: blur(5px);
   }
   #historiaRoot .scene-photo-layer.is-active {
     opacity: 1;
-    filter: blur(0px);
   }
 
   /* Destello sutil sobre el marco de la foto */
   @keyframes historiaPhotoSheen {
     0% { opacity: 0; transform: translate3d(-30%, 0, 0); }
-    35% { opacity: 0.8; }
+    35% { opacity: 0.7; }
     100% { opacity: 0; transform: translate3d(30%, 0, 0); }
   }
   #historiaRoot #photoFlashSheen.is-flashing {
     animation: historiaPhotoSheen 0.85s ease-out forwards;
   }
 
-  /* 4 variantes Ken Burns rotativas */
-  @keyframes kenBurnsZoomIn {
-    0% { transform: scale(1.0) translate3d(0, 0, 0); }
-    100% { transform: scale(1.075) translate3d(-0.6%, -0.6%, 0); }
+  /* Aparición fija de la Polaroid por capítulo (solo opacidad, sin desplazamientos) */
+  @keyframes historiaPolaroidFade {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
-  @keyframes kenBurnsZoomOut {
-    0% { transform: scale(1.08) translate3d(0.6%, -0.4%, 0); }
-    100% { transform: scale(1.0) translate3d(-0.4%, 0.4%, 0); }
+  #historiaRoot #scenePolaroidFrame.polaroid-fade-in {
+    animation: historiaPolaroidFade 0.75s ease-out forwards;
   }
-  @keyframes kenBurnsPanLeft {
-    0% { transform: scale(1.05) translate3d(1.4%, 0, 0); }
-    100% { transform: scale(1.06) translate3d(-1.4%, -0.4%, 0); }
-  }
-  @keyframes kenBurnsPanRight {
-    0% { transform: scale(1.05) translate3d(-1.4%, 0.3%, 0); }
-    100% { transform: scale(1.06) translate3d(1.4%, -0.3%, 0); }
-  }
-  #historiaRoot .kb-0 { animation: kenBurnsZoomIn 10s ease-in-out forwards; }
-  #historiaRoot .kb-1 { animation: kenBurnsZoomOut 10s ease-in-out forwards; }
-  #historiaRoot .kb-2 { animation: kenBurnsPanLeft 10s ease-in-out forwards; }
-  #historiaRoot .kb-3 { animation: kenBurnsPanRight 10s ease-in-out forwards; }
 
-  /* Entrada escalonada de la Polaroid por capítulo */
-  @keyframes historiaPolaroidEnterLeft {
-    0% { opacity: 0; transform: translate3d(-22px, 18px, 0) rotate(-3deg) scale(0.94); filter: blur(4px); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-0.6deg) scale(1); filter: blur(0); }
+  /* Scroll limpio y exclusivo dentro de la tarjeta de mensajes */
+  #historiaRoot .messages-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(253, 230, 138, 0.28) transparent;
   }
-  @keyframes historiaPolaroidEnterRight {
-    0% { opacity: 0; transform: translate3d(22px, 18px, 0) rotate(3deg) scale(0.94); filter: blur(4px); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0.6deg) scale(1); filter: blur(0); }
+  #historiaRoot .messages-scroll.is-scrolled {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
   }
-  #historiaRoot #scenePolaroidFrame.polaroid-enter-a {
-    animation: historiaPolaroidEnterLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  #historiaRoot .messages-scroll::-webkit-scrollbar {
+    width: 4px;
   }
-  #historiaRoot #scenePolaroidFrame.polaroid-enter-b {
-    animation: historiaPolaroidEnterRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  #historiaRoot .messages-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #historiaRoot .messages-scroll::-webkit-scrollbar-thumb {
+    background: rgba(253, 230, 138, 0.28);
+    border-radius: 9999px;
   }
 
   /* Resplandor especial del epílogo */
@@ -777,10 +770,6 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     #historiaRoot #lightSweep.sweep-full #lightSweepBeam,
     #historiaRoot #lightSweep.sweep-soft #lightSweepBeam,
     #historiaRoot #epilogueHalo.is-on,
-    #historiaRoot .kb-0,
-    #historiaRoot .kb-1,
-    #historiaRoot .kb-2,
-    #historiaRoot .kb-3,
     #historiaRoot .typing-dot {
       animation: none !important;
     }
@@ -792,8 +781,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     }
     #historiaRoot .scene-copy-enter .scene-copy-item,
     #historiaRoot .prologue-enter .prologue-item,
-    #historiaRoot #scenePolaroidFrame.polaroid-enter-a,
-    #historiaRoot #scenePolaroidFrame.polaroid-enter-b,
+    #historiaRoot #scenePolaroidFrame.polaroid-fade-in,
     #historiaRoot .bubble-in-left,
     #historiaRoot .bubble-in-right,
     #historiaRoot .bubble-in-note {
@@ -879,6 +867,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   const sceneDateBadge = document.getElementById('sceneDateBadge');
   const sceneTitle = document.getElementById('sceneTitle');
   const sceneSubtitle = document.getElementById('sceneSubtitle');
+  const sceneMessagesCard = document.getElementById('sceneMessagesCard');
   const sceneBubblesWrap = document.getElementById('sceneBubblesWrap');
   const epilogueActions = document.getElementById('epilogueActions');
 
@@ -911,7 +900,6 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   let renderedBubbleCount = -1;
   let activeTypingKey = '';
   let celebrationFired = false;
-  let kbIndex = 0;
   let photoSlotToggle = false;
   let backdropSlotToggle = false;
   let activeBackdropSrc = '';
@@ -996,20 +984,46 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     });
   }
 
+  function updateMessagesScrollMask() {
+    if (!sceneMessagesCard) return;
+    if (sceneMessagesCard.scrollTop > 6) {
+      sceneMessagesCard.classList.add('is-scrolled');
+    } else {
+      sceneMessagesCard.classList.remove('is-scrolled');
+    }
+  }
+
+  sceneMessagesCard?.addEventListener('scroll', updateMessagesScrollMask, { passive: true });
+
+  function scrollMessagesCardToBottom(smooth = true) {
+    if (!sceneMessagesCard) return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!sceneMessagesCard) return;
+        sceneMessagesCard.scrollTo({
+          top: sceneMessagesCard.scrollHeight,
+          behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto'
+        });
+        updateMessagesScrollMask();
+      });
+    });
+  }
+
+  function resetMessagesCardScroll() {
+    if (!sceneMessagesCard) return;
+    sceneMessagesCard.scrollTop = 0;
+    sceneMessagesCard.classList.remove('is-scrolled');
+  }
+
   function swapForegroundPhoto(src: string, caption: string) {
     if (!scenePhotoA || !scenePhotoB) return;
     photoSlotToggle = !photoSlotToggle;
     const incoming = photoSlotToggle ? scenePhotoA : scenePhotoB;
     const outgoing = photoSlotToggle ? scenePhotoB : scenePhotoA;
 
-    const kbClass = `kb-${kbIndex % 4}`;
-    kbIndex += 1;
-
     incoming.src = src;
     incoming.alt = caption;
-    incoming.classList.remove('is-exiting', 'is-active', 'kb-0', 'kb-1', 'kb-2', 'kb-3');
-    void incoming.offsetWidth;
-    incoming.classList.add(kbClass);
+    incoming.classList.remove('is-exiting', 'is-active');
 
     requestAnimationFrame(() => {
       incoming.classList.add('is-active');
@@ -1242,6 +1256,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
         if (sceneTitle) sceneTitle.textContent = ch.title;
         if (sceneSubtitle) sceneSubtitle.textContent = ch.subtitle;
         if (sceneBubblesWrap) sceneBubblesWrap.innerHTML = '';
+        resetMessagesCardScroll();
         if (epilogueActions) {
           epilogueActions.classList.add('hidden');
           epilogueActions.classList.remove('actions-enter');
@@ -1255,9 +1270,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
           showChapterInterlude(ch);
         }
         triggerAnimRestart(sceneHeaderWrap, 'scene-copy-enter');
-        scenePolaroidFrame?.classList.remove('polaroid-enter-a', 'polaroid-enter-b');
-        void scenePolaroidFrame?.offsetWidth;
-        scenePolaroidFrame?.classList.add(ch.id % 2 === 1 ? 'polaroid-enter-a' : 'polaroid-enter-b');
+        triggerAnimRestart(scenePolaroidFrame, 'polaroid-fade-in');
       }
     }
 
@@ -1309,7 +1322,8 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
 
       if (visible.length !== renderedBubbleCount || nextTypingKey !== activeTypingKey) {
         const prevTyping = document.getElementById('activeTypingBubble');
-        if (visible.length < renderedBubbleCount || renderedBubbleCount === -1) {
+        const jumpedBackOrReset = visible.length < renderedBubbleCount || renderedBubbleCount === -1;
+        if (jumpedBackOrReset) {
           sceneBubblesWrap.innerHTML = visible.map(renderBubbleHTML).join('');
         } else if (visible.length > renderedBubbleCount) {
           prevTyping?.remove();
@@ -1325,8 +1339,15 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
           sceneBubblesWrap.insertAdjacentHTML('beforeend', renderTypingHTML(nextBubble.who));
         }
 
+        const grew = visible.length > renderedBubbleCount || Boolean(nextTypingKey && nextTypingKey !== activeTypingKey);
         renderedBubbleCount = visible.length;
         activeTypingKey = nextTypingKey;
+
+        if (visible.length > 0 || nextTypingKey) {
+          scrollMessagesCardToBottom(grew && !jumpedBackOrReset);
+        } else {
+          resetMessagesCardScroll();
+        }
       }
     }
 
