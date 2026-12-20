@@ -1,0 +1,973 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PasswordModal from '../components/PasswordModal.astro';
+
+const pages = [
+  {
+    num: 1,
+    roman: 'I',
+    title: 'Érase una vez, sin miedo',
+    subtitle: 'Donde empieza cualquier historia bonita',
+    illustration: 'key',
+    dropCap: 'E',
+    body: [
+      'n mi cuento, todo empezaba muy sencillo: dos caminos que se cruzaron sin aviso y una calma distinta que ninguno sabía explicar. No había prisa por entender el destino ni por saber qué iba a pasar al final.',
+      'Solo estaba la certeza tranquila de agradecer haber coincidido. Un lugar donde el miedo no pesaba más que las ganas, donde elegir lo que se siente se volvía fácil… y donde bastaba con vivirlo bonito, con el corazón abierto y sin tanto ruido en la cabeza.'
+    ],
+    footer: 'Así empiezan las historias que se quedan.'
+  },
+  {
+    num: 2,
+    roman: 'II',
+    title: 'Un enero con valentía',
+    subtitle: 'La pregunta más honesta del libro',
+    illustration: 'lantern',
+    dropCap: 'L',
+    body: [
+      'a segunda página siempre ocurre en enero, con el aire fresco de un año recién estrenado. Me imagino respirando hondo, dejando a un lado los rodeos y los silencios, y teniéndote frente a mí para preguntarte de frente, con la voz firme y el corazón en la mano:',
+      '«¿Y si lo intentamos de verdad, tú y yo?». Sin escondernos, sin dudas a medias… solo dos manos que por fin se deciden a empezar una historia propia, paso a paso y con la paz de saber que elegimos bien.'
+    ],
+    footer: 'Las cosas bonitas siempre piden un poquito de valentía.'
+  },
+  {
+    num: 3,
+    roman: 'III',
+    title: 'Donde solo suena el mar',
+    subtitle: 'Nuestro refugio lejos de todo',
+    illustration: 'waves',
+    dropCap: 'C',
+    body: [
+      'ada vez que cierro los ojos e imagino un escape contigo, el mapa me lleva al mismo lugar: una orilla tranquila, casi sin gente, donde el único ruido son las olas llegando despacito a la arena.',
+      'Me veo sentado a tu lado mirando un paisaje bonito sin necesidad de llenar el silencio. Solo el viento salado, tus ojos tranquilos viendo el horizonte y esa sensación hermosa de que el mundo entero se apaga por unas horas para dejarnos respirar.'
+    ],
+    footer: 'Contigo, hasta el silencio sabe a descanso.'
+  },
+  {
+    num: 4,
+    roman: 'IV',
+    title: 'Una noche sin reloj',
+    subtitle: 'Risas, besos y pláticas eternas',
+    illustration: 'moon',
+    dropCap: 'S',
+    body: [
+      'ueño con una noche entera guardada solo para los dos, de esas donde nadie mira la hora. Una noche ligera, cálida, llena de risas bajitas que nacen de cualquier tontería y de besos lentos que se dan sin prisa.',
+      'Y entre abrazo y abrazo, quedarnos despiertos inventando conversaciones sin ningún sentido, saltando de un tema a otro hasta que nos gane el sueño… solo por la alegría simple de amanecer sabiendo que te tuve cerquita.'
+    ],
+    footer: 'A veces la magia no hace ruido: solo ríe bajito.'
+  },
+  {
+    num: 5,
+    roman: 'V',
+    title: 'Dos maneras de domingo',
+    subtitle: 'Caminos nuevos o manta y pantalla',
+    illustration: 'compass',
+    dropCap: 'E',
+    body: [
+      'n la vida que imagino contigo, los domingos nunca se parecen pero siempre se sienten perfectos. Unas veces salimos temprano sin rumbo fijo, a conocer pueblitos nuevos, probar lo que se nos cruce y guardar fotos de calles que nunca habíamos visto.',
+      'Otras veces el plan más grande es no salir de casa: quedarnos acostados todo el día, comer algo rico sin remordimientos y perdernos juntos entre una película o un anime pendiente hasta que caiga la tarde.'
+    ],
+    footer: 'Cualquier plan se vuelve favorito cuando es contigo.'
+  },
+  {
+    num: 6,
+    roman: 'VI',
+    title: 'Verte construir tu sueño',
+    subtitle: 'Yo, siempre en primera fila',
+    illustration: 'star',
+    dropCap: 'H',
+    body: [
+      'ay una página que me llena de orgullo imaginar: el día en que te veo levantando algo completamente tuyo, un proyecto nacido de tus ganas y tu esfuerzo, que poco a poco crece y te da la libertad que siempre has merecido.',
+      'Me veo ahí en silencio, sin estorbar, preparándote algo rico cuando te toque desvelarte y recordándote lo capaz que eres cada vez que dudes. Porque en mi cuento, tu brillo nunca se apaga… solo encuentra quién lo aplauda en primera fila.'
+    ],
+    footer: 'Tu esfuerzo merece florecer tan alto como tú sueñas.'
+  },
+  {
+    num: 7,
+    roman: 'VII',
+    title: 'Lo pequeño que te delata',
+    subtitle: 'El lado más tierno de lo cotidiano',
+    illustration: 'spark',
+    dropCap: 'S',
+    body: [
+      'i tuviera que describir lo que más me encantaría mirar todos los días, sería esa forma tan natural que tienes de decirlo todo sin hablar: los gestos de tu cara que jamás saben esconder lo que sientes, ni cuando te ríes, ni cuando algo te sorprende.',
+      'Contigo no me da pena ponerme niño ni ser cursi de más; al revés, me nace regalarte universos enteros en detalles chiquitos. Porque contigo siento esa burbuja tan bonita donde parece que afuera no existe nada y solo quedamos tú y yo.'
+    ],
+    footer: 'Lo más real siempre se nota en una mirada.'
+  },
+  {
+    num: 8,
+    roman: 'VIII',
+    title: 'Tu lugar seguro',
+    subtitle: 'Quererte entero, sin guardarme nada',
+    illustration: 'heart',
+    dropCap: 'M',
+    body: [
+      'e imagino queriéndote sin frenos ni medidas, con ese cariño limpio que no se esconde ni se reprime. Ser el abrazo al que siempre quieras regresar después de un día pesado.',
+      'Que cuando estés cansada no tengas que hacerte la fuerte: solo llegues, apoyes la cabeza en mi hombro y sientas que ahí todo está en calma. Un lugar tan bonito y tan seguro que siempre te den ganas de quedarte un ratito más.'
+    ],
+    footer: 'Amarte bonito también es saber cuidarte el cansancio.'
+  },
+  {
+    num: 9,
+    roman: 'IX',
+    title: 'Una casa llena en diciembre',
+    subtitle: 'Cuando el hogar suena a familia',
+    illustration: 'home',
+    dropCap: 'E',
+    body: [
+      'n esta página ya llegó otro diciembre, y las luces de la casa iluminan una mesa larga donde no falta nadie de los que amas: tu abuela contando historias, tu mamá sonriendo tranquila, tus tíos y tus hermanos llenando todo de risas.',
+      'Y yo ahí, en un rinconcito de esa misma alegría, agradecido de ser parte de lo que para ti siempre ha sido lo más valioso. Porque en mi cuento, la felicidad más grande no se compra ni se envuelve: se sienta alrededor de la familia.'
+    ],
+    footer: 'Al final, el mejor regalo siempre es estar juntos.'
+  },
+  {
+    num: 10,
+    roman: 'X',
+    title: 'Si la vida me diera dos vidas',
+    subtitle: 'La última página del cuento',
+    illustration: 'infinity',
+    dropCap: 'Y',
+    body: [
+      ' si después de cerrar este libro alguien me preguntara qué deseo pediría, no dudaría ni un segundo: ir cumpliendo poco a poco cada cosa que alguna vez soñaste, y si la vida me diera dos vidas… elegiría pasar las dos contigo.',
+      'Tal vez este sea solo un cuento de hadas escrito con cariño y en voz bajita, mi princesita. Pero sea cual sea el camino que nos toque caminar, en cada página que escriba mi memoria siempre voy a agradecer haberte conocido.'
+    ],
+    footer: 'Fin del cuento… y ahora, nuestra historia real.'
+  }
+];
+---
+
+<Layout title="Si la vida fuera un cuento | Día 24 — 24 pequeños detalles" hideFooter={true}>
+  <PasswordModal />
+
+  <div
+    id="cuentoRoot"
+    translate="no"
+    class="notranslate requires-calendar-auth min-h-dvh w-full flex flex-col justify-between relative overflow-hidden bg-[#160B10] text-[#FBF4E8] select-none"
+  >
+    <!-- Fondo de cuento de hadas con degradados cálidos -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(128,42,67,0.42)_0%,_rgba(32,14,22,0.92)_58%,_#11070B_100%)]"></div>
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#D4AF37]/10 blur-[110px]"></div>
+      <div class="absolute -bottom-32 right-1/4 w-[420px] h-[420px] rounded-full bg-[#C96B84]/12 blur-[120px]"></div>
+    </div>
+
+    <!-- Luciérnagas doradas suaves (30 FPS) -->
+    <canvas id="fairyCanvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+
+    <!-- Barra superior -->
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
+      <a
+        href="/dia/24"
+        class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs sm:text-sm font-medium text-[#F8EBD4] backdrop-blur-md transition hover:-translate-x-0.5"
+      >
+        <span>←</span>
+        <span class="hidden sm:inline">Volver al Día 24</span>
+        <span class="sm:hidden">Día 24</span>
+      </a>
+
+      <div
+        id="bookProgressPill"
+        class="px-3.5 py-1.5 rounded-full bg-[#2B121C]/75 border border-[#E6C875]/35 text-[11px] sm:text-xs font-serif tracking-wide text-[#F5D98B] backdrop-blur-md shadow-sm"
+      >
+        Portada • 10 páginas
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="cuentoMusicBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-xs text-[#F8EBD4] backdrop-blur-md transition cursor-pointer"
+          title="Música de fondo"
+        >
+          <span id="cuentoMusicIcon">🎵</span>
+          <span class="hidden sm:inline" id="cuentoMusicLabel">Música</span>
+        </button>
+        <audio id="cuentoAmbientAudio" loop preload="none">
+          <source
+            src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c0cf60b769.mp3?filename=christmas-piano-126884.mp3"
+            type="audio/mpeg"
+          />
+        </audio>
+      </div>
+    </header>
+
+    <!-- Escenario central del libro -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
+      <div class="book-stage w-full max-w-[920px] flex flex-col items-center">
+        <!-- VISTA 1: PORTADA DEL LIBRO -->
+        <section id="bookCoverView" class="book-cover-wrapper w-full flex flex-col items-center">
+          <div class="book-cover relative w-full max-w-[400px] sm:max-w-[440px] rounded-r-[22px] rounded-l-[10px] p-[3px] shadow-[0_30px_80px_rgba(0,0,0,0.65)]">
+            <!-- Borde dorado y lomo -->
+            <div class="relative rounded-r-[20px] rounded-l-[8px] bg-gradient-to-br from-[#521A2C] via-[#3A1120] to-[#230913] border border-[#E6C875]/55 px-7 sm:px-10 py-10 sm:py-12 overflow-hidden text-center">
+              <!-- Lomo izquierdo -->
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/55 via-[#7A2A43]/25 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-y-4 left-3.5 w-px bg-[#E6C875]/35 pointer-events-none"></div>
+
+              <!-- Marco ornamental interior -->
+              <div class="absolute inset-4 rounded-r-[12px] rounded-l-[4px] border border-[#E6C875]/30 pointer-events-none"></div>
+              <div class="absolute inset-[22px] rounded-r-[8px] rounded-l-[2px] border border-[#E6C875]/15 pointer-events-none"></div>
+
+              <!-- Esquinas doradas -->
+              <span class="cover-corner top-3 left-5">✦</span>
+              <span class="cover-corner top-3 right-4">✦</span>
+              <span class="cover-corner bottom-3 left-5">✦</span>
+              <span class="cover-corner bottom-3 right-4">✦</span>
+
+              <!-- Brillo diagonal sutil -->
+              <div class="cover-shimmer pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-col items-center">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#E9C974] font-semibold mb-4">
+                  Un cuento para Ninoska
+                </span>
+
+                <!-- Sello/emblema superior -->
+                <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-[#7B2841] to-[#3B1020] border-2 border-[#E6C875]/70 shadow-[0_0_28px_rgba(230,200,117,0.3)] flex items-center justify-center mb-5">
+                  <svg class="w-8 h-8 text-[#F3D587]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z" />
+                    <path d="M19 4v3M20.5 5.5h-3M5 17v2M6 18H4" />
+                  </svg>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-[2.45rem] font-bold leading-[1.12] text-[#FFF6E5] tracking-tight drop-shadow-sm">
+                  Si la vida fuera<br />un cuento
+                </h1>
+
+                <div class="my-4 flex items-center gap-3 w-40">
+                  <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6C875]/70"></span>
+                  <span class="text-[#E6C875] text-xs">❧</span>
+                  <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E6C875]/70"></span>
+                </div>
+
+                <p class="font-serif italic text-base sm:text-lg text-[#EAD4BC]/90 leading-relaxed max-w-[260px] mb-7">
+                  Diez páginas de una vida que alguna vez cerré los ojos y soñé contigo.
+                </p>
+
+                <button
+                  id="openBookBtn"
+                  type="button"
+                  class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E6C875] via-[#F2DC9B] to-[#D9B154] text-[#35111D] font-semibold text-sm sm:text-base shadow-[0_10px_30px_rgba(230,200,117,0.3)] hover:shadow-[0_14px_36px_rgba(230,200,117,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                >
+                  <span>Abrir el libro</span>
+                  <span class="transition-transform group-hover:translate-x-1">✨</span>
+                </button>
+
+                <p class="mt-6 text-[11px] font-handwriting text-[#E6C875]/80 text-base">
+                  Edición de Nochebuena • 10 páginas
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-[#EAD4BC]/55 text-center">
+            Desliza o usa las flechas para pasar cada hoja
+          </p>
+        </section>
+
+        <!-- VISTA 2: LIBRO ABIERTO (10 PÁGINAS) -->
+        <section id="bookOpenView" class="hidden w-full flex-col items-center">
+          <div id="bookFrame" class="book-open-frame relative w-full max-w-[860px] perspective-1800">
+            <!-- Sombra / canto de páginas apiladas -->
+            <div class="hidden sm:block absolute -inset-x-2 -bottom-2 top-3 rounded-2xl bg-gradient-to-r from-[#2D141D] via-[#1C0B11] to-[#2D141D] border border-[#E6C875]/20 shadow-[0_28px_70px_rgba(0,0,0,0.72)] pointer-events-none"></div>
+
+            <!-- Hoja / pliego activo -->
+            <div
+              id="bookSpread"
+              class="book-spread relative grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-[#D4B26A]/55 bg-[#FBF4E6] text-[#3B2127] shadow-[0_24px_60px_rgba(0,0,0,0.55)] min-h-[450px] sm:min-h-[490px]"
+            >
+              <!-- Pliegue central (solo escritorio) -->
+              <div class="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 bg-gradient-to-r from-transparent via-[#5E3A2F]/18 to-transparent pointer-events-none z-20"></div>
+              <div class="hidden md:block absolute inset-y-0 left-1/2 w-px bg-[#8A644C]/25 pointer-events-none z-20"></div>
+
+              <!-- Hoja izquierda: ilustración y título -->
+              <div id="pageLeftLeaf" class="parchment-page relative flex flex-col items-center justify-center text-center px-6 sm:px-9 py-6 sm:py-10 border-b md:border-b-0 border-[#D9C29C]/60">
+                <div class="page-ornament-border pointer-events-none"></div>
+
+                <span id="pageRomanBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#682136]/8 border border-[#C9A455]/45 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7A2A43] mb-3 sm:mb-5">
+                  Capítulo I
+                </span>
+
+                <!-- Ilustración SVG dinámica -->
+                <div id="pageIllustrationBox" class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-[#FFF9ED] via-[#F7EBDC] to-[#EFE0C8] border border-[#D4B26A]/55 shadow-[inset_0_2px_12px_rgba(122,42,67,0.08)] flex items-center justify-center mb-4 sm:mb-6 transition-all duration-500">
+                  <div id="pageSvgSlot" class="text-[#7A2A43] w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center"></div>
+                </div>
+
+                <h2 id="pageTitle" class="font-serif text-2xl sm:text-[1.9rem] font-bold text-[#5A1D31] leading-tight mb-1.5">
+                  Érase una vez, sin miedo
+                </h2>
+                <p id="pageSubtitle" class="font-serif italic text-sm sm:text-base text-[#7D574F]">
+                  Donde empieza cualquier historia bonita
+                </p>
+              </div>
+
+              <!-- Hoja derecha: texto del cuento -->
+              <div id="pageRightLeaf" class="parchment-page relative flex flex-col justify-between px-6 sm:px-10 py-6 sm:py-10">
+                <div class="page-ornament-border pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center justify-between text-[11px] text-[#8E6F5E] font-serif italic mb-3">
+                  <span>Si la vida fuera un cuento</span>
+                  <span id="pageNumberRight">1 / 10</span>
+                </div>
+
+                <div id="pageBodyContainer" class="relative z-10 space-y-4 my-auto py-2">
+                  <!-- Párrafos generados dinámicamente -->
+                </div>
+
+                <div class="relative z-10 mt-5 pt-3 border-t border-[#D9C29C]/65 flex items-center justify-between gap-2">
+                  <p id="pageFooterLine" class="font-handwriting text-lg sm:text-xl text-[#7A2A43] leading-snug">
+                    Así empiezan las historias que se quedan.
+                  </p>
+                  <span class="text-[#C9A455] text-sm shrink-0">✦</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles de navegación del libro -->
+          <div class="mt-5 sm:mt-6 w-full max-w-[860px] flex flex-col items-center gap-3.5">
+            <div class="w-full flex items-center justify-between gap-3">
+              <button
+                id="prevPageBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none border border-[#E6C875]/35 text-xs sm:text-sm font-medium text-[#FBF4E8] backdrop-blur-md transition cursor-pointer"
+              >
+                <span>←</span>
+                <span>Anterior</span>
+              </button>
+
+              <!-- Puntos indicadores de las 10 páginas -->
+              <div id="pageDots" class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
+                {pages.map((p, idx) => (
+                  <button
+                    type="button"
+                    data-goto-page={idx}
+                    aria-label={`Ir a la página ${p.num}`}
+                    class="page-dot w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E6C875]/30 hover:bg-[#E6C875]/70 transition-all cursor-pointer"
+                  ></button>
+                ))}
+              </div>
+
+              <button
+                id="nextPageBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E6C875] to-[#D4A94A] hover:from-[#F2DC9B] hover:to-[#E2BA5D] text-[#35111D] text-xs sm:text-sm font-semibold shadow-[0_6px_20px_rgba(230,200,117,0.28)] transition hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span id="nextPageLabel">Siguiente</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 3: CIERRE DEL CUENTO -> PUENTE A /HISTORIA -->
+        <section id="bookClosingView" class="hidden w-full max-w-[540px] flex-col items-center text-center">
+          <div class="relative w-full rounded-3xl p-[1.5px] bg-gradient-to-br from-[#E6C875]/70 via-[#8E324D]/45 to-[#E6C875]/50 shadow-[0_30px_80px_rgba(0,0,0,0.65)]">
+            <div class="rounded-[22.5px] bg-gradient-to-b from-[#33111E]/95 to-[#1E0A12]/95 backdrop-blur-md px-7 sm:px-10 py-10 sm:py-12">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#E6C875]/15 border border-[#E6C875]/50 flex items-center justify-center text-2xl shadow-[0_0_24px_rgba(230,200,117,0.25)]">
+                📖
+              </div>
+
+              <span class="text-[11px] uppercase tracking-[0.26em] text-[#E9C974] font-semibold">
+                Capítulo cerrado
+              </span>
+
+              <h2 class="mt-2 font-serif text-3xl sm:text-[2.2rem] font-bold text-[#FFF6E5] leading-tight">
+                Ese fue mi cuento…
+              </h2>
+
+              <div class="my-4 w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#E6C875]/70 to-transparent"></div>
+
+              <p class="font-serif italic text-base sm:text-lg text-[#F0DFC8]/92 leading-relaxed mb-7">
+                Ahora te invito a ver lo que sí nos tocó vivir de verdad: cada risa, cada foto y cada momento desde agosto hasta este diciembre.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                  href="/historia"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E6C875] via-[#F2DC9B] to-[#D9B154] text-[#35111D] font-semibold text-sm sm:text-base shadow-[0_12px_30px_rgba(230,200,117,0.32)] hover:-translate-y-0.5 transition"
+                >
+                  <span>Ver nuestra historia</span>
+                  <span>🎬 →</span>
+                </a>
+                <button
+                  id="rereadBookBtn"
+                  type="button"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-[#E6C875]/30 text-sm text-[#F8EBD4] transition cursor-pointer"
+                >
+                  <span>↺</span>
+                  <span>Leer de nuevo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Pie discreto -->
+    <footer class="relative z-10 pb-4 pt-1 text-center text-[11px] text-[#EAD4BC]/45 font-serif italic">
+      Escrito de corazón para ti, Ninoska ✨
+    </footer>
+  </div>
+
+  <script id="cuentoData" type="application/json" set:html={JSON.stringify(pages)}></script>
+
+  <style>
+    .perspective-1800 {
+      perspective: 1800px;
+    }
+
+    .cover-corner {
+      position: absolute;
+      font-size: 13px;
+      color: rgba(230, 200, 117, 0.65);
+      pointer-events: none;
+    }
+
+    .cover-shimmer {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(245, 217, 139, 0.12) 48%,
+        rgba(255, 250, 230, 0.2) 50%,
+        rgba(245, 217, 139, 0.1) 52%,
+        transparent 62%
+      );
+      animation: coverSweep 6.5s ease-in-out infinite;
+    }
+
+    @keyframes coverSweep {
+      0%, 25% {
+        transform: translateX(-60%);
+      }
+      70%, 100% {
+        transform: translateX(60%);
+      }
+    }
+
+    .book-cover-wrapper {
+      animation: bookFloatIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .book-cover-opening {
+      animation: coverFlipOut 0.72s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes bookFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes coverFlipOut {
+      0% {
+        opacity: 1;
+        transform: perspective(1600px) rotateY(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1600px) rotateY(-42deg) scale(0.94);
+      }
+    }
+
+    .parchment-page {
+      background:
+        radial-gradient(circle at top left, rgba(255, 252, 244, 0.9), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(226, 200, 158, 0.38), transparent 60%),
+        linear-gradient(180deg, #FCF6EA 0%, #F7ECDA 100%);
+    }
+
+    .page-ornament-border {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(190, 148, 72, 0.28);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .book-spread.turning-next {
+      animation: turnNext 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .book-spread.turning-prev {
+      animation: turnPrev 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    @keyframes turnNext {
+      0% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+      42% {
+        opacity: 0.4;
+        transform: rotateY(-12deg) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes turnPrev {
+      0% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+      42% {
+        opacity: 0.4;
+        transform: rotateY(12deg) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    .page-content-reveal {
+      animation: softTextRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes softTextRise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(2px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .page-dot.is-active {
+      background: #F2DC9B;
+      width: 22px;
+      box-shadow: 0 0 10px rgba(242, 220, 155, 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-shimmer,
+      .book-cover-wrapper,
+      .book-cover-opening,
+      .book-spread.turning-next,
+      .book-spread.turning-prev,
+      .page-content-reveal {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <style is:global>
+    #cuentoRoot .drop-cap {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.1rem;
+      line-height: 0.82;
+      font-weight: 700;
+      color: #6B2138;
+      margin-right: 0.38rem;
+      margin-top: 0.08rem;
+      padding: 0.1rem 0.22rem 0 0;
+      text-shadow: 0 2px 0 rgba(212, 178, 106, 0.28);
+    }
+
+    #cuentoRoot .story-paragraph {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.62;
+      color: #3D2127;
+    }
+
+    @media (min-width: 640px) {
+      #cuentoRoot .story-paragraph {
+        font-size: 1.24rem;
+        line-height: 1.68;
+      }
+    }
+  </style>
+
+  <script>
+    const pagesDataEl = document.getElementById('cuentoData');
+    const pages = JSON.parse(pagesDataEl?.textContent || '[]');
+
+    const illustrations: Record<string, string> = {
+      key: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="24" r="10" stroke="#7A2A43"/>
+        <circle cx="22" cy="24" r="4" stroke="#C9A455"/>
+        <path d="M29.5 31.5L50 52" stroke="#7A2A43"/>
+        <path d="M43 45l5-5M48 50l4-4" stroke="#C9A455"/>
+        <path d="M42 14l1.5 3.5L47 19l-3.5 1.5L42 24l-1.5-3.5L37 19l3.5-1.5L42 14z" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      lantern: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 12h12M28 12l-2 6h12l-2-6" stroke="#C9A455"/>
+        <rect x="20" y="18" width="24" height="28" rx="6" stroke="#7A2A43" fill="rgba(230,200,117,0.18)"/>
+        <path d="M24 46l-2 6h20l-2-6" stroke="#C9A455"/>
+        <path d="M32 26c3 4 4 7 0 11-4-4-3-7 0-11z" fill="#D4A94A" stroke="none"/>
+        <path d="M12 24l1 2.5L15.5 28 13 29.5 12 32l-1-2.5L8.5 28l2.5-1.5L12 24zM52 20l1 2.5 2.5 1.5-2.5 1.5L52 28l-1-2.5L48.5 24l2.5-1.5L52 20z" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      waves: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="24" r="10" stroke="#C9A455" fill="rgba(230,200,117,0.2)"/>
+        <path d="M10 38c6-5 12-5 18 0s12 5 18 0 8-3 8-3" stroke="#7A2A43"/>
+        <path d="M10 47c6-5 12-5 18 0s12 5 18 0 8-3 8-3" stroke="#7A2A43" opacity="0.7"/>
+        <path d="M16 55c5-3 10-3 16 0s11 3 16 0" stroke="#C9A455"/>
+      </svg>`,
+      moon: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 16a18 18 0 1 0 8 28 14 14 0 1 1-8-28z" stroke="#7A2A43" fill="rgba(230,200,117,0.22)"/>
+        <path d="M44 18l1.6 3.4L49 23l-3.4 1.6L44 28l-1.6-3.4L39 23l3.4-1.6L44 18z" fill="#C9A455" stroke="none"/>
+        <circle cx="51" cy="34" r="2" fill="#C9A455" stroke="none"/>
+        <circle cx="48" cy="14" r="1.4" fill="#7A2A43" stroke="none"/>
+      </svg>`,
+      compass: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="20" stroke="#7A2A43"/>
+        <circle cx="32" cy="32" r="15" stroke="#C9A455" stroke-dasharray="2 3"/>
+        <polygon points="32,17 38,32 32,47 26,32" fill="rgba(201,164,85,0.25)" stroke="#7A2A43"/>
+        <polygon points="32,17 35,32 32,32 29,32" fill="#7A2A43" stroke="none"/>
+        <circle cx="32" cy="32" r="2.2" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      star: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 10l6 13.5L52 25l-10.5 9.8L44 49 32 41.8 20 49l2.5-14.2L12 25l14-1.5L32 10z" stroke="#7A2A43" fill="rgba(230,200,117,0.22)"/>
+        <path d="M32 21l2.8 6.2L41 28l-4.7 4.4L37.4 39 32 35.8 26.6 39l1.1-6.6L23 28l6.2-.8L32 21z" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      spark: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 12l3.8 11.2L42 27l-11.2 3.8L27 42l-3.8-11.2L12 27l11.2-3.8L27 12z" stroke="#7A2A43" fill="rgba(230,200,117,0.22)"/>
+        <path d="M46 34l2.1 5.9L54 42l-5.9 2.1L46 50l-2.1-5.9L38 42l5.9-2.1L46 34z" stroke="#C9A455" fill="rgba(201,164,85,0.28)"/>
+        <circle cx="48" cy="18" r="2.2" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      heart: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 50s-18-10.5-18-24a10.5 10.5 0 0 1 18-7.2A10.5 10.5 0 0 1 50 26c0 13.5-18 24-18 24z" stroke="#7A2A43" fill="rgba(201,107,132,0.18)"/>
+        <path d="M32 41s-9.5-5.6-9.5-12.6a5.4 5.4 0 0 1 9.5-3.6 5.4 5.4 0 0 1 9.5 3.6C41.5 35.4 32 41 32 41z" stroke="#C9A455" fill="rgba(230,200,117,0.25)"/>
+      </svg>`,
+      home: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 31L32 14l20 17" stroke="#7A2A43"/>
+        <path d="M18 28v22h28V28" stroke="#7A2A43" fill="rgba(230,200,117,0.15)"/>
+        <rect x="27" y="37" width="10" height="13" rx="2" stroke="#C9A455"/>
+        <circle cx="32" cy="27" r="3" fill="#C9A455" stroke="none"/>
+        <path d="M32 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" fill="#C9A455" stroke="none"/>
+      </svg>`,
+      infinity: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 38c-5 0-9-3.5-9-8s4-8 9-8c6.5 0 10 8 10 8s3.5 8 10 8c5 0 9-3.5 9-8s-4-8-9-8c-6.5 0-10 8-10 8s-3.5 8-10 8z" stroke="#7A2A43"/>
+        <path d="M32 16l1.4 3.1L36.5 20.5l-3.1 1.4L32 25l-1.4-3.1-3.1-1.4 3.1-1.4L32 16z" fill="#C9A455" stroke="none"/>
+        <path d="M32 42s-4-2.5-4-5a2.3 2.3 0 0 1 4-1.5 2.3 2.3 0 0 1 4 1.5c0 2.5-4 5-4 5z" fill="#C96B84" stroke="none"/>
+      </svg>`
+    };
+
+    const coverView = document.getElementById('bookCoverView');
+    const openView = document.getElementById('bookOpenView');
+    const closingView = document.getElementById('bookClosingView');
+    const openBookBtn = document.getElementById('openBookBtn');
+    const bookSpread = document.getElementById('bookSpread');
+    const progressPill = document.getElementById('bookProgressPill');
+
+    const pageRomanBadge = document.getElementById('pageRomanBadge');
+    const pageSvgSlot = document.getElementById('pageSvgSlot');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+    const pageNumberRight = document.getElementById('pageNumberRight');
+    const pageBodyContainer = document.getElementById('pageBodyContainer');
+    const pageFooterLine = document.getElementById('pageFooterLine');
+    const pageLeftLeaf = document.getElementById('pageLeftLeaf');
+    const pageRightLeaf = document.getElementById('pageRightLeaf');
+
+    const prevBtn = document.getElementById('prevPageBtn') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('nextPageBtn') as HTMLButtonElement | null;
+    const nextLabel = document.getElementById('nextPageLabel');
+    const rereadBtn = document.getElementById('rereadBookBtn');
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.page-dot'));
+
+    const musicBtn = document.getElementById('cuentoMusicBtn');
+    const musicIcon = document.getElementById('cuentoMusicIcon');
+    const musicLabel = document.getElementById('cuentoMusicLabel');
+    const ambientAudio = document.getElementById('cuentoAmbientAudio') as HTMLAudioElement | null;
+
+    let currentIndex = 0;
+    let isTurning = false;
+    let mode: 'cover' | 'book' | 'closing' = 'cover';
+
+    function updateDots() {
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentIndex);
+      });
+    }
+
+    function renderPage(index: number) {
+      const p = pages[index];
+      if (!p) return;
+      if (progressPill) progressPill.textContent = `Página ${p.num} de ${pages.length}`;
+      if (pageRomanBadge) pageRomanBadge.textContent = `Capítulo ${p.roman}`;
+      if (pageTitle) pageTitle.textContent = p.title;
+      if (pageSubtitle) pageSubtitle.textContent = p.subtitle;
+      if (pageNumberRight) pageNumberRight.textContent = `${p.num} / ${pages.length}`;
+      if (pageFooterLine) pageFooterLine.textContent = p.footer;
+      if (pageSvgSlot) pageSvgSlot.innerHTML = illustrations[p.illustration] || illustrations.star;
+
+      if (pageBodyContainer) {
+        pageBodyContainer.innerHTML = '';
+        p.body.forEach((text: string, i: number) => {
+          const para = document.createElement('p');
+          para.className = 'story-paragraph';
+          if (i === 0) {
+            const cap = document.createElement('span');
+            cap.className = 'drop-cap';
+            cap.textContent = p.dropCap;
+            para.appendChild(cap);
+            para.appendChild(document.createTextNode(text));
+          } else {
+            para.textContent = text;
+          }
+          pageBodyContainer.appendChild(para);
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextLabel) {
+        nextLabel.textContent = index === pages.length - 1 ? 'Cerrar libro' : 'Siguiente';
+      }
+
+      // Re-disparar entrada suave de texto
+      [pageLeftLeaf, pageRightLeaf].forEach((leaf) => {
+        if (!leaf) return;
+        leaf.classList.remove('page-content-reveal');
+        void leaf.offsetWidth;
+        leaf.classList.add('page-content-reveal');
+      });
+
+      updateDots();
+    }
+
+    function goToPage(target: number) {
+      if (isTurning) return;
+      if (target < 0) return;
+      if (target >= pages.length) {
+        mode = 'closing';
+        openView?.classList.add('hidden');
+        openView?.classList.remove('flex');
+        closingView?.classList.remove('hidden');
+        closingView?.classList.add('flex');
+        if (progressPill) progressPill.textContent = 'Final del cuento ✨';
+        burstSparkles(18);
+        return;
+      }
+      if (target === currentIndex && mode === 'book') return;
+
+      const direction = target > currentIndex ? 'turning-next' : 'turning-prev';
+      isTurning = true;
+      bookSpread?.classList.remove('turning-next', 'turning-prev');
+      void bookSpread?.offsetWidth;
+      bookSpread?.classList.add(direction);
+
+      setTimeout(() => {
+        currentIndex = target;
+        renderPage(currentIndex);
+      }, 170);
+
+      setTimeout(() => {
+        bookSpread?.classList.remove('turning-next', 'turning-prev');
+        isTurning = false;
+      }, 540);
+    }
+
+    function tryPlayAudio() {
+      if (!ambientAudio || !ambientAudio.paused) return;
+      ambientAudio.volume = 0.28;
+      ambientAudio
+        .play()
+        .then(() => {
+          if (musicIcon) musicIcon.textContent = '🔊';
+          if (musicLabel) musicLabel.textContent = 'Sonando';
+        })
+        .catch(() => {});
+    }
+
+    musicBtn?.addEventListener('click', () => {
+      if (!ambientAudio) return;
+      if (ambientAudio.paused) {
+        ambientAudio.volume = 0.28;
+        ambientAudio
+          .play()
+          .then(() => {
+            if (musicIcon) musicIcon.textContent = '🔊';
+            if (musicLabel) musicLabel.textContent = 'Sonando';
+          })
+          .catch(() => {});
+      } else {
+        ambientAudio.pause();
+        if (musicIcon) musicIcon.textContent = '🎵';
+        if (musicLabel) musicLabel.textContent = 'Música';
+      }
+    });
+
+    openBookBtn?.addEventListener('click', () => {
+      tryPlayAudio();
+      burstSparkles(14);
+      coverView?.classList.add('book-cover-opening');
+      setTimeout(() => {
+        mode = 'book';
+        coverView?.classList.add('hidden');
+        coverView?.classList.remove('flex', 'book-cover-opening');
+        openView?.classList.remove('hidden');
+        openView?.classList.add('flex');
+        currentIndex = 0;
+        renderPage(0);
+      }, 520);
+    });
+
+    prevBtn?.addEventListener('click', () => goToPage(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => goToPage(currentIndex + 1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.gotoPage);
+        if (Number.isInteger(idx)) goToPage(idx);
+      });
+    });
+
+    rereadBtn?.addEventListener('click', () => {
+      mode = 'book';
+      closingView?.classList.add('hidden');
+      closingView?.classList.remove('flex');
+      openView?.classList.remove('hidden');
+      openView?.classList.add('flex');
+      currentIndex = 0;
+      renderPage(0);
+    });
+
+    // Navegación con teclado
+    document.addEventListener('keydown', (e) => {
+      if (mode !== 'book') return;
+      if (e.key === 'ArrowRight') goToPage(currentIndex + 1);
+      if (e.key === 'ArrowLeft') goToPage(currentIndex - 1);
+    });
+
+    // Gestos de deslizar en móvil
+    let touchStartX = 0;
+    let touchEndX = 0;
+    bookSpread?.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    bookSpread?.addEventListener(
+      'touchend',
+      (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const delta = touchStartX - touchEndX;
+        if (Math.abs(delta) > 48) {
+          if (delta > 0) goToPage(currentIndex + 1);
+          else goToPage(currentIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    // Partículas doradas de cuento de hadas (30 FPS)
+    const canvas = document.getElementById('fairyCanvas') as HTMLCanvasElement | null;
+    type Spark = { x: number; y: number; r: number; vx: number; vy: number; a: number; phase: number; life?: number };
+    const sparks: Spark[] = [];
+
+    function burstSparkles(count: number) {
+      if (!canvas) return;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.6 + Math.random() * 1.8;
+        sparks.push({
+          x: cx,
+          y: cy,
+          r: 1.5 + Math.random() * 2.4,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.5,
+          a: 0.95,
+          phase: Math.random() * 6,
+          life: 60 + Math.random() * 45
+        });
+      }
+    }
+
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      let rzTimer: any;
+      window.addEventListener(
+        'resize',
+        () => {
+          clearTimeout(rzTimer);
+          rzTimer = setTimeout(() => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+          }, 150);
+        },
+        { passive: true }
+      );
+
+      const baseCount = window.innerWidth < 768 ? 22 : 34;
+      for (let i = 0; i < baseCount; i++) {
+        sparks.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.8 + Math.random() * 2,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.28,
+          a: 0.25 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      let last = 0;
+      const interval = 1000 / 30;
+      function draw(now: number) {
+        requestAnimationFrame(draw);
+        if (now - last < interval) return;
+        last = now - ((now - last) % interval);
+        if (!ctx) return;
+
+        ctx.clearRect(0, 0, w, h);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.phase += 0.05;
+          s.x += s.vx + Math.sin(s.phase) * 0.18;
+          s.y += s.vy;
+
+          let alpha = s.a * (0.65 + 0.35 * Math.sin(s.phase));
+          if (typeof s.life === 'number') {
+            s.life -= 1;
+            alpha = Math.max(0, (s.life / 80) * s.a);
+            if (s.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+          } else {
+            if (s.y < -10) {
+              s.y = h + 10;
+              s.x = Math.random() * w;
+            }
+            if (s.x < -10) s.x = w + 10;
+            if (s.x > w + 10) s.x = -10;
+          }
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(245, 217, 139, ${alpha.toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+  </script>
+</Layout>

@@ -345,10 +345,10 @@ export const defaultAdventDays = [
       preview_code: "Aunquemementeteolvidemialmasiempreteamara",
       preview_uncensored: true,
       preview_bypass_prev: true,
-      note_title: "Tu regalo de Nochebuena 🎬",
-      note_text: "Preparé una animación de 6:36 min con nuestra historia real, fotos y música de Piter-G:",
-      note_url: "/historia",
-      note_cta: "Ver nuestra historia 🎬"
+      note_title: "Tu regalo de Nochebuena 📖",
+      note_text: "Antes de nuestra historia animada, abre este cuento de 10 páginas que escribí imaginando una vida contigo:",
+      note_url: "/cuento",
+      note_cta: "Abrir el cuento 📖"
     },
     question_prompt: "Después de ver nuestra historia resumida en estos minutos… ¿qué capítulo o recuerdo nuestro guardas con más cariño en el corazón? 🎄❤️"
   }
