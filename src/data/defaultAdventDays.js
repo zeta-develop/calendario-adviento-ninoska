@@ -342,8 +342,11 @@ export const defaultAdventDays = [
       final: true,
       seal: "N",
       caption: "El broche de oro para un diciembre inolvidable",
+      preview_code: "Aunquemementeteolvidemialmasiempreteamara",
+      preview_uncensored: true,
+      preview_bypass_prev: true,
       note_title: "Tu regalo de Nochebuena 🎬",
-      note_text: "Preparé una animación de 3:45 min con nuestra historia real, fotos y «Ni mil palabras» de Piter-G:",
+      note_text: "Preparé una animación de 6:36 min con nuestra historia real, fotos y música de Piter-G:",
       note_url: "/historia",
       note_cta: "Ver nuestra historia 🎬"
     },

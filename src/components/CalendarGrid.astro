@@ -38,6 +38,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
         class="advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
         data-day={day.day_number}
         data-has-preview-code={String(Boolean(day.extra_data?.preview_code))}
+        data-preview-bypass-prev={String(Boolean(day.extra_data?.preview_code && day.extra_data?.preview_bypass_prev))}
       >
         <!-- Adorno superior sutil -->
         <div class="w-full flex justify-between items-center text-xs">
@@ -142,6 +143,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
     cards.forEach((card) => {
       const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
       const hasPreviewCode = card.getAttribute('data-has-preview-code') === 'true';
+      const allowPreviewBypassPrev = card.getAttribute('data-preview-bypass-prev') === 'true';
       const iconEl = card.querySelector('.card-icon');
       const badgeEl = card.querySelector('.card-status-badge');
       const titleEl = card.querySelector('.card-title');
@@ -149,7 +151,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
 
       const state = getDayUnlockState(dayNum, answeredDays, openedDays, now, isDemoMode);
       const isToday = isDecember && dayNum === currentDay;
-      const canPreviewWithCode = !state.isUnlocked && state.lockReason === 'date' && state.prevAnswered && hasPreviewCode;
+      const canPreviewWithCode = !state.isUnlocked && hasPreviewCode && ((state.lockReason === 'date' && state.prevAnswered) || allowPreviewBypassPrev);
 
       card.classList.remove(
         'pulse-available',
@@ -201,8 +203,9 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
 
       const dayNum = parseInt(card.getAttribute('data-day') || '0', 10);
       const hasPreviewCode = card.getAttribute('data-has-preview-code') === 'true';
+      const allowPreviewBypassPrev = card.getAttribute('data-preview-bypass-prev') === 'true';
       const state = getDayUnlockState(dayNum, answeredDays, [], new Date(), isDemoMode);
-      const canPreviewWithCode = !state.isUnlocked && state.lockReason === 'date' && state.prevAnswered && hasPreviewCode;
+      const canPreviewWithCode = !state.isUnlocked && hasPreviewCode && ((state.lockReason === 'date' && state.prevAnswered) || allowPreviewBypassPrev);
 
       if (!state.isUnlocked && !canPreviewWithCode) {
         e.preventDefault();

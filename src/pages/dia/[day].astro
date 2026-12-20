@@ -49,10 +49,13 @@ function extractYoutubeId(url?: string): string | null {
 const youtubeId = extractYoutubeId(extra.youtube_url);
 const musicUrl = extra.youtube_url || extra.spotify_url || '';
 const previewCode = typeof extra.preview_code === 'string' ? extra.preview_code.trim() : '';
+const previewUncensored = extra.preview_uncensored === true;
+const previewBypassPrev = Boolean(previewCode && extra.preview_bypass_prev === true);
+const canRenderPreviewGate = prevAnswered || previewBypassPrev;
 const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible_excerpt : '';
 ---
 
-<Layout title={prevAnswered ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
+<Layout title={(prevAnswered && !(previewCode && !isDemoMode)) ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
   <PasswordModal />
 
   <div class="requires-calendar-auth w-full max-w-2xl mx-auto px-4 py-8 sm:py-12 flex-grow flex flex-col">
@@ -85,7 +88,7 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
       </div>
     </nav>
 
-    {!prevAnswered ? (
+    {!canRenderPreviewGate ? (
       <!-- Vista bloqueada desde servidor si falta responder un día anterior -->
       <section
         id="lockedPrevView"
@@ -548,6 +551,8 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
     data-is-answered={String(isAlreadyAnswered)}
     data-demo-mode={String(isDemoMode)}
     data-preview-code={previewCode}
+    data-preview-uncensored={String(previewUncensored)}
+    data-preview-bypass-prev={String(previewBypassPrev)}
     data-visible-excerpt={visibleExcerpt}
     class="hidden"
   ></div>
@@ -564,6 +569,8 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
     const firstMissing = meta.getAttribute('data-first-missing');
     const isDemoMode = meta.getAttribute('data-demo-mode') === 'true';
     const previewCode = (meta.getAttribute('data-preview-code') || '').trim();
+    const previewUncensored = meta.getAttribute('data-preview-uncensored') === 'true';
+    const previewBypassPrev = meta.getAttribute('data-preview-bypass-prev') === 'true';
     const visibleExcerpt = meta.getAttribute('data-visible-excerpt') || '';
 
     const now = new Date();
@@ -572,9 +579,10 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
     const date = now.getDate();
     const realDateUnlocked = year > 2026 || (year === 2026 && month === 11 && date >= dayNum);
     const dateUnlocked = isDemoMode || realDateUnlocked;
-    const isPreviewCensored = Boolean(previewCode) && !realDateUnlocked;
+    const needsPreviewGate = Boolean(previewCode) && !isDemoMode && (!realDateUnlocked || (previewBypassPrev && !prevAnswered));
+    const isPreviewCensored = needsPreviewGate && !previewUncensored;
 
-    if (!prevAnswered) {
+    if (!prevAnswered && !previewBypassPrev) {
       // Si tampoco ha llegado la fecha, aclararlo amablemente
       if (!dateUnlocked) {
         const msg = document.getElementById('lockedPrevMessage');
@@ -659,7 +667,7 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
       }
     }
 
-    if (isPreviewCensored) {
+    if (needsPreviewGate) {
       const storageKey = 'advent_preview_code_day_' + dayNum;
       let hasCode = false;
       try {
@@ -667,7 +675,7 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
       } catch (e) {}
 
       if (hasCode) {
-        applyPreviewCensorship();
+        if (isPreviewCensored) applyPreviewCensorship();
         if (unlockedView) unlockedView.classList.remove('hidden');
       } else {
         if (codeGateView) codeGateView.classList.remove('hidden');
@@ -682,7 +690,7 @@ const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible
               try { sessionStorage.setItem(storageKey, '1'); } catch (err) {}
               if (codeError) codeError.classList.add('hidden');
               if (codeGateView) codeGateView.classList.add('hidden');
-              applyPreviewCensorship();
+              if (isPreviewCensored) applyPreviewCensorship();
               if (unlockedView) unlockedView.classList.remove('hidden');
             } else {
               if (codeError) codeError.classList.remove('hidden');
