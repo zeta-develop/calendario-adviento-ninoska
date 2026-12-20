@@ -2,7 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import PasswordModal from '../components/PasswordModal.astro';
 
-const YOUTUBE_ID = 'lF3bG6UsJno'; // Piter-G | Ni mil palabras (Prod. por Piter-G)
+const YOUTUBE_TRACKS = [
+  { id: 'lF3bG6UsJno', title: 'Ni mil palabras — Piter-G', short: 'Ni mil palabras' },
+  { id: 'JcXRyanq9rw', title: 'Cuenta Conmigo — Piter-G', short: 'Cuenta Conmigo' }
+];
 
 const chapters = [
   {
@@ -195,12 +198,11 @@ const chapters = [
       { src: '/images/honey/IMG_20261017_190357_286.jpg', caption: 'Gracias por ser mi historia favorita ❤️🎄' }
     ],
     bubbles: [
-      { at: 2, who: 'zeta', text: 'Gracias mor de nuevo 🙃❤️' },
-      { at: 6, who: 'ninoska', text: 'Gracias a ti por favor' },
-      { at: 10, who: 'zeta', text: '¿Hasta hoy o siempre?' },
-      { at: 14, who: 'ninoska', text: 'Siempre, pero hoy más 🫠' },
-      { at: 18, who: 'zeta', text: 'A mí me encantó verte dos veces 🥺🥹' },
-      { at: 22.5, who: 'note', text: 'Feliz Nochebuena, Ninoska… gracias por existir en mi vida ❤️🎄' }
+      { at: 2, who: 'zeta', text: 'Muchas gracias por el día de hoy, mi niña ❤️' },
+      { at: 7, who: 'zeta', text: 'Aunque haya sido poquito tiempo, amé cada segundo a tu lado, cada sonrisa, cada mirada y cada instante.' },
+      { at: 14, who: 'zeta', text: 'Hoy me quedo con la felicidad de haberte tenido cerquita ❤️' },
+      { at: 19.5, who: 'note', text: '22,413 mensajes, un universo y un diciembre que no voy a olvidar.' },
+      { at: 23.5, who: 'note', text: 'Feliz Nochebuena, Ninoska… gracias por existir en mi vida ❤️🎄' }
     ]
   }
 ];
@@ -219,7 +221,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     <link rel="preload" as="image" href={src} />
   ))}
 
-  <div id="historiaRoot" class="requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-hidden bg-[#0B0510] text-cream-50 select-none">
+  <div id="historiaRoot" translate="no" class="notranslate requires-calendar-auth fixed inset-0 z-20 flex flex-col overflow-hidden bg-[#0B0510] text-cream-50 select-none">
     <!-- Fondo degradado dinámico por capítulo -->
     <div id="chapterBgGrad" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2A0E20] via-[#130715] to-[#08040C] transition-all duration-1000"></div>
 
@@ -298,20 +300,30 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
       </div>
     </header>
 
-    <!-- Reproductor discreto de YouTube (activado desde botón o visible si se abre) -->
+    <!-- Reproductor discreto de YouTube (alterna 2 canciones al azar en cada recarga) -->
     <div
       id="ytPlayerDock"
-      class="fixed top-14 right-3 sm:right-4 z-40 w-[230px] sm:w-[290px] rounded-2xl overflow-hidden border border-dorado-300/45 bg-black/90 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-[-8px]"
+      class="fixed top-14 right-3 sm:right-4 z-40 w-[235px] sm:w-[295px] rounded-2xl overflow-hidden border border-dorado-300/45 bg-black/90 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-[-8px]"
     >
-      <div class="flex items-center justify-between px-3 py-1.5 bg-[#1B0B1A] text-[11px] text-dorado-300">
-        <span class="truncate">🎧 Ni mil palabras — Piter-G</span>
-        <button id="hideYtDockBtn" type="button" class="text-cream-100/70 hover:text-white cursor-pointer ml-2">✕</button>
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#1B0B1A] text-[11px] text-dorado-300 gap-2">
+        <span id="ytDockTitle" class="truncate">🎧 Ni mil palabras — Piter-G</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="nextTrackBtn"
+            type="button"
+            class="text-dorado-300/85 hover:text-white cursor-pointer"
+            title="Cambiar a la otra canción"
+            aria-label="Cambiar canción"
+          >
+            ⏭
+          </button>
+          <button id="hideYtDockBtn" type="button" class="text-cream-100/70 hover:text-white cursor-pointer">✕</button>
+        </div>
       </div>
       <div class="aspect-video w-full">
         <iframe
           id="storyYoutubeIframe"
-          src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0&playsinline=1&enablejsapi=1&loop=1&playlist=${YOUTUBE_ID}`}
-          title="Ni mil palabras — Piter-G"
+          title="Banda sonora — Piter-G"
           loading="eager"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
@@ -350,7 +362,7 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
           class="sound-pick-btn active px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer bg-dorado-300/25 border-dorado-300 text-dorado-300"
           data-sound="youtube"
         >
-          🎧 Ni mil palabras — Piter-G
+          <span id="introYtTrackLabel">🎧 Piter-G • 2 canciones</span>
         </button>
         <button
           type="button"
@@ -792,13 +804,14 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   }
 </style>
 
-<script id="historiaPayload" type="application/json" set:html={JSON.stringify({ chapters, TOTAL_DURATION, allPhotoUrls })}></script>
+<script id="historiaPayload" type="application/json" set:html={JSON.stringify({ chapters, TOTAL_DURATION, allPhotoUrls, YOUTUBE_TRACKS })}></script>
 
 <script>
   import confetti from 'canvas-confetti';
 
   interface PhotoItem { src: string; caption: string; }
   interface BubbleItem { at: number; who: string; text: string; }
+  interface TrackItem { id: string; title: string; short: string; }
   interface ChapterItem {
     id: number;
     start: number;
@@ -819,10 +832,15 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     chapters: ChapterItem[];
     TOTAL_DURATION: number;
     allPhotoUrls: string[];
+    YOUTUBE_TRACKS: TrackItem[];
   };
   const chapters = parsedPayload.chapters || [];
   const TOTAL_DURATION = parsedPayload.TOTAL_DURATION || 250;
   const allPhotoUrls = parsedPayload.allPhotoUrls || [];
+  const youtubeTracks = parsedPayload.YOUTUBE_TRACKS || [
+    { id: 'lF3bG6UsJno', title: 'Ni mil palabras — Piter-G', short: 'Ni mil palabras' },
+    { id: 'JcXRyanq9rw', title: 'Cuenta Conmigo — Piter-G', short: 'Cuenta Conmigo' }
+  ];
 
   // Precarga silenciosa en memoria
   allPhotoUrls.forEach((url) => {
@@ -882,11 +900,18 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
   const pianoAudio = document.getElementById('pianoAudio') as HTMLAudioElement | null;
   const ytIframe = document.getElementById('storyYoutubeIframe') as HTMLIFrameElement | null;
   const ytDock = document.getElementById('ytPlayerDock');
+  const ytDockTitle = document.getElementById('ytDockTitle');
+  const introYtTrackLabel = document.getElementById('introYtTrackLabel');
+  const nextTrackBtn = document.getElementById('nextTrackBtn');
   const toggleYtDrawerBtn = document.getElementById('toggleYtDrawerBtn');
   const hideYtDockBtn = document.getElementById('hideYtDockBtn');
   const cycleAudioBtn = document.getElementById('cycleAudioBtn');
   const audioTopIcon = document.getElementById('audioTopIcon');
   const audioTopLabel = document.getElementById('audioTopLabel');
+
+  let currentTrackIdx = Math.floor(Math.random() * youtubeTracks.length);
+  let lastTrackSwitchMs = 0;
+  let ytListeningTimer: number | null = null;
 
   let soundMode = 'youtube'; // 'youtube' | 'piano' | 'mute'
   let ytDockOpen = false;
@@ -1057,6 +1082,95 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     } catch {}
   }
 
+  function registerYtListeners() {
+    if (!ytIframe || !ytIframe.contentWindow) return;
+    try {
+      ytIframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'listening', id: 'storyYt', channel: 'widget' }),
+        '*'
+      );
+      ytIframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }),
+        '*'
+      );
+    } catch {}
+  }
+
+  function updateTrackLabels() {
+    const tr = youtubeTracks[currentTrackIdx] || youtubeTracks[0];
+    if (!tr) return;
+    if (ytDockTitle) ytDockTitle.textContent = `🎧 ${tr.title}`;
+    if (ytIframe) ytIframe.title = tr.title;
+    if (introYtTrackLabel) introYtTrackLabel.textContent = `🎧 ${tr.short} (+1 alternada)`;
+    if (soundMode === 'youtube' && audioTopLabel) {
+      audioTopLabel.textContent = tr.short;
+    }
+  }
+
+  function buildYtEmbedUrl(trackId: string) {
+    const origin = encodeURIComponent(window.location.origin);
+    return `https://www.youtube-nocookie.com/embed/${trackId}?rel=0&playsinline=1&enablejsapi=1&origin=${origin}`;
+  }
+
+  function loadInitialRandomTrack() {
+    if (!ytIframe) return;
+    const tr = youtubeTracks[currentTrackIdx] || youtubeTracks[0];
+    if (!tr) return;
+    updateTrackLabels();
+    ytIframe.src = buildYtEmbedUrl(tr.id);
+    ytIframe.addEventListener('load', () => {
+      registerYtListeners();
+      if (ytListeningTimer) window.clearTimeout(ytListeningTimer);
+      ytListeningTimer = window.setTimeout(registerYtListeners, 800);
+    });
+  }
+
+  function switchToNextTrack(autoPlay: boolean) {
+    if (youtubeTracks.length < 2) return;
+    currentTrackIdx = (currentTrackIdx + 1) % youtubeTracks.length;
+    const tr = youtubeTracks[currentTrackIdx];
+    updateTrackLabels();
+    if (autoPlay) {
+      ytCommand('loadVideoById', [tr.id]);
+    } else {
+      ytCommand('cueVideoById', [tr.id]);
+    }
+    registerYtListeners();
+  }
+
+  window.addEventListener('message', (e) => {
+    if (typeof e.origin !== 'string' || !e.origin.includes('youtube')) return;
+    if (typeof e.data !== 'string') return;
+    try {
+      const data = JSON.parse(e.data) as {
+        event?: string;
+        info?: number | { playerState?: number };
+      };
+      const state =
+        data.event === 'onStateChange' && typeof data.info === 'number'
+          ? data.info
+          : data.event === 'infoDelivery' && data.info && typeof data.info === 'object'
+            ? data.info.playerState
+            : undefined;
+      if (state === 0) {
+        const now = performance.now();
+        if (now - lastTrackSwitchMs < 1500) return;
+        lastTrackSwitchMs = now;
+        if (soundMode === 'youtube') {
+          switchToNextTrack(true);
+        }
+      }
+    } catch {}
+  });
+
+  nextTrackBtn?.addEventListener('click', () => {
+    const now = performance.now();
+    lastTrackSwitchMs = now;
+    switchToNextTrack(started && isPlaying && soundMode === 'youtube');
+  });
+
+  loadInitialRandomTrack();
+
   function setYtDockVisible(open: boolean) {
     ytDockOpen = open;
     if (!ytDock) return;
@@ -1080,9 +1194,10 @@ const allPhotoUrls = Array.from(new Set(chapters.flatMap((c) => c.photos.map((p)
     });
 
     if (soundMode === 'youtube') {
+      const tr = youtubeTracks[currentTrackIdx] || youtubeTracks[0];
       if (cycleAudioBtn) cycleAudioBtn.textContent = '🎧 YouTube';
       if (audioTopIcon) audioTopIcon.textContent = '🎧';
-      if (audioTopLabel) audioTopLabel.textContent = 'Ni mil palabras';
+      if (audioTopLabel) audioTopLabel.textContent = tr?.short || 'Música';
     } else if (soundMode === 'piano') {
       if (cycleAudioBtn) cycleAudioBtn.textContent = '🎹 Piano';
       if (audioTopIcon) audioTopIcon.textContent = '🎹';
