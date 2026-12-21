@@ -63,12 +63,8 @@
   animation: floatUp 4s ease-out forwards;
 }
 
-/* Protección de acceso sin parpadeo */
+/* Acceso abierto al calendario (solo /admin mantiene protección) */
 html.advent-authed #passwordGateModal {
-  display: none !important;
-}
-
-html:not(.advent-authed) .requires-calendar-auth {
   display: none !important;
 }
 

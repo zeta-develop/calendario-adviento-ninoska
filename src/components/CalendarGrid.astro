@@ -33,22 +33,22 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
     data-demo-mode={String(isDemoMode)}
   >
     {days.map((day) => {
-      const ssrBlocked = !isDemoMode && BLOCKED_DAYS.includes(day.day_number);
-      const ssrHideTitle = ssrBlocked || (!isDemoMode && Boolean(day.extra_data?.preview_code));
+      const ssrBlocked = false;
+      const ssrHideTitle = false;
       return (
       <a
         href={`/dia/${day.day_number}`}
-        class={`advent-card relative group aspect-square rounded-2xl bg-white/75 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden ${ssrBlocked ? 'opacity-60 cursor-not-allowed' : ''}`}
+        class="advent-card relative group aspect-square rounded-2xl bg-white/95 backdrop-blur-sm border border-rosepastel-200/90 shadow-romantic hover:shadow-romantic-hover transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center justify-between p-3.5 select-none overflow-hidden"
         data-day={day.day_number}
-        data-blocked={String(ssrBlocked)}
-        data-has-preview-code={String(Boolean(day.extra_data?.preview_code))}
-        data-preview-bypass-prev={String(Boolean(day.extra_data?.preview_code && day.extra_data?.preview_bypass_prev))}
+        data-blocked="false"
+        data-has-preview-code="false"
+        data-preview-bypass-prev="false"
       >
         <!-- Adorno superior sutil -->
         <div class="w-full flex justify-between items-center text-xs">
           <span class="text-dorado-500 text-sm">✨</span>
           <span class="card-status-badge text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
-            {ssrBlocked ? 'Cerrado' : 'Dic'}
+            Disponible
           </span>
         </div>
 
@@ -65,7 +65,7 @@ const isDemoMode = isDemoAuthenticated(Astro.cookies);
         <!-- Indicador inferior (Candado / Abrir / Respondida) -->
         <div class="w-full flex justify-center items-center h-5">
           <span class="card-icon text-[11px] text-neutral-500 font-medium text-center truncate">
-            {ssrBlocked ? '🔒 Bloqueado' : '🔒'}
+            🎁 Abrir
           </span>
         </div>
 

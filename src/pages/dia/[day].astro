@@ -21,10 +21,10 @@ if (!day) {
 }
 
 const isDemoMode = isDemoAuthenticated(Astro.cookies);
-const isBlockedDay = !isDemoMode && isDayBlocked(dayNum);
+const isBlockedDay = false;
 const answeredDays = await getAnsweredDayNumbers();
-const firstMissingDay = getFirstMissingPreviousDay(dayNum, answeredDays);
-const prevAnswered = isDemoMode || firstMissingDay === null;
+const firstMissingDay = null;
+const prevAnswered = true;
 const isAlreadyAnswered = !isDemoMode && answeredDays.includes(dayNum);
 
 const typeLabels: Record<string, { icon: string; label: string }> = {
@@ -49,11 +49,11 @@ function extractYoutubeId(url?: string): string | null {
 
 const youtubeId = extractYoutubeId(extra.youtube_url);
 const musicUrl = extra.youtube_url || extra.spotify_url || '';
-const previewCode = typeof extra.preview_code === 'string' ? extra.preview_code.trim() : '';
-const previewUncensored = extra.preview_uncensored === true;
-const previewBypassPrev = Boolean(previewCode && extra.preview_bypass_prev === true);
-const canRenderPreviewGate = prevAnswered || previewBypassPrev;
-const visibleExcerpt = typeof extra.visible_excerpt === 'string' ? extra.visible_excerpt : '';
+const previewCode = '';
+const previewUncensored = true;
+const previewBypassPrev = false;
+const canRenderPreviewGate = true;
+const visibleExcerpt = '';
 ---
 
 <Layout title={(prevAnswered && !isBlockedDay && !(previewCode && !isDemoMode)) ? `Día ${dayNum}: ${day.title} | 24 pequeños detalles para ti` : `Día ${dayNum} | 24 pequeños detalles para ti`}>
