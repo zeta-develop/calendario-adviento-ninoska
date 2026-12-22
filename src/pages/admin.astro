@@ -8,6 +8,7 @@ const isAuthed = isAdminAuthenticated(Astro.cookies);
 
 let responses: any[] = [];
 let wishes: any[] = [];
+let visperaWishes: any[] = [];
 let finalNotes: any[] = [];
 let answeredCount = 0;
 let answeredDaysSet = new Set<number>();
@@ -44,6 +45,16 @@ if (isAuthed && sql) {
       `;
     } catch {
       finalNotes = [];
+    }
+
+    try {
+      visperaWishes = await sql`
+        SELECT id, wish_text, device_info, created_at
+        FROM advent_vispera_wishes
+        ORDER BY created_at DESC;
+      `;
+    } catch {
+      visperaWishes = [];
     }
   } catch (err: any) {
     console.error('Error fetching admin data:', err);
@@ -205,6 +216,34 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
                   </span>
                 </div>
                 <p class="font-serif text-base sm:text-lg text-[#3D2329] leading-relaxed whitespace-pre-line">{n.note_text}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Deseos del Farolito de Víspera (Día 23 — /vispera) -->
+      <div class="bg-white/90 border border-dorado-300/70 rounded-3xl p-6 shadow-romantic mb-8">
+        <h2 class="text-xl font-serif font-bold text-vino-800 mb-4 flex items-center gap-2">
+          <span>🏮</span>
+          <span>Deseos del Farolito (Día 23 — /vispera)</span>
+        </h2>
+
+        {visperaWishes.length === 0 ? (
+          <p class="text-sm text-neutral-500 italic">
+            Aún no ha soltado ningún farolito en la página de víspera.
+          </p>
+        ) : (
+          <div class="space-y-4">
+            {visperaWishes.map((v) => (
+              <div class="p-5 rounded-2xl border border-dorado-300/60 bg-cream-50/70 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 border-b border-rosepastel-100 pb-2">
+                  <span class="font-semibold text-vino-800">Farolito #{v.id}</span>
+                  <span>
+                    {new Date(v.created_at).toLocaleString('es-NI', { dateStyle: 'medium', timeStyle: 'short' })}
+                  </span>
+                </div>
+                <p class="font-serif text-base sm:text-lg text-[#3D2329] leading-relaxed whitespace-pre-line">{v.wish_text}</p>
               </div>
             ))}
           </div>

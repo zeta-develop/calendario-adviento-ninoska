@@ -162,7 +162,7 @@ const quickSuggestions = [
     }
   } catch {}
 
-  wishForm?.addEventListener('submit', (e) => {
+  wishForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const wish = wishInput?.value.trim() || '';
     if (!wish) return;
@@ -170,6 +170,16 @@ const quickSuggestions = [
       localStorage.setItem(STORAGE_KEY, wish);
     } catch {}
     showReleased(wish, true);
+    try {
+      await fetch('/api/vispera-wish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          wish_text: wish,
+          device_info: navigator.userAgent.slice(0, 240)
+        })
+      });
+    } catch {}
   });
 
   editBtn?.addEventListener('click', () => {
