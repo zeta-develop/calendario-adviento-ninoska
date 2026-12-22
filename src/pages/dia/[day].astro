@@ -636,27 +636,12 @@ const visibleExcerpt = '';
     const previewBypassPrev = meta.getAttribute('data-preview-bypass-prev') === 'true';
     const visibleExcerpt = meta.getAttribute('data-visible-excerpt') || '';
 
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
-    const date = now.getDate();
-    const realDateUnlocked = year > 2026 || (year === 2026 && month === 11 && date >= dayNum);
-    const dateUnlocked = isDemoMode || realDateUnlocked;
+    const realDateUnlocked = true;
+    const dateUnlocked = true;
     const needsPreviewGate = Boolean(previewCode) && !isDemoMode && (!realDateUnlocked || (previewBypassPrev && !prevAnswered));
     const isPreviewCensored = needsPreviewGate && !previewUncensored;
 
     if (!prevAnswered && !previewBypassPrev) {
-      // Si tampoco ha llegado la fecha, aclararlo amablemente
-      if (!dateUnlocked) {
-        const msg = document.getElementById('lockedPrevMessage');
-        const goBtn = document.getElementById('goToMissingDayBtn');
-        if (msg) {
-          msg.innerHTML = 'Esta ventanita se activará el <strong>' + dayNum + ' de diciembre</strong> (y recuerda responder los días anteriores en orden ✨).';
-        }
-        if (goBtn && firstMissing && !(year > 2026 || (year === 2026 && month === 11 && date >= Number(firstMissing)))) {
-          goBtn.style.display = 'none';
-        }
-      }
       return;
     }
 
