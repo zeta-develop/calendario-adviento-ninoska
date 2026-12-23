@@ -5,7 +5,6 @@ import { TOTAL_DAYS } from '../lib/advent.js';
 import { isAdminAuthenticated } from '../lib/adminAuth.js';
 
 const isAuthed = isAdminAuthenticated(Astro.cookies);
-const showDayResponses = false;
 
 let responses: any[] = [];
 let wishes: any[] = [];
@@ -174,24 +173,14 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
           {allDayNumbers.map((d) => {
             const isDone = answeredDaysSet.has(d);
             return isDone ? (
-              showDayResponses ? (
-                <a
-                  href={`#resp-day-${d}`}
-                  class="flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-xs hover:bg-emerald-100 transition"
-                  title={`Día ${d} respondido`}
-                >
-                  <span>{d}</span>
-                  <span class="text-[10px]">✓</span>
-                </a>
-              ) : (
-                <div
-                  class="flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-xs"
-                  title={`Día ${d} respondido`}
-                >
-                  <span>{d}</span>
-                  <span class="text-[10px]">✓</span>
-                </div>
-              )
+              <a
+                href={`#resp-day-${d}`}
+                class="flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-xs hover:bg-emerald-100 transition"
+                title={`Día ${d} respondido`}
+              >
+                <span>{d}</span>
+                <span class="text-[10px]">✓</span>
+              </a>
             ) : (
               <div
                 class="flex flex-col items-center justify-center py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-400 text-xs"
@@ -300,8 +289,7 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
         )}
       </div>
 
-      <!-- Lista de respuestas recibidas (oculta) -->
-      {showDayResponses && (
+      <!-- Lista de respuestas recibidas -->
       <div class="bg-white/90 border border-rosepastel-200/90 rounded-3xl p-6 shadow-romantic">
         <h2 class="text-xl font-serif font-bold text-vino-800 mb-4 flex items-center gap-2">
           <span>💌</span>
@@ -382,7 +370,6 @@ const allDayNumbers = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
           </div>
         )}
       </div>
-      )}
     </div>
   )}
 </Layout>
